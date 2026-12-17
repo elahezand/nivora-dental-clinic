@@ -1,0 +1,86 @@
+.scanner {
+  position: relative;
+  width: min(100%, 440px);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.scene, .rotor, .housing {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.scene { transform: rotateX(-4deg); }
+.scene img { width: 100%; height: auto; transform: translateZ(0); }
+.rotor { animation: orbit 12s linear infinite; }
+@keyframes orbit {
+  from { transform: rotateY(-20deg); }
+  to { transform: rotateY(340deg); }
+}
+.housing {
+  inset: auto;
+  width: var(--w);
+  height: var(--h);
+  top: 19cqw;
+}
+.beam {
+  --w: 75cqw;
+  --h: 4.8cqw;
+  --d: 9cqw;
+  left: 12.5cqw;
+  top: 15cqw;
+}
+.source {
+  --w: 10cqw;
+  --h: 42cqw;
+  --d: 17cqw;
+  left: 12.5cqw;
+}
+.detector {
+  --w: 6cqw;
+  --h: 39cqw;
+  --d: 20cqw;
+  right: 12.5cqw;
+}
+.housing span {
+  position: absolute;
+  inset: 0;
+  border-radius: 1cqw;
+  background: linear-gradient(110deg, #a4b5c9, #fff 35%, #c1d0df 86%, #8799ac);
+  box-shadow: inset 0 0 1cqw #46567366;
+  backface-visibility: hidden;
+}
+/* Front, rear, left, right, top and bottom faces of each rigid part. */
+.housing span:first-child { transform: translateZ(calc(var(--d) / 2)); }
+.housing span:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.housing span:nth-child(3), .housing span:nth-child(4) {
+  width: var(--d);
+  left: calc((var(--w) - var(--d)) / 2);
+  transform: rotateY(-90deg) translateZ(calc(var(--w) / 2));
+}
+.housing span:nth-child(4) { transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.housing span:nth-child(5), .housing span:nth-child(6) {
+  height: var(--d);
+  top: calc((var(--h) - var(--d)) / 2);
+  transform: rotateX(90deg) translateZ(calc(var(--h) / 2));
+}
+.housing span:nth-child(6) {
+  transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
+  background: #73899e;
+}
+.source span:nth-child(4), .detector span:nth-child(3) {
+  background: linear-gradient(135deg, #345877, #102842);
+  border: 1cqw solid #aabdd1;
+}
+.source span:nth-child(3)::after, .detector span:nth-child(4)::after {
+  content: "";
+  position: absolute;
+  inset: 12% 28%;
+  border-radius: 5cqw;
+  background: linear-gradient(90deg, #0d2949 43%, #49efff 45% 55%, #0d2949 57%);
+}
+@media (max-width: 760px) {
+  .scanner { width: min(100%, 360px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotor { animation: none; transform: rotateY(-20deg); }
+}

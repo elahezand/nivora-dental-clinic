@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowUp, Clock, MapPin, Phone } from "lucide-react";
 import { Header } from "../components/layout/header";
 import { Brand } from "../components/ui/brand";
 import "./globals.css";
@@ -10,13 +11,16 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>
+  return <html lang="en"><body id="top">
     <a className="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabIndex={-1}>{children}</main>
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <Brand showTagline />
+        <div className="footer-brand">
+          <Brand showTagline />
+          <Link href="/contact"><MapPin size={17} aria-hidden="true" />24 Nivora Crescent, Suite 300</Link>
+        </div>
         <nav className="footer-nav" aria-label="Footer navigation">
           <div className="footer-nav-group">
             <p>Explore the clinic</p>
@@ -32,6 +36,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/portal">Patient portal</Link>
           </div>
         </nav>
+        <div className="footer-reception">
+          <h2>Reception</h2>
+          <p><Clock size={17} aria-hidden="true" />Mon – Fri · 9 am – 5 pm</p>
+          <p><Phone size={17} aria-hidden="true" />+1 (212) 555-0146</p>
+          <span>hello@nivora.example</span>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© Nivora Dental Clinic · Demo site with fictional clinic details</span>
+        <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
       </div>
     </footer>
   </body></html>;

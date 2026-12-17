@@ -1,5 +1,6 @@
 "use client";
 
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CircleUserRound, MapPin, RotateCcw, Stethoscope } from "lucide-react";
@@ -51,6 +52,7 @@ export function Hero() {
         {direction?.nextStep && <Link className="panel-link" href={direction.nextStep.href}>{direction.nextStep.label} <ArrowRight size={15} /></Link>}
       </div>
     </div>
+    <div className="hero-controls">
     <nav className="action-dock" aria-label="Ask Emma for help">
       {actions.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={id === "book" ? "hero-action primary-action" : "hero-action"} aria-controls="emma" aria-pressed={action === id} onClick={() => {
         select(id);
@@ -58,8 +60,8 @@ export function Hero() {
       }}>
         <span className="action-icon"><Icon size={36} /></span>
         <span className="action-label">{label}</span>
-        {id === "book" && <span className="action-arrow"><ArrowRight size={19} /></span>}
       </button>)}
     </nav>
+    </div>
   </section>;
 }

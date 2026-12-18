@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUp, Clock, MapPin, Phone } from "lucide-react";
+import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Header } from "../components/layout/header";
 import { Brand } from "../components/ui/brand";
 import "./globals.css";
@@ -19,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <div className="site-footer-inner">
         <div className="footer-brand">
           <Brand showTagline />
+          <p className="footer-note">Every visit starts with a conversation.</p>
           <Link href="/contact"><MapPin size={17} aria-hidden="true" />24 Nivora Crescent, Suite 300</Link>
         </div>
         <nav className="footer-nav" aria-label="Footer navigation">
@@ -40,7 +41,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <h2>Reception</h2>
           <p><Clock size={17} aria-hidden="true" />Mon – Fri · 9 am – 5 pm</p>
           <p><Phone size={17} aria-hidden="true" />+1 (212) 555-0146</p>
-          <span>hello@nivora.example</span>
+          <p><Mail size={17} aria-hidden="true" />hello@nivora.example</p>
+          <Link href="/contact">Clinic details &amp; directions <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
       <div className="footer-bottom">

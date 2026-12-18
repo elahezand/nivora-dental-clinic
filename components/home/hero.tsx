@@ -44,7 +44,7 @@ export function Hero() {
         <div className="emma-message" aria-live="polite" aria-atomic="true">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div key={action ?? "welcome"} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : 0.12 }}>
-              <p className="emma-message-title">{direction ? direction.title : <>Welcome to<br /><strong>Nivora</strong> Dental Clinic</>}</p>
+              <p className="emma-message-title">{direction ? direction.title : <>Welcome to<br /><strong>Nivora</strong> Dental&nbsp;Clinic</>}</p>
               <p className="emma-message-copy">{direction?.message ?? "How can we help you today?"}</p>
             </motion.div>
           </AnimatePresence>

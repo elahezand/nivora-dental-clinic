@@ -1,0 +1,58 @@
+.track {
+  position: relative;
+  container-type: inline-size;
+  --cycle: 6s;
+  flex: 1 1 150px;
+  min-width: 130px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.runner { display: block; width: min(116px, 51cqw); margin-left: auto; margin-right: min(40px, 19cqw); }
+.candy, .calendar { position: absolute; width: min(42px, 18cqw); top: 50%; translate: 0 -50%; }
+.calendar { right: 0; }
+.candy, .running, .drop { opacity: 0; }
+.body { transform-origin: 66px 64px; }
+.arm { stroke-linecap: round; }
+.leg, .farLeg { transform-origin: 66px 65px; }
+.shoe { transform-origin: 64px 88px; }
+@media (prefers-reduced-motion: no-preference) {
+  .runner { animation: dash var(--cycle) infinite; }
+  .candy { animation: chase var(--cycle) infinite; }
+  .running, .drop { animation: run var(--cycle) infinite; }
+  .arrived { animation: rest var(--cycle) infinite; }
+  .check { stroke-dasharray: 28; animation: tick var(--cycle) infinite; }
+  .body { animation: bounce var(--cycle) infinite; }
+  .leg, .farLeg { animation: stride .22s ease-in-out infinite alternate; }
+  .shoe { animation: push .22s ease-in-out infinite alternate; }
+  .farLeg, .farLeg .shoe { animation-delay: -.22s; }
+  .trail { animation: streak .44s ease-out infinite; }
+}
+@keyframes dash {
+  0% { transform: translateX(-100cqw); opacity: 1; }
+  49%, 90% { transform: translateX(0); opacity: 1; }
+  97%, 100% { transform: translateX(0); opacity: 0; }
+}
+@keyframes chase {
+  0%, 6% { left: -45px; opacity: 1; transform: rotate(-35deg); }
+  40% { left: 18%; opacity: 1; transform: rotate(25deg); }
+  52%, 100% { left: 10%; opacity: 0; transform: rotate(-45deg) scale(.3); }
+}
+@keyframes run { 0%, 48% { opacity: 1; } 49%, 100% { opacity: 0; } }
+@keyframes rest { 0%, 48% { opacity: 0; } 49%, 100% { opacity: 1; } }
+@keyframes tick {
+  0%, 49% { stroke-dashoffset: 28; }
+  56%, 90% { stroke-dashoffset: 0; }
+  99%, 100% { stroke-dashoffset: 28; }
+}
+@keyframes stride { from { transform: rotate(-52deg); } to { transform: rotate(52deg); } }
+@keyframes push { from { transform: rotate(35deg); } to { transform: rotate(-18deg); } }
+@keyframes bounce {
+  0%, 8%, 16%, 24%, 32%, 40%, 48% { transform: rotate(9deg); }
+  4%, 12%, 20%, 28%, 36%, 44% { transform: translateY(-5px) rotate(6deg); }
+  54%, 100% { transform: none; }
+}
+@keyframes streak { from { transform: translateX(8px); } to { transform: translateX(-6px); opacity: 0; } }
+@media (max-width: 1024px) {
+  .track { flex-basis: 100%; }
+  .runner { width: min(100px, 51cqw); }
+}

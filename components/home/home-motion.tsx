@@ -13,6 +13,7 @@ const groups = [
   ".home-gallery-links a",
   ".home-kids > svg, .home-kids > div",
   ".consultation-copy > h2, .consultation-copy blockquote, .consultation-copy figcaption, .consultation-copy > a",
+  ".consultation-monitor",
   ".faq-intro",
   ".home-faq-list details",
   ".checkup-panel > header, .home-next .home-links a",

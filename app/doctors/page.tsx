@@ -5,7 +5,7 @@ import { Interior } from "../../components/layout/interior";
 export const metadata: Metadata = { title: "Our Doctors" };
 
 export default function DoctorsPage() {
-  return <Interior title="Our doctors" description="Meet the team behind your care.">
-    <DoctorProfiles heading="h2" />
+  return <Interior title="Our doctors" description="Explore these sample profiles and choose a dentist for your demo visit.">
+    <DoctorProfiles />
   </Interior>;
 }

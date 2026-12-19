@@ -1,3 +1,4 @@
+import { footerColumn } from "../components/ui/classes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
@@ -11,33 +12,57 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body id="top">
-    <a className="skip-link" href="#main">Skip to content</a>
+  return <html lang="en" suppressHydrationWarning>
+    <head>
+      <script dangerouslySetInnerHTML={{ __html: `
+        try {
+          const theme = localStorage.getItem("dentart-theme");
+          if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        } catch {}
+      ` }} />
+    </head>
+    <body id="top" className="m-0 bg-(--page) text-(--ink) [font-family:'Segoe_UI',Arial,sans-serif] min-h-dvh flex flex-col">
+    <a className="fixed top-2 left-2 z-20 [transform:translateY(-150%)] py-2.5 px-4.5 bg-(--surface) text-(--ink) focus:[transform:none]" href="#main">Skip to content</a>
     <Header />
-    <main id="main" tabIndex={-1}>{children}</main>
-    <footer className="site-footer">
-      <div className="site-footer-inner">
-        <div className="footer-brand">
+    <main className="flex-[1] min-w-0" id="main" tabIndex={-1}>{children}</main>
+    <footer className="site-footer [border-top:1px_solid_var(--rule)] text-[14px] [--blue:#a0d4ff] [--muted:#ccdef0]
+      [background:radial-gradient(ellipse_at_0_100%,#163c61,transparent_58%),var(--footer-base)] text-[#fff]
+      border-[#294867] relative isolate [&_.brand]:whitespace-normal
+      [&_.brand]:text-[length:clamp(24px,2.45vw,36px)] [&_.brand-icon]:w-[clamp(38px,4vw,56px)]
+      [&_.brand-icon]:shrink-0 [&_.brand-tagline]:text-(--muted) [&_.brand-tagline]:leading-[1.4]
+      [&_nav_a:hover]:text-(--blue) [&_nav_a:hover]:underline
+      [&:where(body:has(.home-next)_*)]:[border-top:none] before:content-[''] before:absolute before:inset-0
+      before:-z-1
+      before:[background:url('/images/clinic/footer-smile.svg')_left_bottom_/_min(54vw,790px)_auto_no-repeat]">
+      <div className="site-footer-inner w-[min(92%,var(--site-content-width))] mx-auto py-[clamp(32px,5vw,64px)] flex flex-wrap
+        items-start justify-between gap-[28px_48px] max-[1025px]:grid max-[1025px]:grid-cols-[1fr_1fr]
+        max-[651px]:grid-cols-[minmax(0,1fr)] max-[541px]:gap-7.5">
+        <div className="grid gap-2.5 text-(--muted) [&_.brand]:text-white [&_.brand]:mb-2.5 [&_a:not(.brand)]:flex
+          [&_a:not(.brand)]:items-center [&_a:not(.brand)]:gap-[9px] [&_a:not(.brand):hover]:text-white
+          [&_svg]:text-(--blue)">
           <Brand showTagline />
-          <p className="footer-note">Every visit starts with a conversation.</p>
+          <p className="[font:italic_18px/1.4_Georgia,serif] text-[#e0efff] max-w-[27ch] mb-2">Every visit starts with a conversation.</p>
           <Link href="/contact"><MapPin size={17} aria-hidden="true" />24 Nivora Crescent, Suite 300</Link>
         </div>
-        <nav className="footer-nav" aria-label="Footer navigation">
-          <div className="footer-nav-group">
+        <nav className="[background:var(--home-blue-gradient)] rounded-2xl p-5 grid grid-cols-2 gap-[18px_clamp(22px,6vw,90px)] max-[1025px]:col-span-full max-[1025px]:[grid-row:2]
+          max-[651px]:[grid-row:auto] max-[541px]:w-full" aria-label="Footer navigation">
+          <div className={footerColumn}>
             <p>Explore the clinic</p>
             <Link href="/services">Dental services</Link>
             <Link href="/doctors">Our doctors</Link>
             <Link href="/about">About Nivora</Link>
             <Link href="/gallery">Gallery</Link>
           </div>
-          <div className="footer-nav-group">
+          <div className={footerColumn}>
             <p>Patient information</p>
             <Link href="/book">Plan a visit</Link>
             <Link href="/contact">Contact &amp; location</Link>
             <Link href="/portal">Patient portal</Link>
           </div>
         </nav>
-        <div className="footer-reception">
+        <div className="[&_h2]:text-[#a0d4ff] [&_h2]:mb-1.5 [&_h2]:text-[16px] [&_h2]:font-bold grid gap-2.5 text-(--muted)
+          [&_p]:flex [&_p]:items-center [&_p]:gap-[9px] [&_svg]:text-(--blue) [&_a]:text-(--blue)
+          [&_a]:font-semibold [&_a]:mt-1.5 [&_a:hover]:underline">
           <h2>Reception</h2>
           <p><Clock size={17} aria-hidden="true" />Mon – Fri · 9 am – 5 pm</p>
           <p><Phone size={17} aria-hidden="true" />+1 (212) 555-0146</p>
@@ -45,7 +70,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Link href="/contact">Clinic details &amp; directions <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
-      <div className="footer-bottom">
+      <div className="footer-bottom motion-safe:[&_a_svg]:transition-transform motion-safe:[&_a_svg]:duration-250
+        motion-safe:[&_a:hover_svg]:-translate-y-[3px] [&_a]:py-[7px] [&_a]:px-3.5 [&_a]:border [&_a]:border-[#96bfe24d] [&_a]:rounded-[40px]
+        [&_a]:inline-flex [&_a]:items-center [&_a]:gap-2 items-center w-[min(92%,var(--site-content-width))]
+        mx-auto [border-top:1px_solid_#294867] py-5 flex flex-wrap justify-between gap-3 text-(--muted)
+        [&_a:hover]:text-white">
         <span>© Nivora Dental Clinic · Demo site with fictional clinic details</span>
         <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
       </div>

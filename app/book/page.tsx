@@ -11,7 +11,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
   const { service, doctor } = await searchParams;
   const initialDoctor = sampleDoctors.find(({ id }) => id === doctor)?.name ?? "";
   const initialService = bookingOptions.find(({ id }) => id === service)?.id ?? "";
-  return <Interior title="Plan your appointment" description="Try a demo booking. Your choices stay in this browser tab and won’t reserve a real appointment.">
+  return <Interior layout="compact" title="Plan your appointment" description="Try a demo booking. Your choices stay in this browser tab and won’t reserve a real appointment.">
     <VisitPlanner key={`${initialService}:${initialDoctor}`} initialDoctor={initialDoctor} initialService={initialService} options={bookingOptions} />
   </Interior>;
 }

@@ -6,8 +6,9 @@ export function Tooth({ size = 28 }: { size?: number }) {
 }
 
 export function Brand({ showTagline = false }: { showTagline?: boolean }) {
-  return <a className="brand" href="/" aria-label="Nivora Dental Clinic">
-    <span className="brand-icon"><Tooth /></span>
-    <span><strong>Nivora</strong> Dental<span className="brand-clinic"> Clinic</span>{showTagline && <small className="brand-tagline">Dental Care &amp; Aesthetic Dentistry</small>}</span>
+  return <a className="brand inline-flex gap-3 items-center whitespace-nowrap text-[length:clamp(22px,2vw,33px)] leading-[1.05]
+    tracking-[-.045em] [&_strong]:font-[750] max-[401px]:text-[18px] max-[401px]:gap-[5px]" href="/" aria-label="Nivora Dental Clinic">
+    <span className="brand-icon grid place-items-center w-[clamp(36px,4vw,66px)] text-(--blue) [&_svg]:w-full [&_svg]:h-auto max-[401px]:w-8"><Tooth /></span>
+    <span><strong>Nivora</strong> Dental<span className="brand-clinic"> Clinic</span>{showTagline && <small className="brand-tagline block mt-1 text-[length:clamp(10px,1vw,16px)] tracking-[0] max-[401px]:text-[8px]">Dental Care &amp; Aesthetic Dentistry</small>}</span>
   </a>;
 }

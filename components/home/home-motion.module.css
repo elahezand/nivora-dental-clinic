@@ -1,0 +1,88 @@
+/* Keep the page readable before hydration and without JavaScript. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion :global(.home-overview) [data-offscreen] * { animation-play-state: paused; }
+  .motion :global(.hero) :global(.clinic-image) { animation: clinic-arrival 2.2s cubic-bezier(.2,.65,.3,1); }
+  .motion :global(.hero) :global(.emma-portrait) { animation: nurse-arrival .75s ease-out; }
+  .motion :global(.hero) :global(.emma-panel) {
+    transform-origin: left center;
+    animation: greeting .65s .16s cubic-bezier(.18,.85,.34,1.15) backwards;
+  }
+  .motion :global(.hero) :global(.emma-welcome)::after {
+    transform-origin: left;
+    animation: sign-line .55s .65s ease-out backwards;
+  }
+  .motion :global(.hero-action) :global(.action-icon) { animation: icon-arrival .5s var(--arrival, .2s) ease-out backwards; }
+  .motion :global(.hero-action):nth-child(2) { --arrival: .27s; }
+  .motion :global(.hero-action):nth-child(3) { --arrival: .34s; }
+  .motion :global(.hero-action):nth-child(4) { --arrival: .41s; }
+  .motion :global(.hero-action):nth-child(5) { --arrival: .48s; }
+
+  .motion [data-reveal] {
+    --enter-y: 18px;
+    --enter-x: 0px;
+    --enter-scale: 1;
+    transition: opacity .52s var(--delay) ease-out,
+      translate .72s var(--delay) cubic-bezier(.2,.8,.2,1),
+      scale .8s var(--delay) cubic-bezier(.2,.8,.2,1);
+  }
+  .motion [data-reveal="waiting"]:not(:focus-within) {
+    opacity: 0;
+    translate: var(--enter-x) var(--enter-y);
+    scale: var(--enter-scale);
+  }
+  .motion [data-reveal]:focus-within { transition-delay: 0s; transition-duration: 0s; }
+  .motion :global(.service-options) li[data-reveal], .motion :global(.home-kids) > svg[data-reveal] {
+    --enter-scale: .88;
+    --enter-y: 12px;
+  }
+  .motion :global(.home-implant) img[data-reveal], .motion :global(.dentist-portrait)[data-reveal], .motion :global(.faq-intro)[data-reveal] {
+    --enter-scale: .95;
+    --enter-y: 22px;
+  }
+  .motion :global(.home-heading-label)[data-reveal="shown"] h2::before,
+  .motion :global(.home-heading-label)[data-reveal="shown"] h2::after {
+    mask-image: linear-gradient(black, black);
+    mask-repeat: no-repeat;
+    animation: pulse-trace .85s .22s ease-out backwards;
+  }
+  .motion :global(.home-overview) :is(:global(.home-plan-link), :global(.home-contact-link), :global(.home-gallery-links) a, :global(.dentist-controls) button):not([data-reveal]) {
+    transition: background-color .22s, color .22s, transform .22s;
+  }
+  .motion :global(.home-overview) a :global(.lucide-arrow-right), .motion :global(.dentist-controls) button svg {
+    transition: transform .25s ease-out;
+  }
+  .motion :global(.home-overview) a:is(:hover,:focus-visible) :global(.lucide-arrow-right),.motion :global(.dentist-controls) button:last-of-type:hover svg { transform: translateX(4px); }
+  .motion :global(.dentist-controls) button:first-of-type:hover svg { transform: translateX(-4px); }
+  .motion :global(.home-overview) :is(a,button):active { transform: scale(.97); }
+  .motion :global(.home-section) :global(.home-plan-link):hover, .motion :global(.home-section) :global(.home-contact-link):hover { transform: translateY(-2px); }
+
+  @media (min-width: 761px) {
+    .motion :global(.home-implant) > div[data-reveal], .motion :global(.dentist-copy)[data-reveal], .motion :global(.home-faq-list) details[data-reveal] {
+      --enter-x: 20px;
+      --enter-y: 0px;
+    }
+    .motion :global(.consultation-copy) [data-reveal] {
+      --enter-x: -22px;
+      --enter-y: 0px;
+    }
+    @supports (animation-timeline: view()) {
+      .motion :global(.home-gallery-image) { view-timeline: --photo block; }
+      .motion :global(.home-gallery-image) img {
+        animation: clinic-depth linear both;
+        animation-timeline: --photo;
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+}
+
+@keyframes clinic-arrival { from { scale: 1.045; } to { scale: 1; } }
+@keyframes nurse-arrival { from { opacity: .35; transform: translateY(14px); } }
+@keyframes greeting { from { opacity: 0; scale: .92; } }
+@keyframes sign-line { from { scale: 0 1; } }
+@keyframes icon-arrival { from { opacity: 0; translate: 0 7px; } }
+@keyframes pulse-trace { from { mask-size: 0% 100%; } to { mask-size: 100% 100%; } }
+@keyframes clinic-depth {
+  from { transform: translateY(-2%) scale(1.055); }
+  to { transform: translateY(2%) scale(1.055); }
+}

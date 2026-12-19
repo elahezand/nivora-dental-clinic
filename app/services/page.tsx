@@ -1,19 +1,34 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Interior } from "../../components/layout/interior";
 import { services } from "../../components/clinic/services";
 
 export const metadata: Metadata = { title: "Dental Services" };
 
 export default function ServicesPage() {
-  return <Interior title="Dental services" description="Explore the types of care you can discuss at a visit.">
-    <div className="interior-grid">{services.map(({ id, name, icon: Icon, description }) =>
-      <article id={id} className="interior-card" key={id}>
-        <Icon size={34} aria-hidden="true" />
-        <h2>{name}</h2><p>{description}</p>
-        <Link className="interior-link" href={`/book?service=${id}`}>Plan a visit <ArrowRight size={16} /></Link>
-      </article>
-    )}</div>
+  return <Interior layout="split" title="Dental services"
+    description="Choose a service to start planning your visit."
+    visual={<Image src="/images/clinic/treatment-room-photoreal.png" alt="Dental chair in the treatment room"
+      width={1536} height={1024} sizes="(min-width: 1024px) 36vw, 92vw"
+      className="mt-6 aspect-[3/1] w-full rounded-2xl object-cover lg:aspect-[4/3]" />}>
+    <ul className="motion-safe:[&_li]:animate-rise motion-safe:[&_li:nth-child(2)]:[animation-delay:60ms]
+      motion-safe:[&_li:nth-child(3)]:[animation-delay:120ms] motion-safe:[&_li:nth-child(n+4)]:[animation-delay:180ms]
+      divide-y divide-(--rule) border-y border-(--rule)">
+      {services.map(({ id, name, icon: Icon, description }) =>
+        <li id={id} key={id} className="scroll-mt-6 target:bg-(--surface-tint)">
+          <Link href={`/book?service=${id}`} aria-label={`Plan a visit for ${name}`}
+            className="group motion-safe:transition-colors motion-safe:duration-300 grid grid-cols-[auto_1fr_auto] items-start gap-3 px-2 py-6 hover:bg-(--surface) sm:gap-5 sm:px-4">
+            <span className="mt-1 text-(--blue) motion-safe:transition-transform motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110"><Icon size={28} aria-hidden="true" /></span>
+            <div>
+              <h2 className="text-xl font-semibold tracking-tight group-hover:text-(--blue) sm:text-2xl">{name}</h2>
+              <p className="mt-1.5 max-w-[54ch] leading-relaxed text-(--muted)">{description}</p>
+            </div>
+            <ArrowUpRight aria-hidden="true" className="mt-1 text-(--blue) motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+          </Link>
+        </li>
+      )}
+    </ul>
   </Interior>;
 }

@@ -1,8 +1,9 @@
 "use client";
 
+import { interiorLink, visitConfirmation } from "../ui/classes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Clock, Stethoscope, UserRound, CheckCircle2 } from "lucide-react";
 import { sampleDoctors } from "./doctor-profiles";
 
 const key = "nivora.demo.visit";
@@ -51,73 +52,148 @@ function useDemoVisit() {
 }
 
 function Summary({ visit }: { visit: Visit }) {
-  return <p><strong>{visit.service}</strong> with {visit.doctor}<br />{visit.day} · {visit.time}</p>;
+  const rows = [
+    { icon: Stethoscope, label: "Service", value: visit.service },
+    { icon: UserRound, label: "Dentist", value: visit.doctor },
+    { icon: CalendarDays, label: "Date", value: visit.day },
+    { icon: Clock, label: "Clinic time", value: visit.time },
+  ];
+  return <dl className="my-5 grid gap-4">
+    {rows.map(({ icon: Icon, label, value }) => <div key={label} className="grid grid-cols-[auto_1fr] gap-x-3">
+      <Icon aria-hidden="true" size={19} className="row-span-2 mt-1 opacity-80" />
+      <dt className="text-sm opacity-80">{label}</dt>
+      <dd key={value} className="font-semibold motion-safe:animate-settle">{value || "Not selected"}</dd>
+    </div>)}
+  </dl>;
 }
 
-export function VisitPlanner({ initialService, initialDoctor, options }: { initialService: string; initialDoctor: string; options: { id: string; name: string }[] }) {
+type PlannerProps = {
+  initialService: string;
+  initialDoctor: string;
+  options: { id: string; name: string }[];
+};
+
+const primary = "inline-flex items-center justify-center rounded-xl bg-(--primary-action) px-5 py-3 font-semibold text-white hover:bg-[#254c73]";
+const selectStyle = "mt-2 block min-h-12 w-full rounded-xl border border-(--rule) bg-(--surface) px-3 font-normal";
+
+export function VisitPlanner(props: PlannerProps) {
   const { visit, ready, error, save } = useDemoVisit();
-  const [days, setDays] = useState<string[]>([]);
   const [confirmed, setConfirmed] = useState(false);
-  useEffect(() => setDays(upcomingDays()), []);
-  if (confirmed && visit) return <div className="interior-card interior-card-wide" role="status">
-    <CalendarDays aria-hidden="true" />
+  if (!ready) return <div role="status" className="text-center">Loading visit options...</div>;
+  if (confirmed && visit) return <div className={visitConfirmation} role="status">
+    <CheckCircle2 className="motion-safe:animate-confirm" aria-hidden="true" size={32} />
     <h2>Demo visit saved</h2>
     <Summary visit={visit} />
-    <Link className="interior-link" href="/portal">Manage visit in patient portal →</Link>
+    <Link className={primary} href="/portal">Manage visit in patient portal &rarr;</Link>
   </div>;
-  return <form className="interior-card interior-card-wide visit-form" onSubmit={event => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const service = options.find(option => option.id === data.get("service"));
-    if (service && save({ service: service.name, doctor: String(data.get("doctor")), day: String(data.get("day")), time: String(data.get("time")) })) setConfirmed(true);
-  }}>
-    {visit && <div><h2>Current demo visit</h2><Summary visit={visit} /></div>}
-    <label>Type of care
-      <select required name="service" defaultValue={initialService}>
-        <option value="">Choose a service</option>
-        {options.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
-      </select>
-    </label>
-    <label>Dentist
-      <select required name="doctor" defaultValue={initialDoctor}>
-        <option value="">Choose a dentist</option>
-        {sampleDoctors.map(({ name, role }) => <option key={name} value={name}>{name} · {role}</option>)}
-      </select>
-    </label>
-    <label>Visit date
-      <select required name="day" defaultValue="">
-        <option value="">Choose a weekday</option>
-        {days.map(day => <option key={day}>{day}</option>)}
-      </select>
-    </label>
-    <label>Time at the clinic
-      <select required name="time" defaultValue="">
-        <option value="">Choose a time</option>
-        {times.map(time => <option key={time}>{time}</option>)}
-      </select>
-    </label>
-    <button className="interior-button" disabled={!ready}>{visit ? "Replace demo visit" : "Book demo visit"}</button>
-    {error && <p role="alert">{error}</p>}
+  return <VisitForm {...props} visit={visit} error={error} onSave={next => setConfirmed(save(next))} />;
+}
+
+function VisitForm({ options, initialDoctor, initialService, visit, error, onSave }: PlannerProps & {
+  visit: Visit | null;
+  error: string;
+  onSave: (next: Visit) => void;
+}) {
+  const [days] = useState(upcomingDays);
+  const [service, setService] = useState(initialService || options.find(o => o.name === visit?.service)?.id || "");
+  const [doctor, setDoctor] = useState(initialDoctor || visit?.doctor || "");
+  const [day, setDay] = useState(visit && days.includes(visit.day) ? visit.day : "");
+  const [time, setTime] = useState(day ? visit?.time || "" : "");
+  const draft = { service: options.find(o => o.id === service)?.name || "", doctor, day, time };
+
+  return <form className="mx-auto grid max-w-260 overflow-hidden rounded-3xl border border-(--rule) bg-(--surface) md:grid-cols-[3fr_2fr]"
+    onSubmit={event => {
+      event.preventDefault();
+      onSave(draft);
+    }}>
+    <div className="grid min-w-0 gap-5 p-5 sm:p-9 [&_label]:min-w-0">
+      {visit && <details className="rounded-xl bg-(--section-tint) px-4 py-3">
+        <summary className="cursor-pointer font-semibold">Current demo visit</summary>
+        <Summary visit={visit} />
+      </details>}
+      <label className="font-semibold">Type of care
+        <select required className={selectStyle} name="service" value={service} onChange={e => setService(e.target.value)}>
+          <option value="">Choose a service</option>
+          {options.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
+        </select>
+      </label>
+      <label className="font-semibold">Dentist
+        <select required className={selectStyle} name="doctor" value={doctor} onChange={e => setDoctor(e.target.value)}>
+          <option value="">Choose a dentist</option>
+          {sampleDoctors.map(({ name, role }) => <option key={name} value={name}>{name} &middot; {role}</option>)}
+        </select>
+      </label>
+      <label className="font-semibold">Visit date
+        <select required className={selectStyle} name="day" value={day} onChange={e => setDay(e.target.value)}>
+          <option value="">Choose a weekday</option>
+          {days.map(date => <option key={date}>{date}</option>)}
+        </select>
+      </label>
+      <fieldset className="min-w-0">
+        <legend className="mb-2 font-semibold">Time at the clinic</legend>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {times.map(slot => <label key={slot} className="cursor-pointer">
+            <input className="peer sr-only" type="radio" name="time" required value={slot}
+              checked={time === slot} onChange={() => setTime(slot)} />
+            <span className="block motion-safe:transition-[background-color,color,translate] motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0 rounded-xl border border-(--rule) py-3 text-center text-sm font-semibold hover:border-(--blue)
+              peer-checked:border-(--primary-action) peer-checked:bg-(--primary-action) peer-checked:text-white
+              peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--blue)">{slot}</span>
+          </label>)}
+        </div>
+      </fieldset>
+    </div>
+    <aside className="flex flex-col p-6 text-white [background:var(--home-blue-gradient)] sm:p-9">
+      <h2 className="text-2xl font-semibold tracking-tight">Your visit</h2>
+      <Summary visit={draft} />
+      <div className="mt-auto border-t border-white/25 pt-5">
+        <p className="mb-4 text-sm leading-relaxed text-blue-100">
+          {visit ? "Saving replaces your current demo visit in this tab." : "This demo saves your choices in this tab only."}
+        </p>
+        <button className="motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 w-full rounded-xl bg-white px-3 py-3 font-bold text-[#102d53] hover:bg-blue-100 focus-visible:outline-white">
+          {visit ? "Replace demo visit" : "Book demo visit"}
+        </button>
+        {error && <p role="alert" className="mt-3">{error}</p>}
+      </div>
+    </aside>
   </form>;
 }
 
 export function DemoPortal() {
   const { visit, ready, error, save } = useDemoVisit();
   const [cancelled, setCancelled] = useState(false);
-  return <div className="interior-card interior-card-wide">
-    <CalendarDays aria-hidden="true" />
-    <div aria-live="polite">
-      <h2>{!ready ? "Loading…" : visit ? "Your demo visit" : cancelled ? "Demo visit cancelled" : "No demo visit booked"}</h2>
-      {visit && <Summary visit={visit} />}
-      {error && <p role="alert">{error}</p>}
-    </div>
-    <div className="visit-actions">
-      <Link className="interior-link" href="/book">{visit ? "Reschedule" : "Book a demo visit"} →</Link>
-      {visit && <button type="button" onClick={() => setCancelled(save(null))}>Cancel demo visit</button>}
-    </div>
-    <div className="planner-summary">
-      <h2>Sample history</h2>
-      <p>Routine checkup · May 6, 2025<br />Dr. Sara Ellis · Completed</p>
-    </div>
+  const [confirming, setConfirming] = useState(false);
+  return <div className="mx-auto grid max-w-240 items-start gap-6 md:grid-cols-[3fr_2fr]">
+    <section className="rounded-3xl border border-(--rule) bg-(--surface) p-6 sm:p-8">
+      <CalendarDays className="mb-4 text-(--blue)" aria-hidden="true" size={30} />
+      <div aria-live="polite">
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight">
+          {!ready ? "Loading..." : visit ? "Your demo visit" : cancelled ? "Demo visit cancelled" : "No demo visit booked"}
+        </h2>
+        {visit && <Summary visit={visit} />}
+        {error && <p role="alert">{error}</p>}
+      </div>
+      {ready && (confirming && visit ? <div className="motion-safe:animate-settle border-t border-(--rule) pt-4">
+        <p className="mb-3 font-semibold">Remove this demo visit from this tab?</p>
+        <div className="flex flex-wrap items-center gap-4">
+          <button autoFocus className={primary} onClick={() => setConfirming(false)}>Keep visit</button>
+          <button className="font-semibold text-(--blue) underline" onClick={() => {
+            if (save(null)) {
+              setCancelled(true);
+              setConfirming(false);
+            }
+          }}>Confirm cancellation</button>
+        </div>
+      </div> : <div className="flex flex-wrap items-center gap-4">
+        <Link className={primary} href="/book">{visit ? "Reschedule" : "Book a demo visit"} &rarr;</Link>
+        {visit && <button className="text-(--muted) underline" onClick={() => setConfirming(true)}>Cancel demo visit</button>}
+      </div>)}
+    </section>
+    <section className="rounded-3xl bg-(--section-tint) p-6 sm:p-8">
+      <h2 className="text-xl font-semibold">Sample history</h2>
+      <p className="mt-5 flex items-center gap-2 text-sm text-(--blue)"><CheckCircle2 size={17} /> Completed</p>
+      <p className="mt-2 font-semibold">Routine checkup</p>
+      <p className="mt-1 text-(--muted)">May 6, 2025<br />Dr. Sara Ellis</p>
+      <Link className={interiorLink + " mt-5"} href="/doctors">Meet the dentists &rarr;</Link>
+    </section>
   </div>;
 }

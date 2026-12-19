@@ -1,56 +1,85 @@
+import { headingLabel, sectionHeading } from "../ui/classes";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "../clinic/services";
 
+const serviceArt = `service-art w-[min(100%,clamp(95px,10vw,135px))] aspect-[480_/_500]
+  [background:url('/images/clinic/service-icons.webp')_var(--offset)_center_/_452.5%_144.8%_no-repeat]
+  motion-safe:[transition:transform_.25s_ease] max-[481px]:w-21`;
+
+const serviceArtwork: Record<string, string> = {
+  general: "[--offset:0%] [clip-path:inset(0_10%_0_0)] mr-[-10%]",
+  implants: "[--offset:24%] [clip-path:inset(0_11%_0_1%)]",
+  orthodontics: "[--offset:50%]",
+  cosmetic: "[--offset:76%] [clip-path:inset(0_4%_0_9%)]",
+  preventive: "[--offset:100%] [clip-path:inset(0_0_0_7%)] ml-[-9%]",
+  kids: "art-kids  before:content-[''] before:absolute before:[background:url('/images/clinic/service-icons.webp')_76%_center_/_452.5%_144.8%_no-repeat] before:[clip-path:inset(0_4%_0_9%)] before:inset-[3%_24%_21%_0] before:[transform:scaleX(-1)_rotate(9deg)] after:content-[''] after:absolute after:[background:url('/images/clinic/service-icons.webp')_76%_center_/_452.5%_144.8%_no-repeat] after:[clip-path:inset(0_4%_0_9%)] after:inset-[36%_0_6%_42%] after:[transform:rotate(10deg)]",
+};
+
 function DentureIcon() {
-  return <svg className="service-art art-dentures" viewBox="0 0 160 166" aria-hidden="true">
+  return <svg className={`${serviceArt} art-dentures`} viewBox="0 0 160 166" aria-hidden="true">
     <defs>
-      <linearGradient id="denture-rim" x2="0" y2="1">
-        <stop stopColor="#647685"/><stop offset=".16" stopColor="#faffff"/>
-        <stop offset=".33" stopColor="#95dce6"/><stop offset=".66" stopColor="#3091a7"/>
-        <stop offset=".9" stopColor="#14506a"/><stop offset="1" stopColor="#092b40"/>
+      <linearGradient id="gum" x2="0" y2="1">
+        <stop stopColor="#e3f9ff" /><stop offset=".45" stopColor="#a2d9e9" />
+        <stop offset=".78" stopColor="#579cb8" /><stop offset="1" stopColor="#295875" />
       </linearGradient>
-      <radialGradient id="denture-enamel" cx=".38" cy=".3" r=".76">
-        <stop stopColor="#fff"/><stop offset=".32" stopColor="#e6e6e8"/>
-        <stop offset=".75" stopColor="#c2c1c5"/><stop offset=".94" stopColor="#888b95"/>
-        <stop offset="1" stopColor="#535667"/>
+      <radialGradient id="porcelain" cx=".36" cy=".22" r=".83">
+        <stop stopColor="white" /><stop offset=".55" stopColor="#f7fbff" />
+        <stop offset=".85" stopColor="#d7dce1" /><stop offset="1" stopColor="#9ca8b4" />
       </radialGradient>
-      <g id="denture-crown">
-        <path fill="url(#denture-enamel)" stroke="#626575" strokeWidth=".8" d="M-13 12Q-17-15 0-16Q17-15 13 12Q12 17 0 17T-13 12"/>
-        <path fill="white" opacity=".8" d="M-10 0Q-10-12 3-11Q-6-8-10 0"/>
+      <g id="molar">
+        <path d="M-11-6Q-11-13 0-12Q12-13 11-5L9 7Q7 13 0 12Q-9 13-10 6Z" fill="url(#porcelain)" stroke="#8094a6" strokeWidth=".8"/>
+        <path d="M-9-6Q-6-14 7-9Q12-4 5-2Q-8 1-9-6" fill="#fff" opacity=".8"/>
+        <path d="M-5-6Q-1-3 5-7" stroke="#c6d3de" fill="none"/>
       </g>
-      <g id="denture-plate">
-        <path fill="url(#denture-rim)" stroke="#a3b5c5" d="M9 50Q4 16 25 26Q80 48 135 26Q156 16 151 50C146 83 14 83 9 50Z"/>
-        <path fill="none" stroke="#ddfcff" strokeWidth="2" opacity=".8" d="M13 36Q80 75 147 36"/>
-        <use href="#denture-crown" transform="translate(19 52) rotate(-18) scale(.7 .78)"/>
-        <use href="#denture-crown" transform="translate(141 52) rotate(18) scale(.7 .78)"/>
-        <use href="#denture-crown" transform="translate(40 60) rotate(-11) scale(.86 .92)"/>
-        <use href="#denture-crown" transform="translate(120 60) rotate(11) scale(.86 .92)"/>
-        <use href="#denture-crown" transform="translate(66 65) rotate(-4)"/>
-        <use href="#denture-crown" transform="translate(94 65) rotate(4)"/>
+      <g id="incisor">
+        <path d="M-11-13Q-11-17-5-17H7Q12-17 11-10L9 9Q8 17 0 17Q-9 16-10 8Z" fill="url(#porcelain)" stroke="#8194a7" strokeWidth=".8"/>
+        <path d="M-8 2V-12Q-8-15 5-14" stroke="white" strokeWidth="2" fill="none"/>
       </g>
     </defs>
-    <use href="#denture-plate" transform="translate(8 163) scale(.9 -.91)"/>
-    <use href="#denture-plate"/>
+    <g transform="rotate(-16 80 82)">
+      <path d="M9 48C8 28 46 25 45 45C43 70 52 87 80 87S117 70 115 45C114 25 152 28 151 48L144 88C134 148 26 148 16 88Z"
+        fill="#5288a4" stroke="#416782"/>
+      <path d="M9 46C14 114 146 114 151 46L146 94C138 153 22 153 14 94Z" fill="url(#gum)" stroke="#507994"/>
+      <path d="M21 99C40 140 120 140 139 99" fill="none" stroke="#d9f8ff" strokeWidth="2" opacity=".65"/>
+      {[-1, 1].map(side => <g key={side} transform={`translate(80 0) scale(${side} 1)`}>
+        <use href="#molar" transform="translate(53 35) scale(1.17 1)" />
+        <use href="#molar" transform="translate(55 49) scale(1.2 1)" />
+        <use href="#molar" transform="translate(55 64) scale(1.12 1.1)" />
+        <use href="#incisor" transform="translate(48 79) rotate(18) scale(.85 .88)" />
+        <use href="#incisor" transform="translate(31 88) rotate(11) scale(.95 1)" />
+        <use href="#incisor" transform="translate(11 92) rotate(3)" />
+      </g>)}
+    </g>
   </svg>;
 }
 
 export function ServiceExplorer() {
-  return <div className="service-explorer">
-    <header className="home-section-heading">
-      <div className="home-heading-label">
+  return <div className="w-[min(94%,1200px)] m-auto text-center [&_.home-section-heading]:[--blue:light-dark(#2673b7,#92c8ff)]
+    [&_.home-section-heading]:mb-0 [&_.home-heading-label_p]:text-(--muted)
+    [&_:focus-visible]:outline-(--blue)">
+    <header className={sectionHeading}>
+      <div className={headingLabel}>
         <h2 id="home-services-title"><span>Find the dental care you need</span></h2>
         <p>Choose a service to see what it covers.</p>
       </div>
     </header>
-    <ul className="service-options">
+    <ul className="service-options flex flex-wrap justify-center gap-y-6.5 my-[clamp(28px,3.5vw,48px)]
+      [&_li]:w-[calc(100%_/_7)] [&_li]:text-center [&_.art-dentures]:bg-none
+      [&_.art-dentures]:[filter:drop-shadow(0_3px_3px_#06142666)] [&_.art-kids]:relative [&_.art-kids]:bg-none
+      [&_a]:grid [&_a]:justify-items-center [&_a]:gap-[15px] [&_a]:px-[5px]
+      [&_a]:text-[length:clamp(16px,1.45vw,21px)] [&_a]:leading-[1.25] [&_a]:font-semibold [&_a]:text-balance
+      [&_a:is(:hover,_:focus-visible)]:text-(--blue)
+      motion-safe:[&_a:is(:hover,_:focus-visible)_.service-art]:[transform:translateY(-7px)_scale(1.06)]
+      max-[1201px]:[&_li]:w-[25%] max-[681px]:[&_li]:w-[33.333%] max-[481px]:[&_li]:w-1/2
+      max-[481px]:[&_a]:text-[15px] max-[481px]:[&_a]:gap-2">
       {services.map(({ id, name }) => <li key={id}>
         <Link href={`/services#${id}`}>
-          {id === "dentures" ? <DentureIcon /> : <span className={`service-art art-${id}`} aria-hidden="true" />}
+          {id === "dentures" ? <DentureIcon /> : <span className={`${serviceArt} ${serviceArtwork[id]}`} aria-hidden="true" />}
           {name}
         </Link>
       </li>)}
     </ul>
-    <Link className="all-services" href="/services">All dental services <ArrowUpRight size={17} aria-hidden="true" /></Link>
+    <Link className="all-services inline-flex items-center gap-1.5 text-(--blue) font-semibold hover:underline" href="/services">All dental services <ArrowUpRight size={17} aria-hidden="true" /></Link>
   </div>;
 }

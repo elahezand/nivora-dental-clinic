@@ -1,12 +1,12 @@
 import { ClinicOverview } from "../components/home/clinic-overview";
 import { Hero } from "../components/home/hero";
 import { HomeMotion } from "../components/home/home-motion";
-import "../components/home/home-motion.css";
+import styles from "../components/home/home-motion.module.css";
 
 export default function Home() {
-  return <>
+  return <div className={`${styles.motion} contents`}>
     <Hero />
     <ClinicOverview />
     <HomeMotion />
-  </>;
+  </div>;
 }

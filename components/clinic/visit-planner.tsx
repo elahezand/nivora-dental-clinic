@@ -4,23 +4,10 @@ import { interiorLink, visitConfirmation } from "../ui/classes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, Clock, Stethoscope, UserRound, CheckCircle2 } from "lucide-react";
-import { sampleDoctors } from "./doctor-profiles";
+import { sampleDoctors } from "./doctors";
+import { readVisit, times, upcomingDays, type Visit } from "./visit";
 
 const key = "nivora.demo.visit";
-const times = ["9:00 am", "10:30 am", "12:00 pm", "2:00 pm", "3:30 pm"];
-type Visit = { service: string; doctor: string; day: string; time: string };
-
-function upcomingDays() {
-  const date = new Date();
-  const days: string[] = [];
-  while (days.length < 10) {
-    date.setDate(date.getDate() + 1);
-    if (date.getDay() !== 0 && date.getDay() !== 6) {
-      days.push(date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }));
-    }
-  }
-  return days;
-}
 
 function useDemoVisit() {
   const [visit, setVisit] = useState<Visit | null>(null);
@@ -28,8 +15,7 @@ function useDemoVisit() {
   const [error, setError] = useState("");
   useEffect(() => {
     try {
-      const data = JSON.parse(sessionStorage.getItem(key) ?? "null");
-      if (data && [data.service, data.doctor, data.day, data.time].every(value => typeof value === "string")) setVisit(data);
+      setVisit(readVisit(sessionStorage.getItem(key)));
     } catch {
       setError("This tab could not load the demo visit. Check your browser storage settings.");
     }

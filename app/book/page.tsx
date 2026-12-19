@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Interior } from "../../components/layout/interior";
 import { VisitPlanner } from "../../components/clinic/visit-planner";
 import { services } from "../../components/clinic/services";
-import { sampleDoctors } from "../../components/clinic/doctor-profiles";
+import { sampleDoctors } from "../../components/clinic/doctors";
 
 export const metadata: Metadata = { title: "Book Appointment" };
 const bookingOptions = services.map(({ id, name }) => ({ id, name }));

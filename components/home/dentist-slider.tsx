@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 import { useState } from "react";
-import { sampleDoctors } from "../clinic/doctor-profiles";
+import { sampleDoctors } from "../clinic/doctors";
 
 const count = sampleDoctors.length;
 

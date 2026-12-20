@@ -18,7 +18,7 @@ export function DoctorProfiles() {
           <p className="mt-1 font-medium text-(--blue)">{role}</p>
           <p className="mt-3 mb-5 leading-relaxed text-(--muted)">{bio}</p>
           <Link href={`/book?doctor=${id}`} aria-label={`Book a demo visit with ${name}`}
-            className="mt-auto inline-flex w-fit items-center gap-2 font-semibold text-(--blue) hover:underline">
+            className="mt-auto inline-flex min-h-12 items-center justify-between gap-2 rounded-xl bg-(--surface-tint) px-4 font-semibold text-(--blue) motion-safe:transition-colors hover:bg-(--primary-action) hover:text-white">
             Book a demo visit <ArrowRight size={17} />
           </Link>
         </div>

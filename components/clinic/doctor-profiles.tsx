@@ -10,7 +10,7 @@ export function DoctorProfiles() {
       <li key={id} className="group mx-auto motion-safe:animate-rise motion-safe:nth-2:[animation-delay:100ms]
         motion-safe:nth-3:[animation-delay:200ms] flex w-full max-w-100 flex-col">
         <div className={dentistFrame}>
-          <Image src="/images/clinic/dentists-cutout.png" alt="" fill sizes="(max-width: 767px) 1100px, 1200px"
+          <Image src="/images/clinic/dentists-cutout.webp" alt="" fill sizes="(max-width: 434px) 276vw, (max-width: 767px) 1200px, (max-width: 1369px) 87vw, 1200px"
             className="origin-bottom object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-within:scale-[1.035]" style={{ objectPosition: position }} />
         </div>
         <div className="flex flex-1 flex-col border-t border-(--rule) pt-5">

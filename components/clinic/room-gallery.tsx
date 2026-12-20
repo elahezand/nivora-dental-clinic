@@ -7,7 +7,7 @@ import { galleryFigure } from "../ui/classes";
 import { clinicRooms } from "./gallery";
 
 const rooms = [
-  { id: "reception", title: "Reception", src: "/images/clinic/reception-photoreal.png",
+  { id: "reception", title: "Reception", src: "/images/clinic/reception-photoreal.webp",
     alt: "Marble reception desk, central hallway, and glass-fronted dental treatment room" },
   ...clinicRooms,
 ];
@@ -56,7 +56,7 @@ export function RoomGallery() {
         <button aria-label="Close gallery" onClick={() => dialog.current?.close()}><X /></button>
       </div>
       {selected !== null && <Image key={current.id} src={current.src} alt={current.alt} width={index ? 1536 : 1942} height={index ? 1024 : 809}
-        sizes="94vw" className="max-h-[76dvh] w-full bg-[#061426] object-contain" />}
+        sizes="(min-width: 1532px) 1440px, 94vw" className="max-h-[76dvh] w-full bg-[#061426] object-contain" />}
     </dialog>
   </>;
 }

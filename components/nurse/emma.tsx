@@ -29,7 +29,11 @@ export function Emma({ state }: { state: NurseState }) {
     [filter:brightness(var(--scene-portrait-brightness))_drop-shadow(0_0_14px_light-dark(transparent,#64b7f461))]
     [&_img]:object-contain [&_img]:object-[center_top] [&:has(.emma-video.ready)_img]:hidden
     max-[621px]:w-[72%] max-[621px]:left-[32%]">
-    <Image src="/images/nurse/emma.webp" fill sizes="(max-width: 700px) 256px, 430px" quality={65} alt="Emma, Nivora Dental Clinic’s virtual nurse, wearing blue scrubs" preload />
+    <picture>
+      <source type="image/avif" media="(max-width: 700px)" srcSet="/images/nurse/emma-512.avif" />
+      <source type="image/avif" srcSet="/images/nurse/emma-512.avif 512w, /images/nurse/emma-882.avif 882w" sizes="430px" />
+      <Image src="/images/nurse/emma.webp" fill sizes="(max-width: 700px) 256px, 430px" quality={65} alt="Emma, Nivora Dental Clinic’s virtual nurse, wearing blue scrubs" loading="eager" fetchPriority="high" />
+    </picture>
     {clip && allowMotion && <EmmaVideo key={clip} source={clip} />}
   </div>;
 }

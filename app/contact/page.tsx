@@ -10,7 +10,7 @@ export default function ContactPage() {
   return <Interior title="Contact & location" description="This demo uses a fictional address, schedule and reception details.">
     <div className="grid items-stretch gap-6 lg:grid-cols-[1.2fr_1fr]">
       <div className="relative min-h-48 max-lg:aspect-[2.4] max-lg:order-last overflow-hidden rounded-3xl">
-        <Image src="/images/clinic/reception-photoreal.png" alt="The clinic reception desk" fill sizes="(min-width: 1024px) 50vw, 92vw" className="object-cover object-left" />
+        <Image src="/images/clinic/reception-photoreal.webp" alt="The clinic reception desk" fill sizes="(min-width: 1024px) 50vw, 92vw" className="object-cover object-left" />
       </div>
       <div className="grid divide-y divide-(--rule) [&_article]:grid [&_article]:grid-cols-[auto_1fr] [&_article]:gap-x-5 [&_article]:py-6
         [&_svg]:row-span-2 [&_svg]:mt-1 [&_svg]:text-(--blue) [&_h2]:text-xl [&_h2]:font-semibold [&_p]:mt-2 [&_p]:text-(--muted)">

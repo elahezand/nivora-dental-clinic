@@ -13,7 +13,7 @@ const parts = [
 
 // SVG image elements lack native lazy loading and srcset.
 const { props: artwork } = getImageProps({
-  src: "/images/clinic/implant-parts.png", width: 440, height: 660, alt: "",
+  src: "/images/clinic/implant-parts.webp", width: 440, height: 660, alt: "",
 });
 
 function ImplantModel({ step }: { step: number }) {

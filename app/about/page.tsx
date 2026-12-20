@@ -24,7 +24,7 @@ export default function AboutPage() {
         [&_img]:w-full [&_img]:h-auto [&_figcaption]:py-3.5 [&_figcaption]:px-5 [&_figcaption]:text-(--muted)
         [&_figcaption]:bg-(--surface) grid [place-items:end_center] pt-4.5
         [background:radial-gradient(ellipse_at_top,var(--surface),var(--surface-tint))] [&_img]:max-w-57.5">
-        <Image src="/images/nurse/emma.webp" width={882} height={1285} sizes="300px" alt="Emma, Nivora’s illustrated virtual guide" />
+        <Image src="/images/nurse/emma.webp" width={882} height={1285} sizes="230px" alt="Emma, Nivora’s illustrated virtual guide" />
       </figure>
     </div>
   </Interior>;

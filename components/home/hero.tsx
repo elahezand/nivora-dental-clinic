@@ -28,7 +28,11 @@ export function Hero() {
       overflow-hidden [background:light-dark(#eaf3ff,#101c30)] [container-type:size]">
       <div className="hero-scene absolute -z-3 top-1/2 left-1/2 [translate:-50%_-50%] w-[max(100cqw,240cqh)] aspect-[1920_/_800]
         max-[621px]:left-[54%] max-[621px]:[translate:-54%_-50%]">
-        <Image className="clinic-image object-cover [filter:var(--scene-image-filter)]" src="/images/clinic/reception.webp" alt="" fill sizes="(max-width: 621px) 560px, (max-width: 1032px) 1032px, 100vw" quality={65} preload />
+        <picture>
+          <source type="image/avif" media="(max-width: 621px)" srcSet="/images/clinic/reception-1080.avif" />
+          <source type="image/avif" srcSet="/images/clinic/reception-1080.avif 1080w, /images/clinic/reception-1920.avif 1920w" sizes="(max-width: 1080px) 1080px, 100vw" />
+          <Image className="clinic-image object-cover [filter:var(--scene-image-filter)]" src="/images/clinic/reception.webp" alt="" fill sizes="(max-width: 621px) 560px, (max-width: 1032px) 1032px, 100vw" quality={65} loading="eager" fetchPriority="high" />
+        </picture>
         <div className="absolute inset-0 opacity-[var(--scene-lights-opacity)] pointer-events-none
           [background:radial-gradient(ellipse_4%_10%_at_23.07%_21.5%,#fff8df_7%,#ffcf87b0_20%,#ffb66626_53%,transparent_100%),radial-gradient(ellipse_3.5%_9%_at_29.27%_24.38%,#fff8df_7%,#ffcf87a0_20%,#ffb66626_53%,transparent_100%),radial-gradient(ellipse_3.3%_8%_at_34.38%_26.38%,#fff8df_7%,#ffcf87a0_20%,#ffb66626_53%,transparent_100%),radial-gradient(ellipse_2.8%_4%_at_52.34%_3.63%,#fff2ccbc_7%,#ffd29441_30%,transparent_90%),radial-gradient(ellipse_2.25%_3%_at_51.04%_11.88%,#fff2ccbd_7%,#ffd29437_30%,transparent_90%),radial-gradient(ellipse_1.7%_2.5%_at_50%_18.25%,#fff2ccb0_7%,#ffd29437_30%,transparent_90%),radial-gradient(ellipse_1.5%_2%_at_49.43%_22.63%,#fff2cc96_7%,#ffd29437_30%,transparent_90%)]" aria-hidden="true">
           <div className="absolute inset-0 [filter:drop-shadow(0_3px_6px_#ffc273b0)] before:content-[''] before:absolute

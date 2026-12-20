@@ -10,7 +10,7 @@ function Housing({ part }: { part: string }) {
 export function DentalScanner() {
   return <div className={styles.scanner}>
     <div className={styles.scene} role="img" aria-label="A 3D dental scanner rotates around a model head">
-      <Image src="/images/clinic/scanner-base.png" width={1254} height={1254} sizes="(max-width: 760px) 360px, 440px" alt="" />
+      <Image src="/images/clinic/scanner-base.webp" width={1254} height={1254} sizes="(max-width: 400px) 90vw, (max-width: 760px) 360px, 440px" alt="" />
       <div className={styles.rotor} aria-hidden="true">
         <Housing part={styles.beam} />
         <Housing part={styles.source} />

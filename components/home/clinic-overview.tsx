@@ -105,7 +105,7 @@ export function ClinicOverview() {
           <h3>Full dentures</h3>
           <p>Replace all the teeth in the upper jaw, lower jaw or both.</p>
         </div>
-        <Image src="/images/clinic/dentures.png" width={1536} height={1024} sizes="(max-width: 680px) 230px, 470px" alt="Upper and lower full dentures" />
+        <Image src="/images/clinic/dentures.webp" width={1536} height={1024} sizes="(max-width: 680px) 230px, (max-width: 1240px) 38vw, 472px" alt="Upper and lower full dentures" />
         <div>
           <h3>Partial dentures</h3>
           <p>Fill gaps where some teeth are missing, alongside your natural teeth.</p>
@@ -220,7 +220,7 @@ export function ClinicOverview() {
             motion-safe:after:[border-right:2px_solid_#a5f4ff]
             motion-safe:after:[background:linear-gradient(90deg,transparent,#57dfff44)]
             motion-safe:after:animate-[scan-teeth_7s_ease-in-out_infinite]">
-            <Image src="/images/clinic/dental-radiograph.png" fill sizes="(max-width: 760px) 76vw, 38vw"
+            <Image src="/images/clinic/dental-radiograph.webp" fill sizes="(max-width: 760px) min(76vw, 420px), min(38vw, 580px)"
               alt="Panoramic dental X-ray on a chairside monitor" />
           </div>
         </div>

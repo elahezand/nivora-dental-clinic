@@ -22,8 +22,8 @@ export function DentistSlider() {
     <div className={`${dentistFrame} dentist-portrait scene:max-w-[calc(var(--scene-height)_-_225px)] self-end justify-self-center w-[min(100%,460px)]
       motion-safe:[&_img]:animate-[dentist-enter_.4s_ease-out] max-[681px]:w-[min(78%,255px)] max-[681px]:mb-5.5
       max-[681px]:[mask-image:linear-gradient(black_80%,transparent)]`} key={doctor.position}>
-      <Image src="/images/clinic/dentists-cutout.png" alt="" fill
-        fetchPriority="low" sizes="(max-width: 680px) 840px, min(127vw, 1470px)"
+      <Image src="/images/clinic/dentists-cutout.webp" alt="" fill
+        fetchPriority="low" sizes="(max-width: 680px) 765px, (max-width: 1086px) 127vw, 1380px"
         className="object-cover" style={{ objectPosition: doctor.position }} />
     </div>
     <div className="dentist-copy pt-0 pb-6.5 px-0 min-[1100px]:grid min-[1100px]:grid-cols-[max-content_1fr]
@@ -43,7 +43,7 @@ export function DentistSlider() {
         {sampleDoctors.map((item, i) => <button key={item.id} type="button" aria-pressed={i === index}
           onClick={() => setIndex(i)} className="flex items-center gap-2 rounded-full p-1 pr-3 text-sm font-semibold hover:bg-(--control-surface) aria-pressed:bg-(--home-navy) aria-pressed:text-white">
           <span className="relative size-10 overflow-hidden rounded-full bg-[#dcecff]">
-            <Image src="/images/clinic/dentists-cutout.png" alt="" fill sizes="120px" className="object-cover" style={{ objectPosition: item.position }} />
+            <Image src="/images/clinic/dentists-cutout.webp" alt="" fill sizes="120px" className="object-cover" style={{ objectPosition: item.position }} />
           </span>
           {item.name}
         </button>)}

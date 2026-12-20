@@ -106,3 +106,31 @@ test("navigation and content fit narrow and tablet widths", async ({ page, isMob
     }
   }
 });
+
+test("hero downloads one AVIF per picture and clinic photos decode", async ({ page, isMobile }) => {
+  const requests: string[] = [];
+  page.on("request", request => {
+    if (request.resourceType() === "image") requests.push(decodeURIComponent(request.url()));
+  });
+  await page.goto("/");
+  const pictures = page.locator(".hero picture img");
+  await expect(pictures).toHaveCount(2);
+  await pictures.evaluateAll(images => Promise.all(images.map(image => (image as HTMLImageElement).decode())));
+  const hero = requests.filter(url => /\/(reception|emma)(-\d+)?\.(avif|webp)/.test(url));
+  expect(hero).toHaveLength(2);
+  expect(hero.every(url => url.endsWith(".avif"))).toBeTruthy();
+  if (isMobile) {
+    expect(hero.some(url => url.endsWith("reception-1080.avif"))).toBeTruthy();
+    expect(hero.some(url => url.endsWith("emma-512.avif"))).toBeTruthy();
+  }
+  for (const path of ["/", "/gallery", "/doctors", "/contact", "/services", "/about"]) {
+    if (path !== "/") await page.goto(path);
+    const images = page.locator("main img");
+    await expect(images.first()).toBeAttached();
+    await images.evaluateAll(nodes => Promise.all(nodes.map(node => {
+      const image = node as HTMLImageElement;
+      image.loading = "eager";
+      return image.decode();
+    })));
+  }
+});

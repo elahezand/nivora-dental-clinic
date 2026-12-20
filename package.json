@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/visit.test.mjs"
+    "test": "node --import tsx --test tests/visit.test.mjs tests/visit-flow.test.tsx",
+    "test:e2e": "playwright test",
+    "audit:home": "node tests/lighthouse.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
@@ -18,11 +20,19 @@
     "zustand": "^5.0.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.0.0",
+    "@types/jsdom": "^21.1.7",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "chrome-launcher": "1.2.3",
+    "jsdom": "^26.1.0",
+    "lighthouse": "^12.8.2",
     "tailwindcss": "^4.0.0",
-    "typescript": "^5.9.0"
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.0",
+    "web-vitals": "^6.2.3"
   }
 }

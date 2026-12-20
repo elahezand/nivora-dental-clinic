@@ -4,3 +4,8 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 
+
+.local-unused-clinic-images/
+playwright-report/
+test-results/
+.lighthouse/

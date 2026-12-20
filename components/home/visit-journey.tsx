@@ -48,13 +48,14 @@ export function VisitJourney({ children }: { children: ReactNode }) {
           frames.push({ offset: .75, opacity: 0, transform: position() + " scale(.7)" },
             { offset: 1, opacity: 0, transform: position() });
         }
+        // Keep every step readable while the tooth highlights the current one.
         const copy = stops[i].nextElementSibling!;
         animations.push(copy.animate([
-          { offset: 0, opacity: 0, transform: "translateY(8px)" },
-          { offset: at, opacity: 0, transform: "translateY(8px)" },
-          { offset: at + .035, opacity: 1, transform: "none" },
-          { offset: .97, opacity: 1, transform: "none" },
-          { offset: 1, opacity: 0, transform: "none" }
+          { offset: 0, transform: "none" },
+          { offset: at, transform: "none" },
+          { offset: at + .025, transform: "translateY(-4px)" },
+          { offset: at + .055, transform: "none" },
+          { offset: 1, transform: "none" },
         ], options));
       });
       animations.push(tooth.animate(frames, options));

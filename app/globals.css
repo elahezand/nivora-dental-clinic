@@ -1,7 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant book (@media (prefers-reduced-motion: no-preference));
+@custom-variant scene (@media (min-width: 1100px) and (min-height: 680px) and (prefers-reduced-motion: no-preference));
+
 @theme inline {
-  --font-heading: var(--heading-font);
+  --font-sans: var(--clinic-font), Arial, sans-serif;
+  --font-heading: var(--font-sans);
 }
 
 @theme {
@@ -23,6 +27,7 @@
 
 @layer base {
   :root {
+    --turquoise: #63e3e5;
     --home-navy: #102d53;
     --home-blue-gradient: linear-gradient(112deg, light-dark(#10365e, #0b233d), light-dark(#205d92, #17436b) 60%, light-dark(#124273, #0d3053));
     --section-base: light-dark(white, #0e1d30);
@@ -38,7 +43,6 @@
     --page: light-dark(#f3f6fe, #0b1525);
     --rule: light-dark(#d3e0f2, #304761);
     --site-content-width: 1260px;
-    --heading-font: "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
     --card-radius: 22px;
     --primary-action: #064e9e;
     --muted: light-dark(#344d6c, #bacce1);
@@ -61,7 +65,7 @@
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0s !important; transition-duration: 0s !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   }
 
   :root[data-theme="light"] { color-scheme: light; }
@@ -99,11 +103,6 @@
 @keyframes kids-grin { 0%, 72%, 100% { opacity: 1; } 27% { opacity: 0; } }
 
 @keyframes kids-giggle { 0%, 72%, 100% { opacity: 0; } 27% { opacity: 1; } }
-
-@keyframes implant-float {
-  from { transform: translateY(6px); }
-  to { transform: translateY(-7px); }
-}
 
 @keyframes faq-reveal {
   from { opacity: 0; transform: translateY(-6px); }

@@ -1,10 +1,8 @@
 "use client";
 
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, CircleUserRound, MapPin, RotateCcw, Stethoscope } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useVisit } from "../../stores/visit";
 import { directions } from "../nurse/directions";
 import { Emma } from "../nurse/emma";
@@ -22,15 +20,15 @@ export function Hero() {
   const action = useVisit((store) => store.action);
   const select = useVisit((store) => store.select);
   const direction = action ? directions[action] : null;
-  const reducedMotion = useReducedMotion();
 
-  return <section className="hero [--hero-stage-height:clamp(420px,38vw,650px)] relative isolate grid grid-cols-[minmax(0,1fr)]
+  return <section className="hero book:min-h-[var(--scene-height)] book:grid-rows-[minmax(var(--hero-stage-height),1fr)_auto]
+    [--hero-stage-height:clamp(420px,38vw,650px)] relative isolate grid grid-cols-[minmax(0,1fr)]
     grid-rows-[var(--hero-stage-height)_auto] bg-(--section-tint) z-1 max-[621px]:[--hero-stage-height:425px]" aria-labelledby="hero-title">
     <div className="[mask-image:linear-gradient(to_top,var(--home-mask))] [grid-area:1_/_1_/_3_/_2] relative isolate
       overflow-hidden [background:light-dark(#eaf3ff,#101c30)] [container-type:size]">
-      <div className="absolute -z-3 top-1/2 left-1/2 [translate:-50%_-50%] w-[max(100cqw,240cqh)] aspect-[1920_/_800]
+      <div className="hero-scene absolute -z-3 top-1/2 left-1/2 [translate:-50%_-50%] w-[max(100cqw,240cqh)] aspect-[1920_/_800]
         max-[621px]:left-[54%] max-[621px]:[translate:-54%_-50%]">
-        <Image className="clinic-image object-cover [filter:var(--scene-image-filter)]" src="/images/clinic/reception.webp" alt="" fill sizes="(max-width: 1032px) 1032px, 100vw" preload />
+        <Image className="clinic-image object-cover [filter:var(--scene-image-filter)]" src="/images/clinic/reception.webp" alt="" fill sizes="(max-width: 621px) 560px, (max-width: 1032px) 1032px, 100vw" quality={65} preload />
         <div className="absolute inset-0 opacity-[var(--scene-lights-opacity)] pointer-events-none
           [background:radial-gradient(ellipse_4%_10%_at_23.07%_21.5%,#fff8df_7%,#ffcf87b0_20%,#ffb66626_53%,transparent_100%),radial-gradient(ellipse_3.5%_9%_at_29.27%_24.38%,#fff8df_7%,#ffcf87a0_20%,#ffb66626_53%,transparent_100%),radial-gradient(ellipse_3.3%_8%_at_34.38%_26.38%,#fff8df_7%,#ffcf87a0_20%,#ffb66626_53%,transparent_100%),radial-gradient(ellipse_2.8%_4%_at_52.34%_3.63%,#fff2ccbc_7%,#ffd29441_30%,transparent_90%),radial-gradient(ellipse_2.25%_3%_at_51.04%_11.88%,#fff2ccbd_7%,#ffd29437_30%,transparent_90%),radial-gradient(ellipse_1.7%_2.5%_at_50%_18.25%,#fff2ccb0_7%,#ffd29437_30%,transparent_90%),radial-gradient(ellipse_1.5%_2%_at_49.43%_22.63%,#fff2cc96_7%,#ffd29437_30%,transparent_90%)]" aria-hidden="true">
           <div className="absolute inset-0 [filter:drop-shadow(0_3px_6px_#ffc273b0)] before:content-[''] before:absolute
@@ -61,15 +59,11 @@ export function Hero() {
           <button className="shrink-0 grid place-items-center w-7 h-7 text-(--blue) rounded-[7px] hover:bg-(--control-surface)" type="button" onClick={() => select(null)} aria-label="Reset Emma’s greeting"><RotateCcw size={15} /></button>
         </div>}
         <div className="emma-message" aria-live="polite" aria-atomic="true">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div key={action ?? "welcome"} initial={{ opacity: 0, y: reducedMotion ? 0 : 9 }}
-              animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reducedMotion ? 0 : -5 }}
-              transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}>
+          <div key={action ?? "welcome"} className={action ? "motion-safe:animate-settle" : undefined}>
               <p className="emma-message-title text-(--ink) text-[length:clamp(20px,1.82vw,30px)] font-bold leading-[1.16]
                 tracking-[-.035em] text-balance max-[621px]:text-[length:clamp(17px,4.1vw,24px)]">{direction ? direction.title : <>Welcome to<br /><strong>Nivora</strong> Dental&nbsp;Clinic</>}</p>
               <p className="mt-1.5 text-(--muted) text-[length:clamp(14px,1.12vw,18px)] leading-[1.45] max-[621px]:text-[13px]">{direction?.message ?? "How can we help you today?"}</p>
-            </motion.div>
-          </AnimatePresence>
+          </div>
         </div>
         {direction?.nextStep && <Link className="inline-flex items-center gap-1.5 mt-3 py-1.5 px-[9px] rounded-[9px] bg-(--control-surface) text-(--blue)
           font-bold text-[13px] leading-[1.25] hover:underline [&_svg]:shrink-0 max-[621px]:text-[13px]" href={direction.nextStep.href}>{direction.nextStep.label} <ArrowRight size={15} /></Link>}
@@ -85,9 +79,9 @@ export function Hero() {
         text-center [transition:background_.18s,translate_.18s] hover:[translate:0_-3px] aria-pressed:border-[#4285ce]
         aria-pressed:bg-[#dceaff] min-[1050px]:flex-row min-[1050px]:gap-[9px] min-[1050px]:min-h-13.5
         max-[621px]:min-h-11.5 max-[621px]:flex-row max-[621px]:gap-1.5 max-[621px]:px-1.5
-        [&:not(.primary-action)]:[--blue:#a0d4ff] [&:not(.primary-action)]:text-[#e6f4ff]
+        [&:not(.primary-action)]:[--blue:var(--turquoise)] [&:not(.primary-action)]:text-white
         [&:not(.primary-action)]:border-transparent [&:not(.primary-action)]:bg-transparent
-        [&:not(.primary-action):is(:hover,_[aria-pressed='true'])]:border-(--blue) [&:not(.primary-action):is(:hover,_[aria-pressed='true'])]:bg-[#315d89]
+        [&:not(.primary-action):is(:hover,_[aria-pressed='true'])]:border-(--blue) [&:not(.primary-action):is(:hover,_[aria-pressed='true'])]:bg-white/10
         focus-visible:[outline:2px_solid_#b7dcff] focus-visible:outline-offset-[2px]
         ${id === "book" ? `primary-action max-[621px]:[&_.action-label]:max-w-none [&.primary-action]:text-white
         [&.primary-action]:border-[#91afca] [&.primary-action]:[background:linear-gradient(150deg,#416a90,#254c73)]
@@ -96,7 +90,7 @@ export function Hero() {
         [&_.action-icon]:text-white max-[621px]:[&.primary-action]:col-span-full max-[621px]:[&.primary-action]:justify-self-center
         max-[621px]:[&.primary-action]:px-5` : ``}`} aria-controls="emma" aria-pressed={action === id} onClick={() => {
         select(id);
-        document.getElementById("emma")?.scrollIntoView({ block: "nearest", behavior: reducedMotion ? "instant" : "smooth" });
+        document.getElementById("emma")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       }}>
         <span className="action-icon motion-safe:[&_svg]:transition-transform motion-safe:[&_svg]:duration-300
           motion-safe:[.hero-action:hover_&_svg]:scale-115 motion-safe:[.hero-action:hover_&_svg]:-rotate-6 grid place-items-center text-(--blue) [&_svg]:w-[clamp(19px,1.7vw,24px)] [&_svg]:h-auto"><Icon size={36} /></span>

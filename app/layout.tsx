@@ -1,10 +1,28 @@
+import { FooterPage } from "../components/layout/footer-page";
+import { CheckupPanel } from "../components/home/checkup-panel";
 import { footerColumn } from "../components/ui/classes";
 import type { Metadata } from "next";
 import Link from "next/link";
+import localFont from "next/font/local";
 import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Header } from "../components/layout/header";
 import { Brand } from "../components/ui/brand";
 import "./globals.css";
+
+const jakarta = localFont({
+  src: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+  weight: "200 800",
+  variable: "--clinic-font",
+  display: "swap",
+});
+
+const footerQuote = localFont({
+  src: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-italic.woff2",
+  weight: "200 800",
+  style: "italic",
+  preload: false,
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: { default: "Nivora Dental Clinic | Dental Care & Aesthetic Dentistry", template: "%s | Nivora Dental Clinic" },
@@ -12,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" suppressHydrationWarning>
+  return <html lang="en" className={`${jakarta.variable} has-[dialog[open]]:overflow-hidden book:has-[.home-overview]:scroll-pt-[var(--nav-height)] book:[--nav-height:calc(clamp(76px,5.7vw,96px)_+_1px)] book:[--scene-height:calc(100dvh_-_var(--nav-height))]`} suppressHydrationWarning>
     <head>
       <script dangerouslySetInnerHTML={{ __html: `
         try {
@@ -21,17 +39,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         } catch {}
       ` }} />
     </head>
-    <body id="top" className="m-0 bg-(--page) text-(--ink) [font-family:'Segoe_UI',Arial,sans-serif] min-h-dvh flex flex-col">
-    <a className="fixed top-2 left-2 z-20 [transform:translateY(-150%)] py-2.5 px-4.5 bg-(--surface) text-(--ink) focus:[transform:none]" href="#main">Skip to content</a>
+    <body id="top" className="m-0 bg-(--page) text-(--ink) font-sans min-h-dvh flex flex-col">
+    <a className="fixed top-2 left-2 z-50 rounded-lg [transform:translateY(-150%)] py-2.5 px-4.5 bg-(--surface) text-(--ink) focus:[transform:none]" href="#main">Skip to content</a>
     <Header />
     <main className="flex-[1] min-w-0" id="main" tabIndex={-1}>{children}</main>
+    <FooterPage panel={<CheckupPanel />}>
     <footer className="site-footer [border-top:1px_solid_var(--rule)] text-[14px] [--blue:#a0d4ff] [--muted:#ccdef0]
+      book:[body:has(.home-next)_&]:grid book:[body:has(.home-next)_&]:grid-rows-[1fr_auto] [&_.site-footer-inner]:self-center
       [background:radial-gradient(ellipse_at_0_100%,#163c61,transparent_58%),var(--footer-base)] text-[#fff]
       border-[#294867] relative isolate [&_.brand]:whitespace-normal
       [&_.brand]:text-[length:clamp(24px,2.45vw,36px)] [&_.brand-icon]:w-[clamp(38px,4vw,56px)]
       [&_.brand-icon]:shrink-0 [&_.brand-tagline]:text-(--muted) [&_.brand-tagline]:leading-[1.4]
       [&_nav_a:hover]:text-(--blue) [&_nav_a:hover]:underline
-      [&:where(body:has(.home-next)_*)]:[border-top:none] before:content-[''] before:absolute before:inset-0
+      before:content-[''] before:absolute before:inset-0
       before:-z-1
       before:[background:url('/images/clinic/footer-smile.svg')_left_bottom_/_min(54vw,790px)_auto_no-repeat]">
       <div className="site-footer-inner w-[min(92%,var(--site-content-width))] mx-auto py-[clamp(32px,5vw,64px)] flex flex-wrap
@@ -41,7 +61,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           [&_a:not(.brand)]:items-center [&_a:not(.brand)]:gap-[9px] [&_a:not(.brand):hover]:text-white
           [&_svg]:text-(--blue)">
           <Brand showTagline />
-          <p className="[font:italic_18px/1.4_Georgia,serif] text-[#e0efff] max-w-[27ch] mb-2">Every visit starts with a conversation.</p>
+          <p className={`${footerQuote.className} text-lg leading-snug italic text-[#e0efff] max-w-[27ch] mb-2`}>Every visit starts with a conversation.</p>
           <Link href="/contact"><MapPin size={17} aria-hidden="true" />24 Nivora Crescent, Suite 300</Link>
         </div>
         <nav className="[background:var(--home-blue-gradient)] rounded-2xl p-5 grid grid-cols-2 gap-[18px_clamp(22px,6vw,90px)] max-[1025px]:col-span-full max-[1025px]:[grid-row:2]
@@ -67,7 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <p><Clock size={17} aria-hidden="true" />Mon – Fri · 9 am – 5 pm</p>
           <p><Phone size={17} aria-hidden="true" />+1 (212) 555-0146</p>
           <p><Mail size={17} aria-hidden="true" />hello@nivora.example</p>
-          <Link href="/contact">Clinic details &amp; directions <span aria-hidden="true">↗</span></Link>
+          <Link href="/contact">Address &amp; reception <span aria-hidden="true">↗</span></Link>
         </div>
       </div>
       <div className="footer-bottom motion-safe:[&_a_svg]:transition-transform motion-safe:[&_a_svg]:duration-250
@@ -79,5 +99,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#top">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
       </div>
     </footer>
+    </FooterPage>
   </body></html>;
 }

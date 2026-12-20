@@ -4,7 +4,7 @@ import { services } from "../clinic/services";
 export function Treatments() {
   return <section id="treatments" className="min-w-0 scroll-mt-[15px] [&_.treatment-list]:w-[calc(100%_-_2_*_clamp(18px,6.5vw,112px))]" aria-labelledby="treatments-title">
     <h2 id="treatments-title" className="sr-only">Our treatments</h2>
-    <ul className="treatment-list text-white [--blue:#d9efff] [--control-surface:#ffffff1c] grid grid-cols-[repeat(5,minmax(0,max-content))] justify-center gap-1 w-full py-3.5 px-[3%]
+    <ul className="treatment-list text-white [--blue:var(--turquoise)] [--control-surface:#ffffff1c] grid grid-cols-[repeat(5,minmax(0,max-content))] justify-center gap-1 w-full py-3.5 px-[3%]
       shadow-[0_10px_26px_#081b342b] [border-block:1px_solid_#b3d9ff55]
       [background:var(--home-blue-gradient)]
       max-[621px]:grid-cols-2 max-[621px]:gap-1.5 max-[621px]:py-3 max-[621px]:px-[7px] [&_a]:flex

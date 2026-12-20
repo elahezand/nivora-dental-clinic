@@ -1,8 +1,10 @@
 /* Keep the page readable before hydration and without JavaScript. */
 @media (prefers-reduced-motion: no-preference) {
   .motion :global(.home-overview) [data-offscreen] * { animation-play-state: paused; }
-  .motion :global(.hero) :global(.clinic-image) { animation: clinic-arrival 2.2s cubic-bezier(.2,.65,.3,1); }
-  .motion :global(.hero) :global(.emma-portrait) { animation: nurse-arrival .75s ease-out; }
+  @media (min-width: 768px) {
+    .motion :global(.hero) :global(.clinic-image) { animation: clinic-arrival 2.2s cubic-bezier(.2,.65,.3,1); }
+    .motion :global(.hero) :global(.emma-portrait) { animation: nurse-arrival .75s ease-out; }
+  }
   .motion :global(.hero) :global(.emma-panel) {
     transform-origin: left center;
     animation: greeting .65s .16s cubic-bezier(.18,.85,.34,1.15) backwards;
@@ -86,3 +88,34 @@
   from { transform: translateY(-2%) scale(1.055); }
   to { transform: translateY(2%) scale(1.055); }
 }
+
+.progress { display: none; }
+
+@media (min-width: 1100px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      display: block;
+      position: fixed;
+      z-index: 31;
+      right: 12px;
+      top: 40%;
+      width: 3px;
+      height: 20%;
+      background: #7799b955;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress::before {
+      content: "";
+      display: block;
+      height: 100%;
+      background: #459ad4;
+      transform-origin: top;
+      animation: reading linear both;
+      animation-timeline: scroll(root);
+    }
+
+  }
+}
+
+@keyframes reading { from { scale: 1 0; } to { scale: 1 1; } }

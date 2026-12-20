@@ -1,10 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { useReducedMotion } from "framer-motion";
 import type { NurseState } from "../../types/nurse";
 import { animationAssets } from "./animation-assets";
+
+const motionQuery = "(prefers-reduced-motion: no-preference)";
+function subscribeMotion(update: () => void) {
+  const media = matchMedia(motionQuery);
+  media.addEventListener("change", update);
+  return () => media.removeEventListener("change", update);
+}
 
 function EmmaVideo({ source }: { source: string }) {
   const [ready, setReady] = useState(false);
@@ -16,14 +22,14 @@ function EmmaVideo({ source }: { source: string }) {
 }
 
 export function Emma({ state }: { state: NurseState }) {
-  const reducedMotion = useReducedMotion();
+  const allowMotion = useSyncExternalStore(subscribeMotion, () => matchMedia(motionQuery).matches, () => false);
   const clip = animationAssets[state];
-  return <div className="emma-portrait absolute w-[min(54%,790px)] h-[calc(var(--hero-stage-height)_-_31px)] top-5.5 left-[44.5%]
+  return <div className="emma-portrait book:h-[calc(100%_-_100px)] book:max-[621px]:h-[calc(100%_-_183px)] book:max-[621px]:w-[max(72%,50cqh)] book:max-[621px]:left-[28%] book:[&_img]:object-bottom book:[&_video]:object-bottom absolute w-[min(54%,790px)] h-[calc(var(--hero-stage-height)_-_31px)] top-5.5 left-[44.5%]
     [translate:-50%_0] origin-[50%_82%]
     [filter:brightness(var(--scene-portrait-brightness))_drop-shadow(0_0_14px_light-dark(transparent,#64b7f461))]
     [&_img]:object-contain [&_img]:object-[center_top] [&:has(.emma-video.ready)_img]:hidden
     max-[621px]:w-[72%] max-[621px]:left-[32%]">
-    <Image src="/images/nurse/emma.webp" fill sizes="(max-width: 700px) 260px, 430px" alt="Emma, Nivora Dental Clinic’s virtual nurse, wearing blue scrubs" preload />
-    {clip && reducedMotion === false && <EmmaVideo key={clip} source={clip} />}
+    <Image src="/images/nurse/emma.webp" fill sizes="(max-width: 700px) 256px, 430px" quality={65} alt="Emma, Nivora Dental Clinic’s virtual nurse, wearing blue scrubs" preload />
+    {clip && allowMotion && <EmmaVideo key={clip} source={clip} />}
   </div>;
 }

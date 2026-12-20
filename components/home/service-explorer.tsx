@@ -1,11 +1,16 @@
 import { headingLabel, sectionHeading } from "../ui/classes";
+import { getImageProps } from "next/image";
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { services } from "../clinic/services";
 
+const { props: sprite } = getImageProps({
+  src: "/images/clinic/service-icons.webp", alt: "", width: 540, height: 180,
+});
+
 const serviceArt = `service-art w-[min(100%,clamp(95px,10vw,135px))] aspect-[480_/_500]
-  [background:url('/images/clinic/service-icons.webp')_var(--offset)_center_/_452.5%_144.8%_no-repeat]
-  motion-safe:[transition:transform_.25s_ease] max-[481px]:w-21`;
+  [background:var(--service-sprite)_var(--offset)_center_/_452.5%_144.8%_no-repeat]
+  motion-safe:[transition:transform_.25s_ease] max-[481px]:w-21 book:max-[481px]:w-[min(21vw,10dvh)]`;
 
 const serviceArtwork: Record<string, string> = {
   general: "[--offset:0%] [clip-path:inset(0_10%_0_0)] mr-[-10%]",
@@ -13,7 +18,7 @@ const serviceArtwork: Record<string, string> = {
   orthodontics: "[--offset:50%]",
   cosmetic: "[--offset:76%] [clip-path:inset(0_4%_0_9%)]",
   preventive: "[--offset:100%] [clip-path:inset(0_0_0_7%)] ml-[-9%]",
-  kids: "art-kids  before:content-[''] before:absolute before:[background:url('/images/clinic/service-icons.webp')_76%_center_/_452.5%_144.8%_no-repeat] before:[clip-path:inset(0_4%_0_9%)] before:inset-[3%_24%_21%_0] before:[transform:scaleX(-1)_rotate(9deg)] after:content-[''] after:absolute after:[background:url('/images/clinic/service-icons.webp')_76%_center_/_452.5%_144.8%_no-repeat] after:[clip-path:inset(0_4%_0_9%)] after:inset-[36%_0_6%_42%] after:[transform:rotate(10deg)]",
+  kids: "art-kids  before:content-[''] before:absolute before:[background:var(--service-sprite)_76%_center_/_452.5%_144.8%_no-repeat] before:[clip-path:inset(0_4%_0_9%)] before:inset-[3%_24%_21%_0] before:[transform:scaleX(-1)_rotate(9deg)] after:content-[''] after:absolute after:[background:var(--service-sprite)_76%_center_/_452.5%_144.8%_no-repeat] after:[clip-path:inset(0_4%_0_9%)] after:inset-[36%_0_6%_42%] after:[transform:rotate(10deg)]",
 };
 
 function DentureIcon() {
@@ -55,7 +60,7 @@ function DentureIcon() {
 }
 
 export function ServiceExplorer() {
-  return <div className="w-[min(94%,1200px)] m-auto text-center [&_.home-section-heading]:[--blue:light-dark(#2673b7,#92c8ff)]
+  return <div className="w-[min(96%,1360px)] m-auto text-center [&_.home-section-heading]:[--blue:light-dark(#2673b7,#92c8ff)]
     [&_.home-section-heading]:mb-0 [&_.home-heading-label_p]:text-(--muted)
     [&_:focus-visible]:outline-(--blue)">
     <header className={sectionHeading}>
@@ -64,22 +69,21 @@ export function ServiceExplorer() {
         <p>Choose a service to see what it covers.</p>
       </div>
     </header>
-    <ul className="service-options flex flex-wrap justify-center gap-y-6.5 my-[clamp(28px,3.5vw,48px)]
+    <ul style={{ "--service-sprite": `url("${sprite.src}")` } as CSSProperties} className="service-options flex flex-wrap justify-center gap-y-6.5 book:max-[481px]:gap-y-4 mt-[clamp(28px,3.5vw,48px)]
       [&_li]:w-[calc(100%_/_7)] [&_li]:text-center [&_.art-dentures]:bg-none
       [&_.art-dentures]:[filter:drop-shadow(0_3px_3px_#06142666)] [&_.art-kids]:relative [&_.art-kids]:bg-none
       [&_a]:grid [&_a]:justify-items-center [&_a]:gap-[15px] [&_a]:px-[5px]
       [&_a]:text-[length:clamp(16px,1.45vw,21px)] [&_a]:leading-[1.25] [&_a]:font-semibold [&_a]:text-balance
       [&_a:is(:hover,_:focus-visible)]:text-(--blue)
       motion-safe:[&_a:is(:hover,_:focus-visible)_.service-art]:[transform:translateY(-7px)_scale(1.06)]
-      max-[1201px]:[&_li]:w-[25%] max-[681px]:[&_li]:w-[33.333%] max-[481px]:[&_li]:w-1/2
-      max-[481px]:[&_a]:text-[15px] max-[481px]:[&_a]:gap-2">
-      {services.map(({ id, name }) => <li key={id}>
-        <Link href={`/services#${id}`}>
-          {id === "dentures" ? <DentureIcon /> : <span className={`${serviceArt} ${serviceArtwork[id]}`} aria-hidden="true" />}
-          {name}
+      max-[1201px]:[&_li]:w-[25%] max-[681px]:[&_li]:w-[33.333%] max-[481px]:[&_li]:w-1/2 book:max-[481px]:[&_li]:w-1/3
+      max-[481px]:[&_a]:text-[15px] book:max-[481px]:[&_a]:text-[clamp(12px,3.4vw,15px)] max-[481px]:[&_a]:gap-2">
+      {services.map(service => <li key={service.id}>
+        <Link href={`/services#${service.id}`}>
+          {service.id === "dentures" ? <DentureIcon /> : <span className={`${serviceArt} ${serviceArtwork[service.id]}`} aria-hidden="true" />}
+          {service.name}
         </Link>
       </li>)}
     </ul>
-    <Link className="all-services inline-flex items-center gap-1.5 text-(--blue) font-semibold hover:underline" href="/services">All dental services <ArrowUpRight size={17} aria-hidden="true" /></Link>
   </div>;
 }

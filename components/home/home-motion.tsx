@@ -1,13 +1,12 @@
 "use client";
 
+import { usePageTurns } from "./use-page-turns";
 import { useEffect } from "react";
 
 const groups = [
   ".home-heading-label",
   ".service-options li",
-  ".all-services",
   ".home-implant > div",
-  ".home-implant > img",
   ".denture-comparison > *",
   ".dentist-portrait, .dentist-copy",
   ".home-gallery-links a",
@@ -16,14 +15,13 @@ const groups = [
   ".consultation-monitor",
   ".faq-intro",
   ".home-faq-list details",
-  ".checkup-panel > header, .home-next .home-links a",
-  ".site-footer-inner > *, .footer-bottom",
 ];
 
 export function HomeMotion() {
+  usePageTurns();
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    const sections = document.querySelectorAll(".home-overview > section, .site-footer");
+    const sections = document.querySelectorAll(".home-overview > section");
     const loops = document.querySelectorAll<HTMLElement>(
       ".home-implant, .home-kids, .home-consultation, .home-faq, .home-next"
     );
@@ -59,7 +57,7 @@ export function HomeMotion() {
         groups.forEach(selector => {
           section.querySelectorAll<HTMLElement>(selector).forEach((item, index) => {
             targets.add(item);
-            item.style.setProperty("--delay", Math.min(index * 75, 375) + "ms");
+            item.style.setProperty("--delay", Math.min(index * 45, 180) + "ms");
             item.dataset.reveal = "waiting";
             observer.observe(item);
           });

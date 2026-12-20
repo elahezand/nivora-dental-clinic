@@ -19,11 +19,11 @@ export function DentistSlider() {
       if (event.key === "ArrowLeft") move(-1);
       if (event.key === "ArrowRight") move(1);
     }}>
-    <div className={`${dentistFrame} dentist-portrait self-end justify-self-center w-[min(100%,460px)]
+    <div className={`${dentistFrame} dentist-portrait scene:max-w-[calc(var(--scene-height)_-_225px)] self-end justify-self-center w-[min(100%,460px)]
       motion-safe:[&_img]:animate-[dentist-enter_.4s_ease-out] max-[681px]:w-[min(78%,255px)] max-[681px]:mb-5.5
       max-[681px]:[mask-image:linear-gradient(black_80%,transparent)]`} key={doctor.position}>
       <Image src="/images/clinic/dentists-cutout.png" alt="" fill
-        sizes="(max-width: 680px) 840px, min(127vw, 1470px)"
+        fetchPriority="low" sizes="(max-width: 680px) 840px, min(127vw, 1470px)"
         className="object-cover" style={{ objectPosition: doctor.position }} />
     </div>
     <div className="dentist-copy pt-0 pb-6.5 px-0 min-[1100px]:grid min-[1100px]:grid-cols-[max-content_1fr]
@@ -38,6 +38,15 @@ export function DentistSlider() {
           <strong>{doctor.role}</strong>
           <p>{doctor.bio}</p>
         </div>
+      </div>
+      <div className="mb-6 hidden flex-wrap items-center gap-2 border-y border-(--rule) py-3 lg:col-span-full lg:flex" role="group" aria-label="Choose a dentist">
+        {sampleDoctors.map((item, i) => <button key={item.id} type="button" aria-pressed={i === index}
+          onClick={() => setIndex(i)} className="flex items-center gap-2 rounded-full p-1 pr-3 text-sm font-semibold hover:bg-(--control-surface) aria-pressed:bg-(--home-navy) aria-pressed:text-white">
+          <span className="relative size-10 overflow-hidden rounded-full bg-[#dcecff]">
+            <Image src="/images/clinic/dentists-cutout.png" alt="" fill sizes="120px" className="object-cover" style={{ objectPosition: item.position }} />
+          </span>
+          {item.name}
+        </button>)}
       </div>
       <Link className={planLink} href={`/book?doctor=${doctor.id}`}>
         <CalendarDays size={18} aria-hidden="true" /> Book a demo visit

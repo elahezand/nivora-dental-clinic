@@ -2,6 +2,7 @@ import { interiorLink } from "../../components/ui/classes";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { EmmaPlanner } from "../../components/nurse/emma-planner";
 import { Interior } from "../../components/layout/interior";
 
 export const metadata: Metadata = { title: "About Nivora" };
@@ -17,8 +18,8 @@ export default function AboutPage() {
         <p>Take a look around reception, the treatment room and the imaging suite before your visit.</p>
         <Link className={interiorLink} href="/gallery">Explore the rooms →</Link>
         <h2 className="mt-8 border-t border-(--rule) pt-8">Meet Emma, your virtual guide</h2>
-        <p>Emma helps you find services, visit planning, and clinic information from the home page.</p>
-        <Link className={interiorLink} href="/#emma">Meet Emma →</Link>
+        <p>Tell Emma what you’d like to discuss. She’ll suggest a sample time for your visit.</p>
+        <div className="mt-4"><EmmaPlanner /></div>
       </div>
       <figure className="overflow-hidden border border-(--rule) rounded-[var(--card-radius)] bg-(--surface-tint) [&_img]:block
         [&_img]:w-full [&_img]:h-auto [&_figcaption]:py-3.5 [&_figcaption]:px-5 [&_figcaption]:text-(--muted)

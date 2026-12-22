@@ -2,7 +2,7 @@ export function CheckupEmblem() {
   return (
     <svg aria-hidden="true" viewBox="0 0 240 104" fill="none" stroke="currentColor"
       strokeLinecap="round" strokeLinejoin="round"
-      className="mx-auto w-full max-w-60 text-[#c5e4ff] max-[781px]:max-w-44">
+      className="mx-auto block h-auto w-full max-w-60 overflow-visible text-[#c5e4ff]">
       <g strokeWidth=".9">
         <circle cx="120" cy="52" r="45" opacity=".4" />
         <path d="M80 42a41.25 41.25 0 0 1 80 0M80 62a41.25 41.25 0 0 0 80 0" />
@@ -15,7 +15,7 @@ export function CheckupEmblem() {
            4-8 8-18 0-25-7-6-13-2-20 0Z" />
       <path strokeWidth="1.3" d="M102 41q-1-9 7-10m3-5q9 5 16 6m4 35q3-8 3-14" />
       <circle cx="120" cy="52" r="45" pathLength="100" strokeDasharray="16 84"
-        className="origin-center stroke-white motion-safe:animate-[spin_12s_linear_infinite] motion-reduce:hidden" />
+        className="origin-center stroke-(--turquoise) motion-safe:animate-[spin_12s_linear_infinite]" />
     </svg>
   );
 }

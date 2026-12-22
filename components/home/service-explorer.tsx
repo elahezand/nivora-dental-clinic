@@ -66,7 +66,7 @@ export function ServiceExplorer() {
     <header className={sectionHeading}>
       <div className={headingLabel}>
         <h2 id="home-services-title"><span>Find the dental care you need</span></h2>
-        <p>Choose a service to see what it covers.</p>
+        <p>Start with what matters to you.</p>
       </div>
     </header>
     <ul style={{ "--service-sprite": `url("${sprite.src}")` } as CSSProperties} className="service-options flex flex-wrap justify-center gap-y-6.5 book:max-[481px]:gap-y-4 mt-[clamp(28px,3.5vw,48px)]

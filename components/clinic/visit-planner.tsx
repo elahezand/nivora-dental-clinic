@@ -55,11 +55,12 @@ function Summary({ visit }: { visit: Visit }) {
 
 type PlannerProps = {
   initialService: string;
+  suggestedDay?: string;
+  suggestedTime?: string;
   initialDoctor: string;
   options: { id: string; name: string }[];
 };
 
-const primary = "inline-flex items-center justify-center rounded-xl bg-(--primary-action) px-5 py-3 font-semibold text-white hover:bg-[#254c73]";
 const selectStyle = "mt-2 block min-h-12 w-full rounded-xl border border-(--rule) bg-(--surface) px-3 font-normal";
 
 export function VisitPlanner(props: PlannerProps) {
@@ -69,18 +70,18 @@ export function VisitPlanner(props: PlannerProps) {
   useEffect(() => {
     if (confirmed) confirmation.current?.focus();
   }, [confirmed]);
-  if (!ready) return <div role="status" className="mx-auto grid min-h-96 max-w-260 place-items-center rounded-3xl bg-(--surface) text-(--muted)">Loading visit options…</div>;
+  if (!ready) return <div role="status" className="mx-auto grid min-h-96 max-w-260 place-items-center surface-card text-(--muted)">Loading visit options…</div>;
   if (confirmed && visit) return <div className={visitConfirmation} role="status">
     <CheckCircle2 className="motion-safe:animate-confirm" aria-hidden="true" size={32} />
     <h2 ref={confirmation} tabIndex={-1}>Demo visit saved</h2>
     <p className="mt-2 text-(--muted)">No real appointment was booked. You can edit this demo in the portal until you close this tab.</p>
     <Summary visit={visit} />
-    <Link className={primary} href="/portal">Manage visit in patient portal &rarr;</Link>
+    <Link className="action-primary" href="/portal">Manage visit in patient portal &rarr;</Link>
   </div>;
   return <VisitForm {...props} visit={visit} error={error} onSave={next => setConfirmed(save(next))} />;
 }
 
-function VisitForm({ options, initialDoctor, initialService, visit, error, onSave }: PlannerProps & {
+function VisitForm({ options, initialDoctor, initialService, suggestedDay, suggestedTime, visit, error, onSave }: PlannerProps & {
   visit: Visit | null;
   error: string;
   onSave: (next: Visit) => void;
@@ -88,12 +89,13 @@ function VisitForm({ options, initialDoctor, initialService, visit, error, onSav
   const [days] = useState(upcomingDays);
   const [service, setService] = useState(initialService || options.find(o => o.name === visit?.service)?.id || "");
   const [doctor, setDoctor] = useState(initialDoctor || visit?.doctor || "");
-  const [day, setDay] = useState(visit && days.includes(visit.day) ? visit.day : "");
-  const [time, setTime] = useState(day ? visit?.time || "" : "");
+  const suggested = suggestedDay && suggestedTime && days.includes(suggestedDay) && times.includes(suggestedTime);
+  const [day, setDay] = useState(suggested ? suggestedDay : visit && days.includes(visit.day) ? visit.day : "");
+  const [time, setTime] = useState(suggested ? suggestedTime : day ? visit?.time || "" : "");
   const draft = { service: options.find(o => o.id === service)?.name || "", doctor, day, time };
 
   const completed = Object.values(draft).filter(Boolean).length;
-  return <form className="mx-auto grid max-w-260 overflow-hidden rounded-3xl border border-(--rule) bg-(--surface) md:grid-cols-[3fr_2fr]"
+  return <form className="mx-auto grid max-w-260 overflow-hidden surface-card md:grid-cols-[3fr_2fr]"
     onSubmit={event => {
       event.preventDefault();
       onSave(draft);
@@ -108,6 +110,8 @@ function VisitForm({ options, initialDoctor, initialService, visit, error, onSav
           {[1, 2, 3, 4].map(step => <span key={step} className={step <= completed ? "h-1 flex-1 rounded-full bg-(--blue)" : "h-1 flex-1 rounded-full bg-(--rule)"} />)}
         </div>
       </div>
+      {suggested && day === suggestedDay && time === suggestedTime &&
+        <p className="text-sm text-(--muted)">I’ve filled in your sample time. Feel free to change it. — Emma</p>}
       {visit && <details className="rounded-xl bg-(--section-tint) px-4 py-3">
         <summary className="cursor-pointer font-semibold">Current demo visit</summary>
         <Summary visit={visit} />
@@ -169,7 +173,7 @@ export function DemoPortal() {
     title.current?.focus();
   }
   return <div className="mx-auto grid max-w-240 items-start gap-6 md:grid-cols-[3fr_2fr]">
-    <section className="rounded-3xl border border-(--rule) bg-(--surface) p-6 sm:p-8">
+    <section className="surface-card p-6 sm:p-8">
       <CalendarDays className="mb-4 text-(--blue)" aria-hidden="true" size={30} />
       <div aria-live="polite">
         <h2 ref={title} tabIndex={-1} className="mb-5 text-2xl font-semibold tracking-tight">
@@ -181,7 +185,7 @@ export function DemoPortal() {
       {ready && (confirming && visit ? <div className="motion-safe:animate-settle border-t border-(--rule) pt-4">
         <p className="mb-3 font-semibold">Remove this demo visit from this tab?</p>
         <div className="flex flex-wrap items-center gap-4">
-          <button autoFocus className={primary} onClick={closePrompt}>Keep visit</button>
+          <button autoFocus className="action-primary" onClick={closePrompt}>Keep visit</button>
           <button className="min-h-11 font-semibold text-(--blue) underline" onClick={() => {
             if (save(null)) {
               setCancelled(true);
@@ -190,11 +194,11 @@ export function DemoPortal() {
           }}>Confirm cancellation</button>
         </div>
       </div> : <div className="flex flex-wrap items-center gap-4">
-        <Link className={primary} href="/book">{visit ? "Reschedule" : "Book a demo visit"} &rarr;</Link>
+        <Link className="action-primary" href="/book">{visit ? "Reschedule" : "Book a demo visit"} &rarr;</Link>
         {visit && <button className="min-h-11 text-(--muted) underline" onClick={() => setConfirming(true)}>Cancel demo visit</button>}
       </div>)}
     </section>
-    <section className="rounded-3xl bg-(--section-tint) p-6 sm:p-8">
+    <section className="surface-card bg-(--section-tint) p-6 sm:p-8">
       <h2 className="text-xl font-semibold">Sample history</h2>
       <p className="mt-5 flex items-center gap-2 text-sm text-(--blue)"><CheckCircle2 size={17} /> Completed</p>
       <p className="mt-2 font-semibold">Routine checkup</p>

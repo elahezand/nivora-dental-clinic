@@ -30,14 +30,14 @@ export function ClinicOverview() {
     </section>
 
     <section className={`${sectionBase} home-doctors
-      [background:linear-gradient(light-dark(white,#14263d),light-dark(white,#0b1d33))]
+      [background:linear-gradient(light-dark(var(--section-base),#14263d),light-dark(var(--section-base),#0b1d33))]
       [&_.home-section-heading]:m-0 [&_.home-section-heading]:pb-[clamp(30px,3vw,44px)]
       [&_.home-section-heading]:px-[5%]`} aria-labelledby="home-doctors-title">
       <div className="doctor-stage py-[var(--section-inset)] book:min-h-[var(--scene-height)] book:flex book:flex-col book:justify-center">
         <header className={sectionHeading}>
           <div className={headingLabel}>
             <h2 id="home-doctors-title"><span>Meet our dentists</span></h2>
-            <p>Get to know each dentist and their approach to care.</p>
+            <p>Find someone you’d feel comfortable talking to.</p>
           </div>
         </header>
         <div className="py-0 px-[4%] text-(--ink)">
@@ -56,7 +56,7 @@ export function ClinicOverview() {
         <header className={sectionHeading}>
           <div className={headingLabel}>
             <h2 id="home-gallery-title"><span>Inside Nivora</span></h2>
-            <p>Explore the treatment and imaging rooms in our gallery.</p>
+            <p>Take a look around before you visit.</p>
           </div>
         </header>
         <figure className="home-gallery-image book:aspect-auto book:h-full book:min-h-72 [grid-area:1_/_1] relative aspect-[50_/_21] m-0 overflow-hidden [&_img]:object-cover
@@ -86,7 +86,7 @@ export function ClinicOverview() {
       <ImplantExplorer />
     </section>
 
-    <section id="dentures" className={`${sectionBase} book:grid book:content-center book:justify-items-center text-center py-[clamp(48px,5.2vw,80px)] px-[6%] [background:light-dark(#f6faff,#102137)]`} aria-labelledby="dentures-title">
+    <section id="dentures" className={`${sectionBase} book:grid book:content-center book:justify-items-center text-center py-[clamp(48px,5.2vw,80px)] px-[6%] [background:light-dark(var(--page),#102137)]`} aria-labelledby="dentures-title">
       <header className={sectionHeading}>
         <div className={headingLabel}>
           <h2 id="dentures-title">Full and partial dentures</h2>
@@ -122,7 +122,7 @@ export function ClinicOverview() {
       max-[701px]:[&_>_svg]:justify-self-center`} aria-labelledby="kids-title">
       <div>
         <h2 id="kids-title">Children’s dentistry</h2>
-        <p>First visit? We start by showing your child the little mirror and counting their teeth together. You can stay close, ask questions and pick up brushing tips for home.</p>
+        <p>First, a little mirror. Then we count teeth together. You can stay close the whole time.</p>
         <div className="mb-6 flex items-start gap-3 border-t border-(--rule) pt-4 text-left">
           <MessagesSquare className="shrink-0 text-(--blue)" aria-hidden="true" />
           <div><h3>Try a practice visit at home</h3>
@@ -233,7 +233,7 @@ export function ClinicOverview() {
       <header className={sectionHeading}>
         <div className={headingLabel}>
           <h2 id="home-visit-title"><span>Getting ready for your first visit</span></h2>
-          <p>Decide what you’d like to cover before you arrange an appointment.</p>
+          <p>Bring your questions. We’ll take it one step at a time.</p>
         </div>
       </header>
       <VisitJourney>

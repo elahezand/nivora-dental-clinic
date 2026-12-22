@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Clock, RotateCcw, Stethoscope } from "lucide-react";
 import { useVisit } from "../../stores/visit";
 import { directions } from "../nurse/directions";
+import { EmmaPlanner } from "../nurse/emma-planner";
 import { Emma } from "../nurse/emma";
 import { Tooth } from "../ui/brand";
 
@@ -33,7 +34,7 @@ export function Hero() {
   return <section className="hero book:min-h-[var(--scene-height)] book:grid-rows-[minmax(var(--hero-stage-height),1fr)_auto]
     [--hero-stage-height:clamp(420px,38vw,650px)] relative isolate grid grid-cols-[minmax(0,1fr)]
     grid-rows-[var(--hero-stage-height)_auto] bg-(--section-tint) z-1 max-[621px]:[--hero-stage-height:425px]" aria-labelledby="hero-title">
-    <div className="[mask-image:linear-gradient(to_top,var(--home-mask))] [grid-area:1_/_1_/_3_/_2] relative isolate
+    <div className="hero-stage [grid-area:1_/_1] relative isolate
       overflow-hidden [background:light-dark(#eaf3ff,#101c30)] [container-type:size]">
       <div className="hero-scene absolute -z-3 top-1/2 left-1/2 [translate:-50%_-50%] w-[max(100cqw,240cqh)] aspect-[1920_/_800]
         max-[621px]:left-[54%] max-[621px]:[translate:-54%_-50%]">
@@ -59,12 +60,9 @@ export function Hero() {
         shadow-[0_12px_32px_#559de04d] scroll-mt-4 before:content-[''] before:absolute before:top-[33%]
         before:right-[calc(100%_-_3px)] before:w-[clamp(19px,2.65vw,46px)] before:h-[clamp(26px,4vw,65px)]
         before:bg-(--bubble-face) before:[clip-path:polygon(100%_0,94%_19%,83%_30%,64%_41%,6%_63%,0_69%,9%_73%,55%_78%,79%_87%,100%_100%)]
-        max-[621px]:top-[15%] max-[621px]:left-auto max-[621px]:right-[4%] max-[621px]:w-[clamp(152px,46%,255px)]
+        max-[621px]:top-[15%] max-[621px]:left-auto max-[621px]:right-[4%] max-[621px]:w-[clamp(166px,48%,255px)]
         max-[621px]:p-3.5 max-[621px]:rounded-[25px_31px_29px_26px]
-        ${action ? `` : `emma-welcome w-[clamp(240px,20.6vw,385px)] pt-[clamp(18px,1.65vw,32px)] pb-[clamp(21px,2.15vw,39px)]
-        px-[clamp(22px,2.55vw,46px)] after:content-[''] after:block after:w-[47%] after:h-[clamp(7px,1vw,16px)]
-        after:mt-[clamp(9px,1.45vw,25px)] after:mb-0 after:mx-auto after:[border-top:2px_solid_var(--blue)]
-        after:rounded-[60%_48%_0_0] after:[transform:rotate(-9deg)] [&_.emma-message-title]:font-[550]
+        ${action ? `` : `emma-welcome w-[clamp(264px,22vw,385px)] sm:px-7 sm:py-7 [&_.emma-message-title]:font-[550]
         [&_.emma-message-title]:text-wrap [&_strong]:font-[750] max-[481px]:[&_.emma-message-title]:text-balance`}`} tabIndex={-1}>
         <h1 id="hero-title" className={direction ? "mb-2 text-sm font-bold text-(--ink)" : messageTitle}>
           {!direction && <>Welcome to<br /></>}<strong>Nivora</strong> Dental Clinic
@@ -76,9 +74,10 @@ export function Hero() {
         <div className="emma-message">
           {direction && <p key={action} className={`${messageTitle} motion-safe:animate-settle`}>{direction.title}</p>}
           <p aria-live="polite" className="mt-1.5 text-(--muted) text-[length:clamp(14px,1.12vw,18px)] leading-[1.45] max-[621px]:text-[13px]">
-            {direction?.message ?? "How can we help you today?"}
+            {direction?.message ?? "I’m Emma. Let’s find a time that works for you."}
           </p>
         </div>
+        {!direction && <div className="mt-3"><EmmaPlanner /></div>}
         {direction?.nextStep && <Link className="inline-flex items-center gap-1.5 mt-3 py-1.5 px-[9px] rounded-[9px] bg-(--control-surface) text-(--blue)
           font-bold text-[13px] leading-[1.25] hover:underline [&_svg]:shrink-0 max-[621px]:text-[13px]" href={direction.nextStep.href}>{direction.nextStep.label} <ArrowRight size={15} /></Link>}
       </div>

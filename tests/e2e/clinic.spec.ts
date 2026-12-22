@@ -88,10 +88,22 @@ test("home interaction metrics and reverse page turn", async ({ page }) => {
   const footer = page.locator("footer");
   await expect(footer).toBeInViewport();
   await page.keyboard.press("PageUp");
+  const fold = page.locator("#page-fold");
+  await expect(fold).toBeVisible();
+  await expect(fold).toHaveCSS("clip-path", /^inset\(/);
+  await expect(fold).toBeHidden();
+  await expect(page.locator("[data-turning-page]")).toHaveCount(0);
   await expect(footer).not.toBeInViewport();
   await expect(page.locator(".home-faq")).toBeInViewport();
   await page.keyboard.press("PageDown");
   await expect(footer).toBeInViewport();
+  const closingSlide = page.locator(".footer-page");
+  await expect(closingSlide.getByRole("heading", { name: "Ready for your next checkup?" })).toBeInViewport();
+  const planner = closingSlide.getByRole("button", { name: "Plan with Emma" });
+  await planner.click();
+  await expect(closingSlide.getByRole("dialog", { name: "Plan with Emma" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(planner).toBeFocused();
 });
 
 test("navigation and content fit narrow and tablet widths", async ({ page, isMobile }) => {
@@ -147,6 +159,11 @@ test("booking stays visible and Emma announces only the answer", async ({ page, 
     expect(await page.locator("h1").evaluate(el => el.clientWidth)).toBeGreaterThan(80);
     const guide = page.getByRole("group", { name: "Ask Emma for help" });
     await expect(guide.getByRole("button")).toHaveCount(3);
+    await expect.poll(async () => {
+      const portrait = await page.locator(".emma-portrait").boundingBox();
+      const bar = await guide.boundingBox();
+      return portrait && bar ? Math.abs(portrait.y + portrait.height - bar.y) : Infinity;
+    }).toBeLessThanOrEqual(1);
     await guide.getByText("Opening hours").click();
     await expect(page.locator("#emma [aria-live]")).toHaveText("Monday to Friday, 9 am to 5 pm ET.");
     await expect(page.locator("#emma [aria-live]")).not.toHaveAttribute("aria-atomic", "true");
@@ -158,4 +175,33 @@ test("booking stays visible and Emma announces only the answer", async ({ page, 
     await page.getByRole("link", { name: /View sample contact details/ }).click();
     await expect(page).toHaveURL(/\/contact$/);
   }
+});
+
+test("Emma suggests an editable demo time without saving it", async ({ page }) => {
+  await page.goto("/");
+  const start = page.locator(".hero").getByRole("button", { name: "Plan with Emma" });
+  await start.click();
+  const dialog = page.getByRole("dialog", { name: "Plan with Emma" });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(start).toBeFocused();
+  await start.click();
+  await dialog.getByRole("combobox").selectOption("kids");
+  await dialog.getByRole("button", { name: "Afternoon" }).click();
+  const slot = dialog.locator("[aria-live]");
+  await expect(slot).toContainText("pm ET");
+  const first = await slot.innerText();
+  await dialog.getByRole("button", { name: "Try another day" }).click();
+  await expect(slot).not.toHaveText(first);
+  const [date, time] = (await slot.innerText()).replace(" ET", "").split(" · ");
+  const audit = await new AxeBuilder({ page }).include("dialog[open]").analyze();
+  expect(audit.violations.map(v => v.id)).toEqual([]);
+  await dialog.getByRole("link", { name: "Review demo visit" }).click();
+  await expect(page.getByLabel("Type of care")).toHaveValue("kids");
+  await expect(page.getByRole("combobox", { name: "Visit date" })).toHaveValue(date);
+  await expect(page.getByRole("radio", { name: time, exact: true })).toBeChecked();
+  await page.getByText("9:00 am", { exact: true }).click();
+  await expect(page.getByRole("radio", { name: "9:00 am" })).toBeChecked();
+  await page.goto("/portal");
+  await expect(page.getByText("No demo visit booked")).toBeVisible();
 });

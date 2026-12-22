@@ -4,7 +4,7 @@ import { useEffect } from "react";
 function foldGeometry(progress: number) {
   const bend = Math.sin(progress * Math.PI);
   const x = 100 - 100 * progress;
-  const edge = (y: number) => x + bend * (10 - 17 * y - 6 * y * y);
+  const edge = (y: number) => Math.min(100, Math.max(0, x + bend * (10 - 17 * y - 6 * y * y)));
   const width = (y: number) => bend * (3 + 13 * y + 6 * Math.sin(Math.PI * y));
   const points = Array.from({ length: 13 }, (_, i) => i / 12);
   const front = points.map(y => [edge(y), y * 100]);
@@ -43,7 +43,7 @@ export function usePageTurns() {
     let wheelDistance = 0;
 
     function turn(direction: number, preview = false) {
-      if (!motion.matches || !header || !fold || document.querySelector('.site-nav[data-open="true"]')) return false;
+      if (!motion.matches || !header || !fold || document.querySelector('dialog[open], .site-nav[data-open="true"]')) return false;
       if (finish) {
         if (preview) return true;
         if (activeDirection !== direction) {
@@ -90,6 +90,9 @@ export function usePageTurns() {
       const delta = returningHome ? -scrollY : direction > 0 ? target.top - top : target.bottom - innerHeight;
       if (Math.abs(delta) < 1) return false;
       const oldPage = pages[current];
+      // Contain artwork and shadows within both pages while they share the viewport.
+      oldPage.dataset.turningPage = "";
+      next.dataset.turningPage = "";
       // A returning page must already be readable as the paper uncovers it.
       if (direction < 0) {
         next.querySelectorAll<HTMLElement>("[data-reveal]").forEach(item => {
@@ -106,6 +109,7 @@ export function usePageTurns() {
       const rect = direction > 0 ? bounds : { top: target.top - (scrollY - start), height: target.height };
       fold.style.top = rect.top + "px";
       fold.style.height = rect.height + "px";
+      fold.style.clipPath = `inset(${Math.max(0, top - rect.top)}px 0 ${Math.max(0, rect.top + rect.height - innerHeight)}px)`;
       fold.style.display = "block";
 
       let started = performance.now();
@@ -130,8 +134,11 @@ export function usePageTurns() {
         sheet.style.removeProperty("translate");
         sheet.style.removeProperty("clip-path");
         sheet.style.removeProperty("z-index");
+        delete oldPage.dataset.turningPage;
+        delete next.dataset.turningPage;
         if (direction < 0) next.querySelectorAll<HTMLElement>("[data-reveal]").forEach(item => item.style.removeProperty("transition"));
         fold.style.display = "none";
+        fold.style.removeProperty("clip-path");
         finish = undefined;
         redirect = undefined;
       };
@@ -184,7 +191,7 @@ export function usePageTurns() {
     function startTouch(event: TouchEvent) {
       cancelGesture();
       if (event.touches.length !== 1 || !motion.matches ||
-          document.querySelector('.site-nav[data-open="true"]')) return;
+          document.querySelector('dialog[open], .site-nav[data-open="true"]')) return;
       const point = event.touches[0];
       touch = { x: point.clientX, y: point.clientY, vertical: false };
     }

@@ -23,7 +23,7 @@ export function HomeMotion() {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     const sections = document.querySelectorAll(".home-overview > section");
     const loops = document.querySelectorAll<HTMLElement>(
-      ".home-implant, .home-kids, .home-consultation, .home-faq, .home-next"
+      ".home-implant, .home-kids, .home-consultation, .home-faq"
     );
     const visibility = new IntersectionObserver(entries => {
       for (const entry of entries) {

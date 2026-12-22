@@ -6,19 +6,12 @@ export const directions: Record<VisitAction, {
   state: NurseState;
   nextStep?: { href: string; label: string };
 }> = {
-  book: {
-    title: "Let’s plan your visit.",
-    message: "Choose the care you’d like to discuss at your visit.",
-    state: "confirmation",
-    nextStep: { href: "/book", label: "Plan an appointment" },
-  },
   treatments: {
-    title: "I’ll show you around.",
-    message: "Explore our services, from checkups to cosmetic dentistry.",
+    title: "Types of care",
+    message: "Compare checkups, implants and more.",
     state: "pointing",
     nextStep: { href: "/services", label: "Explore services" },
   },
-  doctors: { title: "Meet your care team.", message: "Explore our sample dentist profiles.", state: "waving", nextStep: { href: "/doctors", label: "Our doctors" } },
-  portal: { title: "Your patient portal.", message: "View or cancel your demo visit.", state: "explaining", nextStep: { href: "/portal", label: "View patient portal" } },
-  contact: { title: "Let’s get in touch.", message: "Find the latest about our location and opening hours.", state: "greeting", nextStep: { href: "/contact", label: "Contact & location" } },
+  doctors: { title: "Our dentists", message: "Compare three sample profiles.", state: "waving", nextStep: { href: "/doctors", label: "Our doctors" } },
+  contact: { title: "Sample hours", message: "Monday to Friday, 9 am to 5 pm ET.", state: "greeting", nextStep: { href: "/contact", label: "Contact & location" } },
 };

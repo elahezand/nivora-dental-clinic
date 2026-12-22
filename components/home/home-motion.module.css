@@ -16,8 +16,6 @@
   .motion :global(.hero-action) :global(.action-icon) { animation: icon-arrival .5s var(--arrival, .2s) ease-out backwards; }
   .motion :global(.hero-action):nth-child(2) { --arrival: .27s; }
   .motion :global(.hero-action):nth-child(3) { --arrival: .34s; }
-  .motion :global(.hero-action):nth-child(4) { --arrival: .41s; }
-  .motion :global(.hero-action):nth-child(5) { --arrival: .48s; }
 
   .motion [data-reveal] {
     --enter-y: 18px;

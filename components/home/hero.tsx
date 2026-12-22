@@ -2,19 +2,28 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, CircleUserRound, MapPin, RotateCcw, Stethoscope } from "lucide-react";
+import { ArrowRight, Clock, RotateCcw, Stethoscope } from "lucide-react";
 import { useVisit } from "../../stores/visit";
 import { directions } from "../nurse/directions";
 import { Emma } from "../nurse/emma";
 import { Tooth } from "../ui/brand";
 
 const actions = [
-  { id: "book", label: "Book Appointment", icon: CalendarDays },
   { id: "treatments", label: "Our Services", icon: Tooth },
-  { id: "doctors", label: "Our Doctors", icon: Stethoscope },
-  { id: "portal", label: "Patient portal", icon: CircleUserRound },
-  { id: "contact", label: "Contact & Location", icon: MapPin },
+  { id: "doctors", label: "Find a dentist", icon: Stethoscope },
+  { id: "contact", label: "Opening hours", icon: Clock },
 ] as const;
+
+const guideBar = `grid grid-cols-3 gap-1 px-2 py-2 [background:var(--home-blue-gradient)]
+  sm:flex sm:justify-center sm:gap-3 sm:py-3`;
+
+const guideButton = `hero-action flex min-h-12 flex-col items-center justify-center gap-1.5
+  rounded-xl px-1 py-2 text-center text-xs font-semibold leading-tight text-white
+  hover:bg-white/10 aria-pressed:bg-white/15 focus-visible:outline-(--turquoise)
+  sm:flex-row sm:gap-2 sm:px-5 sm:text-base motion-safe:transition-colors`;
+
+const messageTitle = `emma-message-title font-bold leading-[1.16] tracking-[-.035em] text-balance
+  text-(--ink) text-[length:clamp(20px,1.82vw,30px)] max-[621px]:text-[length:clamp(17px,4.1vw,24px)]`;
 
 export function Hero() {
   const action = useVisit((store) => store.action);
@@ -57,50 +66,39 @@ export function Hero() {
         after:mt-[clamp(9px,1.45vw,25px)] after:mb-0 after:mx-auto after:[border-top:2px_solid_var(--blue)]
         after:rounded-[60%_48%_0_0] after:[transform:rotate(-9deg)] [&_.emma-message-title]:font-[550]
         [&_.emma-message-title]:text-wrap [&_strong]:font-[750] max-[481px]:[&_.emma-message-title]:text-balance`}`} tabIndex={-1}>
-        <h1 id="hero-title" className="sr-only">Welcome to Nivora Dental Clinic</h1>
+        <h1 id="hero-title" className={direction ? "mb-2 text-sm font-bold text-(--ink)" : messageTitle}>
+          {!direction && <>Welcome to<br /></>}<strong>Nivora</strong> Dental Clinic
+        </h1>
         {action && <div className="flex justify-between items-center gap-1.5 min-h-7 mb-2 text-(--blue) text-[length:clamp(11px,.95vw,14px)] font-[650]">
-          <span>Emma · Virtual guide</span>
-          <button className="shrink-0 grid place-items-center w-7 h-7 text-(--blue) rounded-[7px] hover:bg-(--control-surface)" type="button" onClick={() => select(null)} aria-label="Reset Emma’s greeting"><RotateCcw size={15} /></button>
+          <span>Ask Emma</span>
+          <button className="shrink-0 grid place-items-center size-9 text-(--blue) rounded-[7px] hover:bg-(--control-surface)" type="button" onClick={() => select(null)} aria-label="Reset Emma’s greeting"><RotateCcw size={15} /></button>
         </div>}
-        <div className="emma-message" aria-live="polite" aria-atomic="true">
-          <div key={action ?? "welcome"} className={action ? "motion-safe:animate-settle" : undefined}>
-              <p className="emma-message-title text-(--ink) text-[length:clamp(20px,1.82vw,30px)] font-bold leading-[1.16]
-                tracking-[-.035em] text-balance max-[621px]:text-[length:clamp(17px,4.1vw,24px)]">{direction ? direction.title : <>Welcome to<br /><strong>Nivora</strong> Dental&nbsp;Clinic</>}</p>
-              <p className="mt-1.5 text-(--muted) text-[length:clamp(14px,1.12vw,18px)] leading-[1.45] max-[621px]:text-[13px]">{direction?.message ?? "How can we help you today?"}</p>
-          </div>
+        <div className="emma-message">
+          {direction && <p key={action} className={`${messageTitle} motion-safe:animate-settle`}>{direction.title}</p>}
+          <p aria-live="polite" className="mt-1.5 text-(--muted) text-[length:clamp(14px,1.12vw,18px)] leading-[1.45] max-[621px]:text-[13px]">
+            {direction?.message ?? "How can we help you today?"}
+          </p>
         </div>
         {direction?.nextStep && <Link className="inline-flex items-center gap-1.5 mt-3 py-1.5 px-[9px] rounded-[9px] bg-(--control-surface) text-(--blue)
           font-bold text-[13px] leading-[1.25] hover:underline [&_svg]:shrink-0 max-[621px]:text-[13px]" href={direction.nextStep.href}>{direction.nextStep.label} <ArrowRight size={15} /></Link>}
       </div>
     </div>
-    <div className="[grid-area:2_/_1] self-end relative z-1 min-w-0 grid gap-[clamp(18px,2vw,28px)] -mt-4">
-    <nav className="grid grid-cols-[repeat(5,minmax(0,max-content))] justify-center gap-1 w-full py-3.5 px-[3%]
-      shadow-[0_10px_26px_#081b342b] [border-block:1px_solid_#b3d9ff55]
-      [background:var(--home-blue-gradient)]
-      max-[621px]:grid-cols-2 max-[621px]:gap-1.5 max-[621px]:py-3 max-[621px]:px-[7px]" aria-label="Ask Emma for help">
-      {actions.map(({ id, label, icon: Icon }) => <button key={id} type="button" className={`hero-action flex flex-col items-center justify-center gap-1.5 min-h-16 py-[7px] px-[clamp(10px,1.6vw,26px)]
-        border border-transparent rounded-2xl text-[length:clamp(14px,1.1vw,16px)] font-semibold leading-[1.2]
-        text-center [transition:background_.18s,translate_.18s] hover:[translate:0_-3px] aria-pressed:border-[#4285ce]
-        aria-pressed:bg-[#dceaff] min-[1050px]:flex-row min-[1050px]:gap-[9px] min-[1050px]:min-h-13.5
-        max-[621px]:min-h-11.5 max-[621px]:flex-row max-[621px]:gap-1.5 max-[621px]:px-1.5
-        [&:not(.primary-action)]:[--blue:var(--turquoise)] [&:not(.primary-action)]:text-white
-        [&:not(.primary-action)]:border-transparent [&:not(.primary-action)]:bg-transparent
-        [&:not(.primary-action):is(:hover,_[aria-pressed='true'])]:border-(--blue) [&:not(.primary-action):is(:hover,_[aria-pressed='true'])]:bg-white/10
-        focus-visible:[outline:2px_solid_#b7dcff] focus-visible:outline-offset-[2px]
-        ${id === "book" ? `primary-action max-[621px]:[&_.action-label]:max-w-none [&.primary-action]:text-white
-        [&.primary-action]:border-[#91afca] [&.primary-action]:[background:linear-gradient(150deg,#416a90,#254c73)]
-        [&.primary-action]:shadow-[0_7px_12px_#081b3438] aria-pressed:text-white aria-pressed:border-[#91afca]
-        aria-pressed:[background:linear-gradient(150deg,#416a90,#254c73)] aria-pressed:shadow-[0_7px_12px_#081b3438]
-        [&_.action-icon]:text-white max-[621px]:[&.primary-action]:col-span-full max-[621px]:[&.primary-action]:justify-self-center
-        max-[621px]:[&.primary-action]:px-5` : ``}`} aria-controls="emma" aria-pressed={action === id} onClick={() => {
-        select(id);
-        document.getElementById("emma")?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-      }}>
-        <span className="action-icon motion-safe:[&_svg]:transition-transform motion-safe:[&_svg]:duration-300
-          motion-safe:[.hero-action:hover_&_svg]:scale-115 motion-safe:[.hero-action:hover_&_svg]:-rotate-6 grid place-items-center text-(--blue) [&_svg]:w-[clamp(19px,1.7vw,24px)] [&_svg]:h-auto"><Icon size={36} /></span>
-        <span className="action-label max-w-[8em] text-balance min-[1050px]:max-w-none">{label}</span>
-      </button>)}
-    </nav>
+    <div className="relative z-1 min-w-0 self-end [grid-area:2_/_1]">
+      <div role="group" aria-label="Ask Emma for help" className={guideBar}>
+        {actions.map(({ id, label, icon: Icon }) => (
+          <button key={id} type="button" className={guideButton} aria-controls="emma"
+            aria-pressed={action === id} onClick={() => {
+              select(action === id ? null : id);
+              document.getElementById("emma")?.scrollIntoView({
+                block: "nearest",
+                behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+              });
+            }}>
+            <span className="action-icon text-(--turquoise)"><Icon size={21} aria-hidden="true" /></span>
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
     </div>
   </section>;
 }

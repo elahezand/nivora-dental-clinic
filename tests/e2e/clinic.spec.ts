@@ -134,3 +134,28 @@ test("hero downloads one AVIF per picture and clinic photos decode", async ({ pa
     })));
   }
 });
+
+test("booking stays visible and Emma announces only the answer", async ({ page, isMobile }) => {
+  for (const width of isMobile ? [320, 375, 580] : [1024, 1440]) {
+    await page.setViewportSize({ width, height: 740 });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    const cta = page.locator(".site-header").getByRole("link", { name: "Book a demo" });
+    await expect(cta).toBeInViewport({ ratio: 1 });
+    await expect(cta).toHaveText("Book a demo");
+    await expect(page.locator("h1")).toBeInViewport({ ratio: 1 });
+    expect(await page.locator("h1").evaluate(el => el.clientWidth)).toBeGreaterThan(80);
+    const guide = page.getByRole("group", { name: "Ask Emma for help" });
+    await expect(guide.getByRole("button")).toHaveCount(3);
+    await guide.getByText("Opening hours").click();
+    await expect(page.locator("#emma [aria-live]")).toHaveText("Monday to Friday, 9 am to 5 pm ET.");
+    await expect(page.locator("#emma [aria-live]")).not.toHaveAttribute("aria-atomic", "true");
+    const boxes = await page.locator("#emma, .hero [role=group]").evaluateAll(nodes =>
+      nodes.map(el => el.getBoundingClientRect().toJSON()));
+    expect(boxes[0].bottom).toBeLessThanOrEqual(boxes[1].top);
+    await cta.click();
+    await expect(page.getByRole("heading", { name: "Demo booking" })).toBeVisible();
+    await page.getByRole("link", { name: /View sample contact details/ }).click();
+    await expect(page).toHaveURL(/\/contact$/);
+  }
+});

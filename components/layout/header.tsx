@@ -7,6 +7,11 @@ import { CalendarDays, CircleUserRound, Menu, X } from "lucide-react";
 import { Brand } from "../ui/brand";
 import { ThemeToggle } from "./theme-toggle";
 
+const bookingButton = `header-book inline-flex min-h-11 shrink-0 items-center justify-center gap-2
+  rounded-xl bg-(--button-face) px-4 text-sm font-bold text-[#122d4c] hover:bg-[#dceeff]
+  motion-safe:transition-transform motion-safe:hover:-translate-y-0.5
+  max-[581px]:px-3 max-[581px]:text-[13px]`;
+
 const links = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
@@ -56,10 +61,10 @@ export function Header() {
     [--rule:#ffffff26] text-white relative z-2 [border-bottom:1px_solid_var(--rule)]
     [background:var(--home-blue-gradient)]
     [&_.brand-icon]:w-[clamp(36px,3.35vw,56px)] [&_.brand-tagline]:text-(--muted)
-    min-[1152px]:max-[1280px]:[&_.brand-clinic]:hidden max-[581px]:[&_.brand-clinic]:hidden max-[351px]:[&_.brand]:text-[16px] max-[351px]:[&_.brand-icon]:w-7
+    min-[1152px]:max-[1280px]:[&_.brand-clinic]:hidden max-[581px]:[&_.brand-clinic]:hidden max-[411px]:[&_.brand-icon]:hidden max-[411px]:[&_.brand]:text-base max-[351px]:[&_.brand]:text-[16px] max-[351px]:[&_.brand-icon]:w-7
     max-[351px]:[&_.brand-tagline]:hidden max-[481px]:[&_.brand-tagline]:hidden">
     <div className="max-w-420 min-h-[clamp(76px,5.7vw,96px)] py-2.5 px-[clamp(14px,3.2vw,54px)] m-auto flex justify-between
-      items-center gap-[clamp(12px,1.5vw,25px)] max-[1152px]:gap-3 max-[401px]:gap-[7px] max-[401px]:px-2.5">
+      items-center gap-[clamp(12px,1.5vw,25px)] max-[1152px]:gap-3 max-[411px]:gap-1 max-[411px]:px-2">
       <Brand showTagline />
       <nav ref={menu} id="primary-nav" data-open={open} className="site-nav max-[1152px]:motion-safe:data-[open=true]:animate-settle
           motion-safe:[&_a:hover]:-translate-y-0.5 motion-safe:[&_a]:transition-[background-color,color,translate] motion-safe:[&_a]:duration-[220ms]
@@ -84,12 +89,11 @@ export function Header() {
           <span className="max-[1360px]:hidden">Patient portal</span>
         </Link>
         <ThemeToggle />
-        <Link href="/book" className="header-book motion-safe:transition-[background-color,color,translate] motion-safe:active:scale-95 motion-safe:duration-[220ms] motion-safe:hover:-translate-y-0.5
-          flex items-center gap-[9px] whitespace-nowrap py-3 px-[clamp(12px,1.25vw,21px)] rounded-[13px]
-          bg-(--button-face) text-[#122d4c] text-[length:clamp(14px,1.07vw,17px)] font-[650] hover:bg-[#dceeff]
-          max-[401px]:px-2 max-[401px]:text-[11px] max-[401px]:gap-[5px] max-[401px]:[&_svg]:w-4
-          max-[581px]:justify-center max-[581px]:w-10.5 max-[581px]:h-10.5 max-[581px]:p-0
-          max-[581px]:[&_span]:hidden" aria-label="Book Appointment" aria-current={pathname === "/book" ? "page" : undefined} onClick={() => setOpen(false)}><CalendarDays size={21} /> <span>Book Appointment</span></Link>
+        <Link href="/book" className={bookingButton} aria-current={pathname === "/book" ? "page" : undefined}
+          onClick={() => setOpen(false)}>
+          <CalendarDays size={19} aria-hidden="true" className="max-[581px]:hidden" />
+          Book a demo
+        </Link>
         <button ref={toggle} type="button" className="hidden max-[1152px]:grid max-[1152px]:place-items-center max-[1152px]:w-10.5 max-[1152px]:h-10.5
           max-[1152px]:border max-[1152px]:border-(--rule) max-[1152px]:rounded-xl max-[1152px]:bg-(--surface)
           max-[1152px]:text-(--blue) max-[401px]:w-10" aria-label={open ? "Close menu" : "Open menu"} aria-controls="primary-nav" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X size={20} /> : <Menu size={20} />}</button>

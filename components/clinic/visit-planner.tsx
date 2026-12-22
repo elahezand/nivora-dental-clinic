@@ -73,7 +73,7 @@ export function VisitPlanner(props: PlannerProps) {
   if (confirmed && visit) return <div className={visitConfirmation} role="status">
     <CheckCircle2 className="motion-safe:animate-confirm" aria-hidden="true" size={32} />
     <h2 ref={confirmation} tabIndex={-1}>Demo visit saved</h2>
-    <p className="mt-2 text-(--muted)">You can change this visit in the portal until you close this tab.</p>
+    <p className="mt-2 text-(--muted)">No real appointment was booked. You can edit this demo in the portal until you close this tab.</p>
     <Summary visit={visit} />
     <Link className={primary} href="/portal">Manage visit in patient portal &rarr;</Link>
   </div>;

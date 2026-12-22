@@ -9,13 +9,13 @@ export const metadata: Metadata = { title: "Dental Services" };
 
 export default function ServicesPage() {
   return <Interior layout="split" title="Dental services"
-    description="Explore each type of care. Select a service to carry it into your demo booking."
+    description="What’s on your mind? Pick a service to start your demo visit."
     visual={<Image src="/images/clinic/treatment-room-photoreal.webp" alt="Dental chair in the treatment room"
       width={1536} height={1024} sizes="(min-width: 1024px) 36vw, 92vw"
-      className="mt-6 aspect-[3/1] w-full rounded-2xl object-cover lg:aspect-[4/3] lg:max-h-[42dvh]" />}>
+      className="mt-6 aspect-[3/1] w-full surface-card object-cover lg:aspect-[4/3] lg:max-h-[42dvh]" />}>
     <ul className="motion-safe:[&_li]:animate-rise motion-safe:[&_li:nth-child(2)]:[animation-delay:60ms]
       motion-safe:[&_li:nth-child(3)]:[animation-delay:120ms] motion-safe:[&_li:nth-child(n+4)]:[animation-delay:180ms]
-      divide-y divide-(--rule) border-y border-(--rule)">
+      surface-card divide-y divide-(--rule)">
       {services.map(({ id, name, icon: Icon, description }) =>
         <li id={id} key={id} className="scroll-mt-6 border-l-4 border-l-transparent target:border-l-(--blue) target:bg-(--surface-tint)">
           <Link href={`/book?service=${id}`}

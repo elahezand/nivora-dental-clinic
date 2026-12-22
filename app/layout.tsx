@@ -6,8 +6,16 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Header } from "../components/layout/header";
-import { Brand } from "../components/ui/brand";
+import progressStyles from "../components/layout/scroll-progress.module.css";
+import { Brand, Tooth } from "../components/ui/brand";
 import "./globals.css";
+
+const fraunces = localFont({
+  src: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--display-font",
+  display: "swap",
+});
 
 const jakarta = localFont({
   src: "../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
@@ -30,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${jakarta.variable} has-[dialog[open]]:overflow-hidden book:has-[.home-overview]:scroll-pt-[var(--nav-height)] book:[--nav-height:calc(clamp(76px,5.7vw,96px)_+_1px)] book:[--scene-height:calc(100dvh_-_var(--nav-height))]`} suppressHydrationWarning>
+  return <html lang="en" className={`${jakarta.variable} ${fraunces.variable} has-[dialog[open]]:overflow-hidden book:has-[.home-overview]:scroll-pt-[var(--nav-height)] book:[--nav-height:calc(clamp(76px,5.7vw,96px)_+_1px)] book:[--scene-height:calc(100dvh_-_var(--nav-height))]`} suppressHydrationWarning>
     <head>
       <script dangerouslySetInnerHTML={{ __html: `
         try {
@@ -42,19 +50,22 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <body id="top" className="m-0 bg-(--page) text-(--ink) font-sans min-h-dvh flex flex-col">
     <a className="fixed top-2 left-2 z-50 rounded-lg [transform:translateY(-150%)] py-2.5 px-4.5 bg-(--surface) text-(--ink) focus:[transform:none]" href="#main">Skip to content</a>
     <Header />
+    <div aria-hidden="true" className={progressStyles.progress}>
+      <span className={progressStyles.progressTooth}><Tooth size={15} /></span>
+    </div>
     <main className="flex-[1] min-w-0" id="main" tabIndex={-1}>{children}</main>
     <FooterPage panel={<CheckupPanel />}>
-    <footer className="site-footer [border-top:1px_solid_var(--rule)] text-[14px] [--blue:#a0d4ff] [--muted:#ccdef0]
-      book:[body:has(.home-next)_&]:grid book:[body:has(.home-next)_&]:grid-rows-[1fr_auto] [&_.site-footer-inner]:self-center
-      [background:radial-gradient(ellipse_at_0_100%,#163c61,transparent_58%),var(--footer-base)] text-[#fff]
-      border-[#294867] relative isolate [&_.brand]:whitespace-normal
+    <footer className="site-footer border-t border-[#294867] text-[14px] [--blue:#a0d4ff] [--muted:#ccdef0]
+      [.footer-page_&]:grid [.footer-page_&]:grid-rows-[1fr_auto] [.footer-page_&]:border-t-0 [&_.site-footer-inner]:self-center
+      [background:radial-gradient(ellipse_at_0_100%,var(--footer-glow),transparent_58%),var(--footer-base)] text-white [.footer-page_&]:bg-none
+      relative isolate [&_.brand]:whitespace-normal
       [&_.brand]:text-[length:clamp(24px,2.45vw,36px)] [&_.brand-icon]:w-[clamp(38px,4vw,56px)]
       [&_.brand-icon]:shrink-0 [&_.brand-tagline]:text-(--muted) [&_.brand-tagline]:leading-[1.4]
       [&_nav_a:hover]:text-(--blue) [&_nav_a:hover]:underline
       before:content-[''] before:absolute before:inset-0
       before:-z-1
       before:[background:url('/images/clinic/footer-smile.svg')_left_bottom_/_min(54vw,790px)_auto_no-repeat]">
-      <div className="site-footer-inner w-[min(92%,var(--site-content-width))] mx-auto py-[clamp(32px,5vw,64px)] flex flex-wrap
+      <div className="site-footer-inner w-[min(92%,var(--site-content-width))] mx-auto py-[clamp(24px,3.6vw,52px)] flex flex-wrap
         items-start justify-between gap-[28px_48px] max-[1025px]:grid max-[1025px]:grid-cols-[1fr_1fr]
         max-[651px]:grid-cols-[minmax(0,1fr)] max-[541px]:gap-7.5">
         <div className="grid gap-2.5 text-(--muted) [&_.brand]:text-white [&_.brand]:mb-2.5 [&_a:not(.brand)]:flex
@@ -75,7 +86,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
           <div className={footerColumn}>
             <p>Patient information</p>
-            <Link href="/book">Plan a visit</Link>
+            <Link href="/book">Demo booking</Link>
             <Link href="/contact">Contact &amp; location</Link>
             <Link href="/portal">Patient portal</Link>
           </div>

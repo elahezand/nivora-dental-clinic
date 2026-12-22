@@ -24,7 +24,6 @@ export default function Home() {
       <polygon id="page-back" fill="url(#paper)" />
       <polyline id="page-edge" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth=".12" />
     </svg>
-    <div aria-hidden="true" className={styles.progress} />
     <Hero />
     <ClinicOverview />
     <HomeMotion />

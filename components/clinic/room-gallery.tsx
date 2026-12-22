@@ -41,7 +41,7 @@ export function RoomGallery() {
         </figcaption>
       </figure>)}
     </div>
-    <dialog ref={dialog} onClose={() => setSelected(null)} aria-label="Clinic photos" className="m-auto w-[min(94vw,1440px)] max-h-[94dvh] rounded-2xl bg-(--surface) text-(--ink) backdrop:bg-[#061426ed] open:motion-safe:animate-settle"
+    <dialog ref={dialog} onClose={() => setSelected(null)} aria-label="Clinic photos" className="m-auto w-[min(94vw,1440px)] max-h-[94dvh] surface-card text-(--ink) backdrop:bg-[#061426ed] open:motion-safe:animate-settle"
       onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
       onKeyDown={e => {
         if (e.key === "ArrowRight") move(1);

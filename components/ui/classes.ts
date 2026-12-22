@@ -8,7 +8,7 @@ export const galleryFigure = `motion-safe:[&_img]:transition-transform motion-sa
 export const footerColumn = `grid [align-content:start] gap-2 [&_p]:font-bold [&_p]:text-[#a0d4ff] [&_p]:mb-1.5 [&_p]:text-[16px]
   [&_a]:text-(--muted) max-[541px]:[&_a]:py-[5px]`;
 
-export const visitConfirmation = `mx-auto max-w-165 rounded-3xl border border-(--rule) bg-(--surface) p-6 sm:p-8
+export const visitConfirmation = `mx-auto max-w-165 surface-card p-6 sm:p-8
   [&_h2]:text-2xl [&_h2]:font-semibold [&_>_svg]:mb-3 [&_>_svg]:text-(--blue)`;
 
 export const sectionHeading = `home-section-heading flex flex-col items-center gap-3 mb-[clamp(23px,2.8vw,37px)] text-center
@@ -18,10 +18,10 @@ export const sectionHeading = `home-section-heading flex flex-col items-center g
   [&&_h2]:gap-[clamp(8px,1.2vw,19px)] [&&_h2::before]:content-['']
   [&&_h2::before]:h-[clamp(13px,1.7vw,23px)]
   [&&_h2::before]:[background:linear-gradient(90deg,transparent,var(--blue)_38%)]
-  [&&_h2::before]:[clip-path:polygon(_0_51%,34%_51%,42%_34%,49%_49%,57%_5%,68%_84%,76%_51%,100%_51%,100%_58%,79%_58%,67%_98%,57%_22%,50%_63%,42%_44%,36%_58%,0_58%_)]
+  [&&_h2::before]:[clip-path:var(--heading-pulse)]
   [&&_h2::after]:content-[''] [&&_h2::after]:h-[clamp(13px,1.7vw,23px)]
   [&&_h2::after]:[background:linear-gradient(90deg,transparent,var(--blue)_38%)]
-  [&&_h2::after]:[clip-path:polygon(_0_51%,34%_51%,42%_34%,49%_49%,57%_5%,68%_84%,76%_51%,100%_51%,100%_58%,79%_58%,67%_98%,57%_22%,50%_63%,42%_44%,36%_58%,0_58%_)]
+  [&&_h2::after]:[clip-path:var(--heading-pulse)]
   [&&_h2::after]:[scale:-1_1]`;
 
 export const headingLabel = `home-heading-label w-fit max-w-full [&_p]:max-w-[56ch] [&_p]:mt-2.5 [&_p]:mb-0 [&_p]:mx-auto
@@ -44,4 +44,4 @@ export const dentistFrame = `relative isolate aspect-square overflow-hidden
   before:absolute before:inset-[18%_6%_0] before:rounded-[32%_8%_0_0]
   before:bg-(--section-tint)
   after:absolute after:inset-[14%_10%_0_2%] after:rounded-[32%_8%_0_0]
-  after:border-l after:border-t after:border-[light-dark(#86b5dc,#497599)] [&_img]:z-1`;
+  after:border-l after:border-t after:border-[light-dark(var(--flower-blue),#497599)] [&_img]:z-1`;

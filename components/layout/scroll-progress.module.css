@@ -1,0 +1,53 @@
+.progress { display: none; }
+
+@media (min-width: 1100px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      display: block;
+      position: fixed;
+      z-index: 31;
+      right: 17px;
+      top: 39%;
+      width: 2px;
+      height: 22%;
+      background: var(--flower-blue);
+      border-radius: 999px;
+      pointer-events: none;
+      visibility: hidden;
+      animation: progress-visible linear both;
+      animation-timeline: scroll(root);
+    }
+    .progress::before {
+      content: "";
+      display: block;
+      height: 100%;
+      background: light-dark(#385d8c, var(--turquoise));
+      border-radius: inherit;
+      transform-origin: top;
+      animation: reading linear both;
+      animation-timeline: scroll(root);
+    }
+    .progressTooth {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      left: 50%;
+      top: 0;
+      translate: -50% -50%;
+      width: 24px;
+      height: 24px;
+      color: light-dark(#10365e, #e9f5ff);
+      background: light-dark(#fffdf9, #102d53);
+      border: 1px solid light-dark(#537c9d, #63e3e5);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px #081b3433;
+      animation: reading-tooth linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes reading { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes reading-tooth { from { top: 0; } to { top: 100%; } }
+
+@keyframes progress-visible { from, to { visibility: visible; } }

@@ -9,10 +9,6 @@
     transform-origin: left center;
     animation: greeting .65s .16s cubic-bezier(.18,.85,.34,1.15) backwards;
   }
-  .motion :global(.hero) :global(.emma-welcome)::after {
-    transform-origin: left;
-    animation: sign-line .55s .65s ease-out backwards;
-  }
   .motion :global(.hero-action) :global(.action-icon) { animation: icon-arrival .5s var(--arrival, .2s) ease-out backwards; }
   .motion :global(.hero-action):nth-child(2) { --arrival: .27s; }
   .motion :global(.hero-action):nth-child(3) { --arrival: .34s; }
@@ -79,41 +75,9 @@
 @keyframes clinic-arrival { from { scale: 1.045; } to { scale: 1; } }
 @keyframes nurse-arrival { from { opacity: .35; transform: translateY(14px); } }
 @keyframes greeting { from { opacity: 0; scale: .92; } }
-@keyframes sign-line { from { scale: 0 1; } }
 @keyframes icon-arrival { from { opacity: 0; translate: 0 7px; } }
 @keyframes pulse-trace { from { mask-size: 0% 100%; } to { mask-size: 100% 100%; } }
 @keyframes clinic-depth {
   from { transform: translateY(-2%) scale(1.055); }
   to { transform: translateY(2%) scale(1.055); }
 }
-
-.progress { display: none; }
-
-@media (min-width: 1100px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .progress {
-      display: block;
-      position: fixed;
-      z-index: 31;
-      right: 12px;
-      top: 40%;
-      width: 3px;
-      height: 20%;
-      background: #7799b955;
-      border-radius: 4px;
-      overflow: hidden;
-    }
-    .progress::before {
-      content: "";
-      display: block;
-      height: 100%;
-      background: #459ad4;
-      transform-origin: top;
-      animation: reading linear both;
-      animation-timeline: scroll(root);
-    }
-
-  }
-}
-
-@keyframes reading { from { scale: 1 0; } to { scale: 1 1; } }

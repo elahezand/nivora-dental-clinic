@@ -1,28 +1,28 @@
 import { useEffect } from "react";
 
-// A shared curve keeps the page mask, paper backing and cast shadow aligned.
-function foldGeometry(progress: number) {
-  const bend = Math.sin(progress * Math.PI);
-  const x = 100 - 100 * progress;
-  const edge = (y: number) => Math.min(100, Math.max(0, x + bend * (10 - 17 * y - 6 * y * y)));
-  const width = (y: number) => bend * (3 + 13 * y + 6 * Math.sin(Math.PI * y));
-  const points = Array.from({ length: 13 }, (_, i) => i / 12);
-  const front = points.map(y => [edge(y), y * 100]);
-  const back = points.map(y => [edge(y) - width(y), y * 100]);
-  const clipPath = "polygon(0 0," + front.map(([a,b]) => a + "% " + b + "%").join(",") + ",0 100%)";
-  const seam = front.join(" ");
-  const shade = points.map(y => [edge(y) + bend * (4 + 8 * y), y * 100]);
+// The paper covers the current page before the document scroll position changes.
+function paintFold(progress: number, direction: number) {
+  const opening = progress > .5;
+  const phase = opening ? (progress - .5) * 2 : progress * 2;
+  const bend = Math.sin(phase * Math.PI);
+  const x = 100 - 100 * phase;
+  const points = Array.from({ length: 13 }, (_, i) => {
+    const y = i / 12;
+    const edge = Math.min(100, Math.max(0, x + bend * (8 - 19 * y)));
+    return [edge, y * 100];
+  });
+  const side = opening ? 0 : 100;
+  const crease = points.map(([left, y]) => [left + (opening ? -1 : 1) * bend * 12, y]);
+  function coordinates(values: number[][]) {
+    return values.map(([x, y]) => (direction > 0 ? x : 100 - x) + "," + y).join(" ");
+  }
   return {
-    clipPath,
-    shadow: seam + " " + shade.reverse().join(" "),
-    paper: seam + " " + back.reverse().join(" "),
-    seam,
-    opacity: String(Math.min(1, bend * 6)),
+    cover: coordinates([[side, 0], ...points, [side, 100]]),
+    crease: coordinates([...points, ...crease.reverse()]),
+    edge: coordinates(points),
+    edgeOpacity: bend,
   };
 }
-
-// Only compute frames that are actually shown, then reuse them on later turns.
-const folds = new Map<number, ReturnType<typeof foldGeometry>>();
 
 export function usePageTurns() {
   useEffect(() => {
@@ -32,10 +32,21 @@ export function usePageTurns() {
     const header = document.querySelector<HTMLElement>(".site-header");
     const fold = document.querySelector<SVGSVGElement>("#page-fold");
     if (!header || !fold || !pages.length) return;
-    const shadow = fold.querySelector("#page-shadow");
+    const cover = fold.querySelector("#page-cover");
     const paper = fold.querySelector("#page-back");
     const edge = fold.querySelector("#page-edge");
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const root = document.documentElement;
+    const syncViewport = () => {
+      const navHeight = Math.ceil(header.getBoundingClientRect().height);
+      root.style.setProperty("--nav-height", navHeight + "px");
+      root.style.setProperty("--scene-height", Math.max(0, window.innerHeight - navHeight) + "px");
+    };
+    const headerSize = new ResizeObserver(syncViewport);
+    headerSize.observe(header);
+    syncViewport();
+    window.addEventListener("resize", syncViewport);
+    window.visualViewport?.addEventListener("resize", syncViewport);
     let finish: ((complete?: boolean) => void) | undefined;
     let redirect: ((direction: number) => void) | undefined;
     let activeDirection = 0;
@@ -85,77 +96,62 @@ export function usePageTurns() {
       if (!next) return false;
       if (preview) return true;
 
-      const sheet = direction > 0 ? pages[current] : next;
       const target = next.getBoundingClientRect();
-      const delta = returningHome ? -scrollY : direction > 0 ? target.top - top : target.bottom - innerHeight;
+      const fitsViewport = target.height <= innerHeight - top + 1;
+      const delta = returningHome ? -scrollY
+        : direction > 0 || fitsViewport ? target.top - top
+        : target.bottom - innerHeight;
       if (Math.abs(delta) < 1) return false;
-      const oldPage = pages[current];
-      // Contain artwork and shadows within both pages while they share the viewport.
-      oldPage.dataset.turningPage = "";
-      next.dataset.turningPage = "";
-      // A returning page must already be readable as the paper uncovers it.
-      if (direction < 0) {
-        next.querySelectorAll<HTMLElement>("[data-reveal]").forEach(item => {
-          item.style.transition = "none";
-          item.dataset.reveal = "shown";
-        });
-      }
       const start = scrollY;
-      // Anchor the destination immediately in both directions.
-      window.scrollBy({ top: delta, behavior: "instant" });
-      oldPage.style.translate = "0 " + (scrollY - start) + "px";
+      let arrived = false;
+      function showDestination(show: boolean) {
+        if (show === arrived) return;
+        arrived = show;
+        window.scrollTo({ top: show ? start + delta : start, behavior: "instant" });
+      }
+
       activeDirection = direction;
-      sheet.style.zIndex = "5";
-      const rect = direction > 0 ? bounds : { top: target.top - (scrollY - start), height: target.height };
-      fold.style.top = rect.top + "px";
-      fold.style.height = rect.height + "px";
-      fold.style.clipPath = `inset(${Math.max(0, top - rect.top)}px 0 ${Math.max(0, rect.top + rect.height - innerHeight)}px)`;
+      fold.style.top = top + "px";
+      fold.style.height = innerHeight - top + "px";
+      fold.style.clipPath = "inset(0px)";
       fold.style.display = "block";
 
       let started = performance.now();
-      let progress = direction > 0 ? 0 : .95;
+      let progress = 0;
       let from = progress;
-      let to = direction > 0 ? 1 : 0;
+      let to = 1;
       redirect = nextDirection => {
-        const target = nextDirection > 0 ? 1 : 0;
-        if (to === target) return;
         activeDirection = nextDirection;
         from = progress;
-        to = target;
+        to = nextDirection === direction ? 1 : 0;
         started = performance.now();
       };
+
       let frame = 0;
       finish = (complete = false) => {
         cancelAnimationFrame(frame);
-        if (complete && activeDirection !== direction) {
-          window.scrollTo({ top: start, behavior: "instant" });
-        }
-        oldPage.style.removeProperty("translate");
-        sheet.style.removeProperty("translate");
-        sheet.style.removeProperty("clip-path");
-        sheet.style.removeProperty("z-index");
-        delete oldPage.dataset.turningPage;
-        delete next.dataset.turningPage;
-        if (direction < 0) next.querySelectorAll<HTMLElement>("[data-reveal]").forEach(item => item.style.removeProperty("transition"));
+        if (complete) showDestination(activeDirection === direction);
         fold.style.display = "none";
         fold.style.removeProperty("clip-path");
         finish = undefined;
         redirect = undefined;
       };
+
       const tick = (now: number) => {
-        const duration = Math.max(70, Math.abs(to - from) * (to === 0 ? 320 : 650));
+        const duration = Math.max(90, Math.abs(to - from) * 560);
         const t = Math.min(1, Math.max(0, (now - started) / duration));
-        const eased = to === 0 ? t * (2 - t) : t * t * (3 - 2 * t);
+        const eased = t * t * (3 - 2 * t);
         progress = from + (to - from) * eased;
-        const index = Math.round(progress * 120);
-        const frameShape = folds.get(index) ?? foldGeometry(index / 120);
-        folds.set(index, frameShape);
-        sheet.style.clipPath = frameShape.clipPath;
-        shadow?.setAttribute("points", frameShape.shadow);
-        paper?.setAttribute("points", frameShape.paper);
-        edge?.setAttribute("points", frameShape.seam);
-        fold.style.opacity = frameShape.opacity;
-        if (t < 1) frame = requestAnimationFrame(tick);
+        const showNext = progress === .5 ? to === 1 : progress > .5;
+        const switching = showNext !== arrived;
+        // Hold one fully covered frame when scrolling to the other section.
+        const drawing = paintFold(switching ? .5 : progress, direction);
+        cover?.setAttribute("points", drawing.cover);
+        paper?.setAttribute("points", drawing.crease);
+        edge?.setAttribute("points", drawing.edge);
+        edge?.setAttribute("opacity", String(drawing.edgeOpacity));
+        showDestination(showNext);
+        if (t < 1 || switching) frame = requestAnimationFrame(tick);
         else finish?.(true);
       };
       tick(started);
@@ -230,7 +226,30 @@ export function usePageTurns() {
       cancelGesture();
       finish?.();
     }
+
+    function settleScroll() {
+      if (!motion.matches || !header || finish || touch ||
+          document.querySelector('dialog[open], .site-nav[data-open="true"]')) return;
+      const top = header.getBoundingClientRect().bottom;
+      let closest: { page: HTMLElement; rect: DOMRect; visible: number } | undefined;
+      for (const page of pages) {
+        const rect = page.getBoundingClientRect();
+        const visible = Math.min(innerHeight, rect.bottom) - Math.max(top, rect.top);
+        if (visible > (closest?.visible ?? 0)) closest = { page, rect, visible };
+      }
+      if (!closest) return;
+
+      const { page, rect } = closest;
+      const firstOffset = rect.top - top;
+      const lastOffset = Math.max(firstOffset, rect.bottom - innerHeight);
+      const offset = page === pages[0] && firstOffset > 0
+        ? -scrollY
+        : Math.min(Math.max(0, firstOffset), lastOffset);
+      if (Math.abs(offset) > 2) window.scrollBy({ top: offset, behavior: "instant" });
+    }
+
     motion.addEventListener("change", stopMotion);
+    window.addEventListener("scrollend", settleScroll);
     window.addEventListener("touchstart", startTouch, { passive: true });
     window.addEventListener("touchmove", moveTouch, { passive: false });
     window.addEventListener("touchend", endTouch);
@@ -239,7 +258,13 @@ export function usePageTurns() {
     window.addEventListener("wheel", wheel, { passive: false });
     window.addEventListener("keydown", key);
     return () => {
+      headerSize.disconnect();
+      window.removeEventListener("resize", syncViewport);
+      window.visualViewport?.removeEventListener("resize", syncViewport);
+      root.style.removeProperty("--nav-height");
+      root.style.removeProperty("--scene-height");
       motion.removeEventListener("change", stopMotion);
+      window.removeEventListener("scrollend", settleScroll);
       stopMotion();
       window.removeEventListener("touchend", endTouch);
       window.removeEventListener("touchcancel", cancelGesture);

@@ -15,12 +15,8 @@ export default function Home() {
           <stop offset=".72" stopColor="#fff" />
           <stop offset="1" stopColor="#88a8c3" />
         </linearGradient>
-        <linearGradient id="shade" x1="0" x2="1" y1=".28" y2=".72">
-          <stop stopColor="#041b36" stopOpacity=".6" />
-          <stop offset="1" stopColor="#041b36" stopOpacity="0" />
-        </linearGradient>
       </defs>
-      <polygon id="page-shadow" fill="url(#shade)" />
+      <polygon id="page-cover" fill="var(--section-base)" />
       <polygon id="page-back" fill="url(#paper)" />
       <polyline id="page-edge" fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth=".12" />
     </svg>

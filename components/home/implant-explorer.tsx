@@ -1,20 +1,19 @@
 "use client";
 
-import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const parts = [
-  { title: "Crown", text: "The visible part of the tooth. Its shape and shade are designed to match the teeth beside it." },
-  { title: "Abutment", text: "The connector beneath the crown. It joins the crown to the implant body." },
-  { title: "Implant body", text: "The threaded base sits in the jawbone and supports the connector and crown above it." },
+  { title: "Crown", text: "The visible part of the tooth. Its shape and shade are designed to match the teeth beside it.",
+    top: 0, height: 610, marker: { x: 846, y: 318 }, lift: -18 },
+  { title: "Abutment", text: "The connector beneath the crown. It joins the crown to the implant body.",
+    top: 610, height: 320, marker: { x: 658, y: 806 }, lift: 0 },
+  { title: "Implant body", text: "The threaded base sits in the jawbone and supports the connector and crown above it.",
+    top: 930, height: 606, marker: { x: 645, y: 1110 }, lift: 18 },
 ];
 
-// SVG image elements lack native lazy loading and srcset.
-const { props: artwork } = getImageProps({
-  src: "/images/clinic/implant-parts.webp", width: 440, height: 660, alt: "",
-});
+const artwork = "/images/clinic/implant-parts.webp";
 
 function ImplantModel({ step }: { step: number }) {
   const model = useRef<SVGSVGElement>(null);
@@ -30,43 +29,40 @@ function ImplantModel({ step }: { step: number }) {
     observer.observe(model.current);
     return () => observer.disconnect();
   }, []);
-  const lift = "motion-safe:transition-transform motion-safe:duration-500 motion-safe:ease-out";
-  const marker = [495, 710, 1190][step];
-  return <div className="relative rounded-[32px] [background:radial-gradient(circle_at_50%_48%,light-dark(#e9f3fd,#152a45)_0%,transparent_72%)] p-2">
-    <svg ref={model} viewBox="0 0 1024 1536" aria-hidden="true"
-      className="mx-auto h-[min(39dvh,340px)] w-full md:h-[min(64dvh,560px)]">
+  const { marker, lift } = parts[step];
+  return <div className="relative rounded-[28px] [background:radial-gradient(ellipse_at_50%_45%,light-dark(#dceaf8,#1b3453),transparent_76%)] px-2 py-3
+    md:col-start-1 md:row-span-2 md:row-start-1 md:py-4">
+    <svg ref={model} viewBox="106 -28 930 1592" aria-hidden="true"
+      className="mx-auto h-[clamp(300px,48svh,416px)] w-full md:h-[min(64dvh,560px)]">
       <defs>
-        <image id="implant-art" href={nearby ? artwork.src : undefined} width="1024" height="1536" />
-        <clipPath id="crown-cut"><rect width="1024" height="610" /></clipPath>
-        <clipPath id="connector-cut"><rect y="610" width="1024" height="320" /></clipPath>
-        <clipPath id="body-cut"><rect y="930" width="1024" height="606" /></clipPath>
+        {parts.map(({ top, height }) => <clipPath key={top} id={`implant-part-${top}`}>
+          <rect y={top} width="1024" height={height} />
+        </clipPath>)}
       </defs>
-      <path d="M508 435V1080" stroke="var(--blue)" strokeWidth="3" opacity=".32" strokeDasharray="9 12" />
-      <use href="#implant-art" clipPath="url(#connector-cut)" />
-      <g className={lift} style={{ transform: step === 2 ? "translateY(0)" : "translateY(-68px)" }}>
-        <use href="#implant-art" clipPath="url(#body-cut)" />
-      </g>
-      <g className={lift} style={{ transform: step === 0 ? "translateY(235px)" : "translateY(0)" }}>
-        <use href="#implant-art" clipPath="url(#crown-cut)" />
-      </g>
-      <g className={lift} style={{ transform: "translateY(" + marker + "px)" }}>
-        <path d="M590 0H830L900-70H996" stroke="var(--blue)" strokeWidth="4" fill="none" />
-        <circle cx="590" r="17" fill="var(--blue)" stroke="white" strokeWidth="7" />
-        <text x="948" y="-90" fontSize="66" textAnchor="middle" fontWeight="600" fill="var(--blue)">0{step+1}</text>
-      </g>
+      {nearby && parts.map(({ top, lift }, index) => <g key={top}
+        className="motion-safe:transition-[transform,opacity] motion-safe:duration-300"
+        style={{ transform: `translateY(${index === step ? lift : 0}px)`, opacity: index === step ? 1 : .86 }}>
+        <image href={artwork} width="1024" height="1536" clipPath={`url(#implant-part-${top})`} />
+      </g>)}
+      {nearby && <g key={step} transform={`translate(0 ${marker.y + lift})`} className="motion-safe:animate-settle">
+        <path d={`M${marker.x} 0H910L956-47`} stroke="var(--blue)" strokeWidth="5" fill="none" />
+        <circle cx={marker.x} r="15" fill="var(--blue)" stroke="var(--surface)" strokeWidth="6" />
+        <circle cx="974" cy="-66" r="38" fill="var(--surface)" stroke="var(--blue)" strokeWidth="4" />
+        <text x="974" y="-66" dominantBaseline="central" textAnchor="middle" fontSize="40" fontWeight="700" fill="var(--blue)">{step + 1}</text>
+      </g>}
     </svg>
   </div>;
 }
 
 export function ImplantExplorer() {
   const [step, setStep] = useState(0);
-  return <div className="mx-auto grid w-[min(92%,1100px)] items-center gap-8 md:grid-cols-[1fr_1.08fr] md:gap-x-[6%]">
+  return <div className="mx-auto grid w-[min(92%,1100px)] items-center gap-y-4 md:grid-cols-[1fr_1.08fr] md:gap-x-[6%] md:gap-y-2">
+    <h2 id="implant-title" className="text-center text-balance md:col-start-2 md:row-start-1 md:self-end md:text-left">How a dental implant fits together</h2>
     <ImplantModel step={step} />
-    <div>
-      <h2 id="implant-title" className="text-balance">How a dental implant fits together</h2>
-      <div className="mt-6 flex gap-1.5 rounded-full border border-(--rule) bg-(--surface-soft) p-1.5 shadow-(--shadow-soft) md:mt-8" role="group" aria-label="Implant parts">
+    <div className="min-w-0 md:col-start-2 md:row-start-2 md:self-start">
+      <div className="flex gap-1 rounded-full border border-(--rule) bg-(--surface-soft) p-1.5 shadow-(--shadow-soft) md:mt-5 md:gap-1.5" role="group" aria-label="Implant parts">
         {parts.map(({ title }, i) => <button key={title} aria-pressed={i === step} onClick={() => setStep(i)}
-          className="flex-1 rounded-full py-2.5 px-3 text-sm font-semibold text-(--muted) motion-safe:transition-all motion-safe:duration-200
+          className="min-h-11 flex-1 rounded-full px-1.5 py-2 text-sm leading-tight font-semibold text-(--muted) motion-safe:transition-all motion-safe:duration-200 sm:px-3
           hover:text-(--ink) aria-pressed:bg-(--home-navy) aria-pressed:text-white aria-pressed:shadow-[0_6px_16px_-6px_#0e294b80]">
           {title}
         </button>)}

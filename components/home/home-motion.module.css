@@ -63,7 +63,7 @@
     }
     @supports (animation-timeline: view()) {
       .motion :global(.home-gallery-image) { view-timeline: --photo block; }
-      .motion :global(.home-gallery-image) img {
+      .motion :global(.home-gallery-image) > :global(.photo-lamps) {
         animation: clinic-depth linear both;
         animation-timeline: --photo;
         animation-range: entry 0% exit 100%;

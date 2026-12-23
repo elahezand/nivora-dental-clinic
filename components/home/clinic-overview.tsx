@@ -23,15 +23,17 @@ const galleryActions = [
 ];
 
 export function ClinicOverview() {
-  return <div className="home-overview relative z-2 book:[&>section]:min-h-[var(--scene-height)] book:[&>section]:relative [--section-inset:clamp(18px,2.1vw,34px)] isolate">
-    <section id="care" className={`${sectionBase} book:min-h-[var(--scene-height)] book:grid book:items-center relative py-[clamp(36px,4.3vw,64px)] px-[max(2%,calc((100%_-_1440px)_/_2))]
-      bg-(--section-tint) text-(--section-ink) [--muted:var(--section-muted)]`} aria-labelledby="home-services-title">
+  return <div className="home-overview relative z-2 isolate grid grid-cols-[minmax(0,1fr)] gap-(--slide-gap) pt-[clamp(18px,2vw,28px)] pb-(--slide-gap)
+    [--slide-gap:clamp(14px,1.6vw,22px)] book:min-[900px]:[--slide-gap:0px] [--section-inset:clamp(16px,2.4dvh,32px)] [&>section]:overflow-clip
+    book:[&>section]:min-h-[var(--scene-height)] book:min-[900px]:[&>section:not(#care,#veneers)]:h-[var(--scene-height)] book:[&>section]:relative">
+    <section id="care" className={`${sectionBase} book:min-h-[var(--scene-height)] book:grid book:items-center relative py-[clamp(20px,3dvh,44px)] px-[max(2%,calc((100%_-_1440px)_/_2))]
+      bg-(--section-base) text-(--section-ink) [--muted:var(--section-muted)]`} aria-labelledby="home-services-title">
       <ServiceExplorer />
     </section>
 
     <section className={`${sectionBase} home-doctors
-      [background:linear-gradient(light-dark(var(--section-base),#14263d),light-dark(var(--section-base),#0b1d33))]
-      [&_.home-section-heading]:m-0 [&_.home-section-heading]:pb-[clamp(30px,3vw,44px)]
+      bg-(--section-base)
+      [&_.home-section-heading]:m-0 [&_.home-section-heading]:pb-[clamp(16px,2.4dvh,32px)]
       [&_.home-section-heading]:px-[5%]`} aria-labelledby="home-doctors-title">
       <div className="doctor-stage py-[var(--section-inset)] book:min-h-[var(--scene-height)] book:flex book:flex-col book:justify-center">
         <header className={sectionHeading}>
@@ -46,67 +48,61 @@ export function ClinicOverview() {
       </div>
     </section>
 
-    <section className={`${sectionBase} book:grid book:grid-rows-[1fr_auto] [&_.home-section-heading]:[--blue:#c4e6ff] [&_.home-section-heading]:[grid-area:1_/_1]
-      [&_.home-section-heading]:place-self-center [&_.home-section-heading]:relative
-      [&_.home-section-heading]:z-2 [&_.home-section-heading]:max-w-[92%] [&_.home-section-heading]:m-0
-      [&_.home-section-heading]:p-[clamp(14px,2.7vw,36px)]
-      [&_.home-section-heading]:[text-shadow:0_2px_8px_#061426] [&_.home-section-heading_h2]:text-white
-      [&_.home-heading-label_p]:text-white bg-[#102842]`} aria-labelledby="home-gallery-title">
-      <div className="grid grid-cols-[minmax(0,1fr)] bg-(--home-navy)">
+    <section className={`${sectionBase} grid content-center bg-(--section-base) py-[clamp(18px,2.8dvh,36px)] px-[5%]`} aria-labelledby="home-gallery-title">
+      <div className="mx-auto w-[min(100%,1280px)] min-w-0">
         <header className={sectionHeading}>
           <div className={headingLabel}>
             <h2 id="home-gallery-title"><span>Inside Nivora</span></h2>
             <p>Take a look around before you visit.</p>
           </div>
         </header>
-        <figure className="home-gallery-image book:aspect-auto book:h-full book:min-h-72 [grid-area:1_/_1] relative aspect-[50_/_21] m-0 overflow-hidden [&_img]:object-cover
-          [&_img]:object-[center_38.5%] max-[721px]:w-full max-[721px]:min-w-0 max-[721px]:aspect-[auto]
-          max-[721px]:h-[clamp(252px,47vw,338px)] max-[721px]:[&_img]:object-[center_41%] after:z-1
-          after:[background:radial-gradient(ellipse_at_center,#071a32c2_5%,#071a328a_55%,#071a3252)]
-          after:content-[''] after:absolute after:inset-0 after:pointer-events-none">
-          <Image src={clinicRooms[0].src} alt={clinicRooms[0].alt} fill sizes="100vw" />
-        </figure>
+        <div className="overflow-hidden rounded-[20px] border border-(--rule) bg-(--surface) sm:rounded-[24px]">
+          <figure className="home-gallery-image relative h-[clamp(240px,72vw,390px)] overflow-hidden bg-(--surface-tint) [container-type:size]
+            md:h-[clamp(330px,37vw,510px)] book:lg:max-h-[max(224px,calc(var(--scene-height)_-_220px))]">
+            <div data-room={clinicRooms[0].id} className="photo-lamps absolute top-1/2 left-1/2 w-[max(100cqw,150cqh)] -translate-1/2 aspect-[3/2] lg:top-[40%] lg:-translate-y-[40%]">
+              <Image src={clinicRooms[0].src} alt={clinicRooms[0].alt} fill sizes="(min-width: 1422px) 1280px, 90vw" />
+            </div>
+          </figure>
+          <nav className="home-gallery-links grid grid-cols-2 items-center gap-x-3 border-t border-(--rule) px-3 py-1 text-sm
+            sm:flex sm:flex-wrap sm:justify-end sm:gap-x-5 sm:px-5"
+            aria-label="Explore the clinic">
+            {galleryActions.map(({ href, label, icon: Icon }, index) => <Link key={href} href={href}
+              className={`flex min-h-11 items-center gap-2 rounded-md px-1.5 py-2 leading-tight hover:underline motion-safe:transition-colors
+                ${index ? "text-(--muted) hover:text-(--blue)" : "font-semibold text-(--blue) sm:mr-auto"}`}>
+              <Icon size={16} aria-hidden="true" className="shrink-0" />
+              <span>{label}</span>
+              {index === 0 && <ArrowRight size={15} aria-hidden="true" className="shrink-0" />}
+            </Link>)}
+          </nav>
+        </div>
       </div>
-      <nav className="home-gallery-links [&_svg]:text-(--turquoise) grid grid-cols-[repeat(4,minmax(0,auto))] justify-center gap-1.5 p-2
-        [border-block:1px_solid_#b3d9ff55] [background:var(--home-blue-gradient)]
-        [&_a]:flex [&_a]:items-center [&_a]:justify-center [&_a]:gap-2
-        [&_a]:py-2 [&_a]:px-3.5 [&_a]:min-h-11 [&_a]:rounded-xl [&_a]:text-[14px] [&_a]:font-[550]
-        [&_a]:text-white [&_a:hover]:bg-white/10 [&_a:first-child]:bg-[#ffffff1a]
-        [&_a:first-child]:font-[650] [&_a:focus-visible]:[outline-color:#b7dcff] [&_svg]:shrink-0
-        max-[761px]:grid-cols-2 max-[761px]:justify-stretch max-[441px]:[&_a]:px-[3px]
-        max-[441px]:[&_a]:text-[13px] max-[441px]:[&_a]:gap-[5px]" aria-label="Explore the clinic">
-        {galleryActions.map(({ href, label, icon: Icon }) => <Link key={href} href={href}>
-          <Icon size={19} aria-hidden="true" />
-          <span>{label}</span>
-        </Link>)}
-      </nav>
     </section>
 
-    <section className={`${sectionBase} home-implant grid items-center bg-(--section-tint) py-6`} aria-labelledby="implant-title">
+    <section className={`${sectionBase} home-implant grid items-center bg-(--section-base) py-6`} aria-labelledby="implant-title">
       <ImplantExplorer />
     </section>
 
-    <section id="dentures" className={`${sectionBase} book:grid book:content-center book:justify-items-center text-center py-[clamp(48px,5.2vw,80px)] px-[6%] [background:light-dark(var(--page),#102137)]`} aria-labelledby="dentures-title">
+    <section id="dentures" className={`${sectionBase} book:grid book:content-center book:justify-items-center text-center py-[clamp(20px,3.2dvh,48px)] px-[6%] bg-(--section-base)`} aria-labelledby="dentures-title">
       <header className={sectionHeading}>
         <div className={headingLabel}>
           <h2 id="dentures-title">Full and partial dentures</h2>
           <p>Compare the two options or ask about the fit of your current dentures.</p>
         </div>
       </header>
-      <div className="denture-comparison grid grid-cols-[1fr_minmax(230px,38%)_1fr] max-w-310 gap-[4%] items-center mt-0 mb-7.5
-        mx-auto [&_img]:w-full [&_img]:h-auto [&_img]:[filter:drop-shadow(0_14px_12px_#0b24451f)]
+      <div className="denture-comparison grid grid-cols-[1fr_minmax(230px,38%)_1fr] max-w-310 gap-[4%] items-center mt-0 mb-8
+        mx-auto [&_img]:w-full [&_img]:h-auto [&_img]:[filter:brightness(var(--site-image-brightness))_drop-shadow(0_18px_18px_#0b244526)]
         [&_div:first-child]:text-right [&_div:last-child]:text-left [&_h3]:text-(--blue) [&_p]:mt-2.5
         [&_p]:text-pretty max-[681px]:grid-cols-[1fr] max-[681px]:gap-5 max-[681px]:max-w-97.5
         max-[681px]:[&_img]:row-start-1 max-[681px]:[&_img]:max-w-57.5 max-[681px]:[&_img]:justify-self-center
         max-[681px]:[&_div:first-child]:text-center max-[681px]:[&_div:last-child]:text-center
         max-[681px]:[&_div:last-child]:[border-top:1px_solid_var(--rule)] max-[681px]:[&_div:last-child]:pt-5
         max-[681px]:[&_p]:mt-[5px] max-[681px]:[&_p]:text-balance">
-        <div>
+        <div className="rounded-[22px] border border-(--rule) bg-(--surface) p-6 shadow-(--shadow-soft)">
           <h3>Full dentures</h3>
           <p>Replace all the teeth in the upper jaw, lower jaw or both.</p>
         </div>
         <Image src="/images/clinic/dentures.webp" width={1536} height={1024} sizes="(max-width: 680px) 230px, (max-width: 1240px) 38vw, 472px" alt="Upper and lower full dentures" />
-        <div>
+        <div className="rounded-[22px] border border-(--rule) bg-(--surface) p-6 shadow-(--shadow-soft)">
           <h3>Partial dentures</h3>
           <p>Fill gaps where some teeth are missing, alongside your natural teeth.</p>
         </div>
@@ -114,8 +110,46 @@ export function ClinicOverview() {
       <Link className={interiorLink} href="/services#dentures">Explore denture options <ArrowRight size={17} aria-hidden="true" /></Link>
     </section>
 
+    <section id="veneers" className={`${sectionBase} grid content-center bg-(--section-base) px-[5%] py-[clamp(28px,5dvh,64px)]`}
+      aria-labelledby="home-veneers-title">
+      <header className={sectionHeading}>
+        <div className={headingLabel}>
+          <h2 id="home-veneers-title"><span>Veneers &amp; composite bonding</span></h2>
+          <p>Thinking about a change to your smile? Bring your questions and explore both options with a dentist.</p>
+        </div>
+      </header>
+      <div className="mx-auto grid w-full max-w-280 items-center gap-6 md:grid-cols-[1.1fr_1fr] lg:gap-10">
+        <figure className="surface-card m-0 overflow-hidden">
+          <Image src="/images/clinic/veneers-smile-comparison-v2.webp" width={1774} height={887}
+            sizes="(min-width: 1240px) 570px, (min-width: 768px) 46vw, 90vw"
+            alt="Simulated before-and-after smiles showing a subtle change to the front teeth"
+            className="block h-auto w-full" />
+          <div aria-hidden="true" className="grid grid-cols-2 divide-x divide-(--rule) border-b border-(--rule)
+            text-center text-sm font-semibold text-(--ink) [&_span]:p-2.5">
+            <span>Before</span><span>After</span>
+          </div>
+          <figcaption className="px-4 py-2.5 text-center text-xs text-(--muted)">
+            Illustrative example. No patient photos or treatment results.
+          </figcaption>
+        </figure>
+        <div className="grid gap-3">
+          <div className="surface-card p-5">
+            <h3 className="text-(--blue)">Porcelain veneers</h3>
+            <p className="mt-2">Ask what the process involves and how you’d choose the shape and shade.</p>
+          </div>
+          <div className="surface-card p-5">
+            <h3 className="text-(--blue)">Composite bonding</h3>
+            <p className="mt-2">Show your dentist which details you’d like to change and discuss what’s possible.</p>
+          </div>
+          <Link className="action-primary mt-2 justify-self-start" href="/book?service=veneers">
+            Plan a demo consultation <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </section>
+
     <section id="kids" className={`${sectionBase} home-kids grid content-center grid-cols-[minmax(0,520px)_minmax(260px,420px)] justify-center items-center gap-[5vw]
-      py-[clamp(48px,5.6vw,90px)] px-[5%] [background:light-dark(#e2f5f6,#102842)] [&_p]:mt-4 [&_p]:mb-5.5
+      py-[clamp(20px,3.2dvh,48px)] px-[5%] bg-(--section-base) [&_p]:mt-4 [&_p]:mb-5.5
       [&_p]:mx-0 [&_p]:text-[length:clamp(16px,1.35vw,19px)] [&_>_svg]:w-full
       [&_svg_>_g_+_g_.kids-tooth]:[--side:-1] max-[701px]:grid-cols-[minmax(0,480px)] max-[701px]:text-center
       max-[701px]:[&_>_svg]:row-start-1 max-[701px]:[&_>_svg]:w-[min(76%,250px)]
@@ -123,8 +157,8 @@ export function ClinicOverview() {
       <div>
         <h2 id="kids-title">Children’s dentistry</h2>
         <p>First, a little mirror. Then we count teeth together. You can stay close the whole time.</p>
-        <div className="mb-6 flex items-start gap-3 border-t border-(--rule) pt-4 text-left">
-          <MessagesSquare className="shrink-0 text-(--blue)" aria-hidden="true" />
+        <div className="mb-6 flex items-start gap-3.5 rounded-[20px] border border-(--rule) bg-(--surface-soft) p-4.5 text-left shadow-(--shadow-soft)">
+          <MessagesSquare className="shrink-0 mt-0.5 text-(--blue)" aria-hidden="true" />
           <div><h3>Try a practice visit at home</h3>
             <span className="mt-1 block text-(--muted)">Let your child be the dentist and count a favorite toy’s teeth. Then swap roles.</span>
           </div>
@@ -163,14 +197,14 @@ export function ClinicOverview() {
 
     <section id="consultation" className={`${sectionBase} home-consultation grid content-center grid-cols-[minmax(0,490px)_minmax(0,680px)] gap-[4vw] items-center justify-center
       bg-(--section-base) [--ink:var(--section-ink)]
-      py-6 px-[6%] [&_.home-plan-link]:[background:light-dark(var(--home-navy),#285782)]
-      [&_.home-plan-link]:text-white [&_.home-plan-link:hover]:bg-[#315d89]
+      py-[clamp(16px,2.5dvh,32px)] px-[6%] [&_.home-plan-link]:[background:light-dark(var(--home-navy),#285782)]
+      [&_.home-plan-link]:text-white [&_.home-plan-link:hover]:bg-[#1a4978]
       motion-safe:[&[data-offscreen]_.consultation-scan::after]:[animation-play-state:paused]
       max-[761px]:grid-cols-[minmax(0,480px)] max-[761px]:gap-0`} aria-labelledby="consultation-title">
-      <div className="consultation-copy py-[clamp(44px,5.6vw,88px)] [&_h2]:mb-4.5 [&_h2]:text-(--blue) [&_h2]:text-[13px]
-        [&_h2]:tracking-[.13em] [&_h2]:uppercase [&_figcaption]:mt-4.5 [&_figcaption]:mb-6.5 [&_figcaption]:mx-0
+      <div className="consultation-copy py-[clamp(20px,3dvh,44px)] [&_h2]:mb-4.5 [&_h2]:text-(--blue) [&_h2]:text-[12.5px]
+        [&_h2]:tracking-[.16em] [&_h2]:uppercase [&_figcaption]:mt-4.5 [&_figcaption]:mb-7 [&_figcaption]:mx-0
         [&_figcaption]:text-(--blue)
-        [&_figcaption]:text-[clamp(20px,1.8vw,26px)] [&_figcaption]:leading-tight [&_figcaption]:font-semibold [&_figcaption]:tracking-tight
+        [&_figcaption]:text-[clamp(19px,1.7vw,24px)] [&_figcaption]:leading-tight [&_figcaption]:font-semibold [&_figcaption]:tracking-tight
         [&_figure]:m-0 [&_blockquote]:m-0 [&_blockquote]:[font-family:inherit]
         [&_blockquote]:text-[length:clamp(25px,2.55vw,38px)] [&_blockquote]:font-semibold
         [&_blockquote]:leading-[1.21] [&_blockquote]:tracking-[-.025em] [&_blockquote]:text-balance
@@ -227,9 +261,9 @@ export function ClinicOverview() {
       </div>
     </section>
 
-    <section className={`${sectionBase} home-visit book:grid book:content-center bg-(--section-tint) text-(--section-ink)
+    <section className={`${sectionBase} home-visit book:grid book:content-center bg-(--section-base) text-(--section-ink)
       [--muted:var(--section-muted)] text-center
-      py-[clamp(40px,6vw,88px)] max-[721px]:py-6 px-[5%]`} aria-labelledby="home-visit-title">
+      py-[clamp(20px,3.2dvh,48px)] max-[721px]:py-6 px-[5%]`} aria-labelledby="home-visit-title">
       <header className={sectionHeading}>
         <div className={headingLabel}>
           <h2 id="home-visit-title"><span>Getting ready for your first visit</span></h2>
@@ -242,47 +276,47 @@ export function ClinicOverview() {
           [&_li:not(:last-child)::after]:absolute [&_li:not(:last-child)::after]:top-8
           [&_li:not(:last-child)::after]:left-[calc(50%_+_46px)]
           [&_li:not(:last-child)::after]:w-[calc(100%_-_92px)]
-          [&_li:not(:last-child)::after]:[border-top:2px_dashed_#91afca] max-[721px]:grid-cols-[1fr]
+          [&_li:not(:last-child)::after]:[border-top:2px_dashed_light-dark(#b0c7de,#3d5c7c)] max-[721px]:grid-cols-[1fr]
           max-[721px]:gap-7 max-[721px]:max-w-110 max-[721px]:text-left max-[721px]:[&_li]:grid
           max-[721px]:[&_li]:grid-cols-[52px_1fr] max-[721px]:[&_li]:gap-4.5 max-[721px]:[&_li]:p-0
           max-[721px]:[&_li:not(:last-child)::after]:inset-[64px_auto_-16px_25px]
           max-[721px]:[&_li:not(:last-child)::after]:w-0 max-[721px]:[&_li:not(:last-child)::after]:[border-top:0]
-          max-[721px]:[&_li:not(:last-child)::after]:[border-left:2px_dashed_#91afca]">
+          max-[721px]:[&_li:not(:last-child)::after]:[border-left:2px_dashed_light-dark(#b0c7de,#3d5c7c)]">
           {visitSteps.map(({ title, description, icon: Icon }, index) => <li key={title}>
-            <span className="visit-icon grid place-items-center w-16 h-16 mt-0 mb-4.5 mx-auto rounded-full bg-(--home-navy) text-white
-              shadow-[0_0_0_6px_light-dark(#d5e8fb,#284567)] max-[721px]:w-13 max-[721px]:h-13 max-[721px]:m-0" aria-hidden="true"><Icon size={26} /></span>
+            <span className="visit-icon grid place-items-center w-16 h-16 mt-0 mb-5 mx-auto rounded-full bg-(--home-navy) text-white
+              shadow-[0_0_0_7px_light-dark(#e3effb,#223e5e),0_10px_20px_-8px_#0e294b66] max-[721px]:w-13 max-[721px]:h-13 max-[721px]:m-0" aria-hidden="true"><Icon size={25} /></span>
             <div>
-              <span className="block mb-1.5 text-[13px] font-bold text-(--blue) uppercase tracking-[.1em]">Step {String(index + 1).padStart(2, "0")}</span>
+              <span className="inline-block mb-2 rounded-full bg-(--surface-tint) px-2.5 py-0.5 text-[11.5px] font-bold text-(--blue) uppercase tracking-[.12em]">Step {String(index + 1).padStart(2, "0")}</span>
               <h3>{title}</h3>
               <p>{description}</p>
             </div>
           </li>)}
         </ol>
       </VisitJourney>
-      <nav aria-label="First visit resources" className="mx-auto mt-8 flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-(--rule) pt-5">
-        <Link href="/services" className={interiorLink}>Browse services <ArrowRight size={16} /></Link>
-        <Link href="/contact" className={interiorLink}>Hours &amp; directions <MapPin size={16} /></Link>
+      <nav aria-label="First visit resources" className="mx-auto mt-[clamp(18px,2.8dvh,32px)] flex flex-wrap justify-center gap-x-8 gap-y-3 border-t border-(--rule) pt-4">
+        <Link href="/first-visit" className={interiorLink}>Read the first visit guide <ArrowRight size={16} aria-hidden="true" /></Link>
       </nav>
     </section>
 
-    <section className={`${sectionBase} home-faq book:content-center [--muted:var(--section-muted)] [--rule:light-dark(#bdd5ea,#314a66)]
+    <section className={`${sectionBase} home-faq book:content-center [--muted:var(--section-muted)] [--rule:light-dark(#d1e0ef,#2d4763)]
       text-(--section-ink) bg-(--section-base)
-        py-[clamp(32px,4vw,64px)] book:py-[clamp(16px,3dvh,36px)] px-[5%] grid
+        py-[clamp(24px,3.5dvh,48px)] book:py-[clamp(14px,2.2dvh,28px)] px-[5%] grid
       grid-cols-[minmax(0,440px)_minmax(0,670px)] justify-center items-center gap-x-[clamp(28px,5vw,80px)]
-      [&_.home-section-heading]:col-span-full [&_details]:[border-bottom:1px_solid_var(--rule)] [&_summary]:flex
-      [&_summary]:justify-between [&_summary]:items-center [&_summary]:gap-3.5 [&_summary]:min-h-19
-      [&_summary]:py-4 [&_summary]:cursor-pointer [&_summary]:[list-style:none] [&_summary]:font-[650]
-      [&_summary:hover]:text-(--blue) motion-safe:[&_summary]:transition-[color,padding]
-      motion-safe:[&_summary:hover]:pl-2 motion-safe:[&_summary]:duration-300 [&_summary::-webkit-details-marker]:hidden
+      [&_.home-section-heading]:col-span-full [&_details]:rounded-[18px] [&_details]:border [&_details]:border-transparent
+      [&_details]:bg-(--surface) [&_details]:px-5 [&_details]:shadow-(--shadow-soft) [&_details[open]]:border-(--rule)
+      [&_summary]:flex [&_summary]:justify-between [&_summary]:items-center [&_summary]:gap-3.5 [&_summary]:min-h-14
+      [&_summary]:py-3 [&_summary]:cursor-pointer [&_summary]:[list-style:none] [&_summary]:font-semibold
+      [&_summary:hover]:text-(--blue) motion-safe:[&_summary]:transition-colors
+      motion-safe:[&_summary]:duration-200 [&_summary::-webkit-details-marker]:hidden
       [&_summary_svg]:[box-sizing:content-box] [&_summary_svg]:p-[7px] [&_summary_svg]:rounded-full
-      [&_summary_svg]:text-(--blue) [&_summary_svg]:bg-(--section-base)
+      [&_summary_svg]:text-(--blue) [&_summary_svg]:bg-(--surface-tint)
       [&_summary_svg]:shrink-0 [&_details[open]_summary_svg]:[rotate:45deg]
       [&_details[open]_summary_svg]:bg-(--home-navy) [&_details[open]_summary_svg]:text-white
-      [&_details_p]:max-w-[62ch] [&_details_p]:pt-0 [&_details_p]:pb-5 [&_details_p]:pl-0 [&_details_p]:pr-8
+      [&_details_p]:max-w-[62ch] [&_details_p]:pt-0 [&_details_p]:pb-5 [&_details_p]:pl-0 [&_details_p]:pr-6
       [&_details_a]:text-(--blue) [&_details_a]:underline
       motion-safe:[&_summary_svg]:[transition:rotate_.22s,background-color_.22s,color_.22s]
       motion-safe:[&_details[open]_p]:animate-[faq-reveal_.24s_ease-out] max-[761px]:grid-cols-[minmax(0,560px)]
-      max-[761px]:[&_summary]:min-h-16`} aria-labelledby="home-faq-title">
+      max-[761px]:[&_summary]:min-h-15`} aria-labelledby="home-faq-title">
       <header className={sectionHeading}>
         <div className={headingLabel}>
           <h2 id="home-faq-title"><span>Common questions</span></h2>
@@ -293,12 +327,12 @@ export function ClinicOverview() {
         book:[&>:first-child]:max-w-[max(200px,calc(var(--scene-height)_-_265px))]
         book:max-[761px]:[&>:first-child]:max-w-[max(145px,calc(var(--scene-height)_-_580px))]
         [&_.home-contact-link]:[background:light-dark(var(--home-navy),#285782)] [&_.home-contact-link]:text-white
-        [&_.home-contact-link]:rounded-full [&_.home-contact-link]:px-5.5
-        [&_.home-contact-link:hover]:bg-[#315d89] max-[761px]:mb-7">
+        [&_.home-contact-link]:rounded-full [&_.home-contact-link]:px-6
+        [&_.home-contact-link:hover]:bg-[#1a4978] max-[761px]:mb-7">
         <DentalScanner />
         <Link className={contactLink} href="/contact">Contact us <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
-      <div className="home-faq-list [border-top:1px_solid_var(--rule)]">
+      <div className="home-faq-list grid gap-2.5">
         <details>
           <summary>Can I book online? <Plus size={18} aria-hidden="true" /></summary>
           <p>You can <Link href="/book">try a demo booking</Link> with a sample dentist. This saves a visit in this tab only and does not reserve a real appointment.</p>

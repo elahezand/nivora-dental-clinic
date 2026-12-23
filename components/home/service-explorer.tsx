@@ -1,5 +1,5 @@
 import { headingLabel, sectionHeading } from "../ui/classes";
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import { services } from "../clinic/services";
@@ -8,9 +8,9 @@ const { props: sprite } = getImageProps({
   src: "/images/clinic/service-icons.webp", alt: "", width: 540, height: 180,
 });
 
-const serviceArt = `service-art w-[min(100%,clamp(95px,10vw,135px))] aspect-[480_/_500]
-  [background:var(--service-sprite)_var(--offset)_center_/_452.5%_144.8%_no-repeat]
-  motion-safe:[transition:transform_.25s_ease] max-[481px]:w-21 book:max-[481px]:w-[min(21vw,10dvh)]`;
+const serviceArtFrame = `service-art w-[min(100%,clamp(88px,8.5vw,122px))] aspect-[480_/_500]
+  motion-safe:[transition:transform_.28s_cubic-bezier(.2,.75,.25,1)] max-[481px]:w-19 book:max-[481px]:w-[min(19vw,9.5dvh)]`;
+const serviceArt = `${serviceArtFrame} [background:var(--service-sprite)_var(--offset)_center_/_452.5%_144.8%_no-repeat]`;
 
 const serviceArtwork: Record<string, string> = {
   general: "[--offset:0%] [clip-path:inset(0_10%_0_0)] mr-[-10%]",
@@ -38,7 +38,7 @@ function DentureIcon() {
         <path d="M-5-6Q-1-3 5-7" stroke="#c6d3de" fill="none"/>
       </g>
       <g id="incisor">
-        <path d="M-11-13Q-11-17-5-17H7Q12-17 11-10L9 9Q8 17 0 17Q-9 16-10 8Z" fill="url(#porcelain)" stroke="#8194a7" strokeWidth=".8"/>
+        <path d="M-11-13Q-11-17-5-17H7Q12-17 11-10L9 9Q8 17 0 17Q-9 16-10 8Z" fill="url(#porcelain)" stroke="#8094a7" strokeWidth=".8"/>
         <path d="M-8 2V-12Q-8-15 5-14" stroke="white" strokeWidth="2" fill="none"/>
       </g>
     </defs>
@@ -60,7 +60,7 @@ function DentureIcon() {
 }
 
 export function ServiceExplorer() {
-  return <div className="w-[min(96%,1360px)] m-auto text-center [&_.home-section-heading]:[--blue:light-dark(#2673b7,#92c8ff)]
+  return <div className="w-[min(94%,1340px)] m-auto text-center [&_.home-section-heading]:[--blue:light-dark(#1e5c94,#9ed0ff)]
     [&_.home-section-heading]:mb-0 [&_.home-heading-label_p]:text-(--muted)
     [&_:focus-visible]:outline-(--blue)">
     <header className={sectionHeading}>
@@ -69,19 +69,29 @@ export function ServiceExplorer() {
         <p>Start with what matters to you.</p>
       </div>
     </header>
-    <ul style={{ "--service-sprite": `url("${sprite.src}")` } as CSSProperties} className="service-options flex flex-wrap justify-center gap-y-6.5 book:max-[481px]:gap-y-4 mt-[clamp(28px,3.5vw,48px)]
-      [&_li]:w-[calc(100%_/_7)] [&_li]:text-center [&_.art-dentures]:bg-none
-      [&_.art-dentures]:[filter:drop-shadow(0_3px_3px_#06142666)] [&_.art-kids]:relative [&_.art-kids]:bg-none
-      [&_a]:grid [&_a]:justify-items-center [&_a]:gap-[15px] [&_a]:px-[5px]
-      [&_a]:text-[length:clamp(16px,1.45vw,21px)] [&_a]:leading-[1.25] [&_a]:font-semibold [&_a]:text-balance
-      [&_a:is(:hover,_:focus-visible)]:text-(--blue)
-      motion-safe:[&_a:is(:hover,_:focus-visible)_.service-art]:[transform:translateY(-7px)_scale(1.06)]
-      max-[1201px]:[&_li]:w-[25%] max-[681px]:[&_li]:w-[33.333%] max-[481px]:[&_li]:w-1/2 book:max-[481px]:[&_li]:w-1/3
-      max-[481px]:[&_a]:text-[15px] book:max-[481px]:[&_a]:text-[clamp(12px,3.4vw,15px)] max-[481px]:[&_a]:gap-2">
-      {services.map(service => <li key={service.id}>
-        <Link href={`/services#${service.id}`}>
-          {service.id === "dentures" ? <DentureIcon /> : <span className={`${serviceArt} ${serviceArtwork[service.id]}`} aria-hidden="true" />}
-          {service.name}
+    <ul style={{ "--service-sprite": `url("${sprite.src}")` } as CSSProperties} className="service-options mx-auto mt-[clamp(24px,3.2vw,40px)] grid max-w-280 grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3.5
+      [&_li]:min-w-0 [&_li]:text-center [&_.art-dentures]:bg-none
+      [&_.art-dentures]:[filter:drop-shadow(0_3px_4px_#06142644)] [&_.art-kids]:relative [&_.art-kids]:bg-none
+      [&_a]:grid [&_a]:h-full [&_a]:justify-items-center [&_a]:content-center [&_a]:gap-3.5 [&_a]:px-2.5 [&_a]:py-5
+      [&_a]:rounded-[22px] [&_a]:border [&_a]:border-(--rule) [&_a]:bg-(--surface)
+      [&_a]:shadow-(--shadow-soft)
+      [&_a]:text-[length:clamp(14.5px,1.18vw,18px)] [&_a]:leading-[1.25] [&_a]:font-semibold [&_a]:text-balance
+      motion-safe:[&_a]:transition-all motion-safe:[&_a]:duration-250
+      [&_a:is(:hover,_:focus-visible)]:text-(--blue) [&_a:is(:hover,_:focus-visible)]:border-(--blue)/40
+      [&_a:is(:hover,_:focus-visible)]:shadow-(--shadow-lift) motion-safe:[&_a:is(:hover,_:focus-visible)]:-translate-y-1
+      motion-safe:[&_a:is(:hover,_:focus-visible)_.service-art]:[transform:translateY(-4px)_scale(1.06)]
+      max-[481px]:[&_a]:text-[14px] max-[481px]:[&_a]:py-3.5 max-[481px]:[&_a]:gap-2">
+      {services.map(({ id, name, icon: Icon }) => <li key={id}>
+        <Link href={`/services#${id}`}>
+          {id === "dentures" ? <DentureIcon />
+            : id === "veneers" ? <Image src="/images/clinic/veneers-service-icon.webp" alt="" width={384} height={384}
+                sizes="(max-width: 481px) 76px, (max-width: 1440px) min(8.5vw, 122px), 122px"
+                className={`${serviceArtFrame} object-contain`} />
+            : serviceArtwork[id] ? <span className={`${serviceArt} ${serviceArtwork[id]}`} aria-hidden="true" />
+            : <span className="grid size-[clamp(60px,8vw,96px)] place-items-center rounded-2xl bg-(--surface-tint) text-(--blue)">
+                <Icon size={32} aria-hidden="true" />
+              </span>}
+          {name}
         </Link>
       </li>)}
     </ul>

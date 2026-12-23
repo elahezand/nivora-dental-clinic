@@ -58,7 +58,7 @@ type PlannerProps = {
   suggestedDay?: string;
   suggestedTime?: string;
   initialDoctor: string;
-  options: { id: string; name: string }[];
+  options: { id: string; name: string; previousName?: string }[];
 };
 
 const selectStyle = "mt-2 block min-h-12 w-full rounded-xl border border-(--rule) bg-(--surface) px-3 font-normal";
@@ -87,7 +87,8 @@ function VisitForm({ options, initialDoctor, initialService, suggestedDay, sugge
   onSave: (next: Visit) => void;
 }) {
   const [days] = useState(upcomingDays);
-  const [service, setService] = useState(initialService || options.find(o => o.name === visit?.service)?.id || "");
+  const storedOption = visit && options.find(option => option.name === visit.service || option.previousName === visit.service);
+  const [service, setService] = useState(initialService || storedOption?.id || "");
   const [doctor, setDoctor] = useState(initialDoctor || visit?.doctor || "");
   const suggested = suggestedDay && suggestedTime && days.includes(suggestedDay) && times.includes(suggestedTime);
   const [day, setDay] = useState(suggested ? suggestedDay : visit && days.includes(visit.day) ? visit.day : "");

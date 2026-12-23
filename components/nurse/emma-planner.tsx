@@ -1,29 +1,21 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { ArrowRight, CalendarDays, RefreshCw, X } from "lucide-react";
+import { ArrowRight, CalendarDays, X } from "lucide-react";
 import Link from "next/link";
 import { services } from "../clinic/services";
 import { times, upcomingDays } from "../clinic/visit";
-
-const periods = ["Morning", "Afternoon"] as const;
 
 export function EmmaPlanner({ service = "general" }: { service?: string }) {
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const [care, setCare] = useState(service);
-  const [period, setPeriod] = useState<typeof periods[number]>("Morning");
-  const [days, setDays] = useState<string[]>([]);
-  const [index, setIndex] = useState(0);
-  const slots = times.filter(time => time.endsWith(period === "Morning" ? "am" : "pm"));
-  const day = days[index];
-  const time = slots[index % slots.length];
-  const selected = services.find(item => item.id === care);
+  const [day, setDay] = useState("");
+  const time = times[0];
 
   return <>
     <button type="button" aria-haspopup="dialog" onClick={() => {
-      setDays(upcomingDays());
-      setIndex(0);
+      setDay(upcomingDays()[0]);
       dialog.current?.showModal();
     }} className="action-primary max-[401px]:px-3 max-[401px]:text-xs">
       Plan with Emma <ArrowRight size={15} aria-hidden="true" className="max-[401px]:hidden" />
@@ -37,31 +29,16 @@ export function EmmaPlanner({ service = "general" }: { service?: string }) {
       <div className="grid gap-5 p-5 text-sm sm:p-7">
         <div>
           <label htmlFor={id + "-care"} className="block text-base font-semibold">What would you like to talk about?</label>
-          <select id={id + "-care"} value={care} onChange={event => { setCare(event.target.value); setIndex(0); }}
+          <select id={id + "-care"} value={care} onChange={event => setCare(event.target.value)}
             className="my-2 min-h-12 w-full rounded-xl border border-(--rule) bg-(--surface) px-3 text-base">
             {services.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
-          <p className="leading-relaxed text-(--muted)">{selected?.description}</p>
         </div>
-        <fieldset>
-          <legend className="mb-2 text-base font-semibold">When works best for you?</legend>
-          <div className="grid grid-cols-2 gap-2">
-            {periods.map(label => <button type="button" key={label} aria-pressed={label === period}
-              onClick={() => { setPeriod(label); setIndex(0); }}
-              className="min-h-11 rounded-xl border border-(--rule) font-semibold aria-pressed:border-(--blue) aria-pressed:bg-(--section-tint) aria-pressed:text-(--blue)">
-              {label}
-            </button>)}
-          </div>
-        </fieldset>
-        {day && <div className="rounded-xl bg-(--section-tint) px-4 pt-4 pb-1">
-          <p className="flex items-center gap-2 font-semibold"><CalendarDays size={18} aria-hidden="true" />Emma’s suggestion</p>
-          <p aria-live="polite" className="mt-2 text-base">{day} · {time} ET</p>
-          <button type="button" className="inline-flex min-h-11 items-center gap-2 font-semibold text-(--blue) hover:underline"
-            onClick={() => setIndex(i => (i + 1) % days.length)}>
-            <RefreshCw size={15} aria-hidden="true" /> Try another day
-          </button>
+        {day && <div className="rounded-xl bg-(--section-tint) p-4">
+          <p className="flex items-center gap-2 font-semibold"><CalendarDays size={18} aria-hidden="true" />Suggested demo time</p>
+          <p className="mt-1">{day} · {time} ET</p>
         </div>}
-        <p id={id + "-note"} className="text-(--muted)">These are sample times. You can change them before saving your demo.</p>
+        <p id={id + "-note"} className="text-(--muted)">You can change the time on the next screen.</p>
         {day && <Link href={{ pathname: "/book", query: { service: care, day, time } }} prefetch={false}
           onClick={() => dialog.current?.close()}
           className="action-primary min-h-12">

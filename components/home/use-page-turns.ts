@@ -95,10 +95,9 @@ export function usePageTurns() {
         }
         return true;
       }
-      const innerRemaining = direction > 0
-        ? currentPage.scrollHeight - currentPage.clientHeight - currentPage.scrollTop
-        : currentPage.scrollTop;
-      const continued = mobilePage && innerRemaining > 2 && currentPage !== pages[0];
+      // Always advance one complete section per gesture on mobile (never turn the same section twice).
+      const innerRemaining = 0;
+      const continued = false;
       const remaining = direction > 0 ? bounds.bottom - innerHeight : top - bounds.top;
       const leavingFooter = direction < 0 && !nativeInterior && pages[current].classList.contains("footer-page");
       if (!mobilePage && !returningHome && !leavingFooter && remaining > 2 && bounds.height > innerHeight - top + 2) {
@@ -158,7 +157,8 @@ export function usePageTurns() {
       const previousTop = copy ? top : bounds.top;
       previous.style.zIndex = "10";
       previous.style.willChange = "clip-path, translate";
-      if (!continued) next.setAttribute("data-page-entering", "");
+      if (mobilePage) next.scrollTop = 0;
+      next.setAttribute("data-page-entering", "");
       positionPage(true);
       if (!continued) previous.style.translate = `0 ${scrollY - start}px`;
       activeDirection = direction;

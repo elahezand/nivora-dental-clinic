@@ -30,7 +30,7 @@ function ImplantModel({ step }: { step: number }) {
     return () => observer.disconnect();
   }, []);
   const { marker, lift } = parts[step];
-  return <div className="relative rounded-[28px] [background:radial-gradient(ellipse_at_50%_45%,light-dark(#dceaf8,#1b3453),transparent_76%)] px-2 py-3
+  return <div className="relative [background:radial-gradient(ellipse_48%_49%_at_50%_50%,light-dark(#dceaf8,#1b3453),light-dark(#ebf3fb,#182b45)_46%,transparent_100%)] px-2 py-3
     md:col-start-1 md:row-span-2 md:row-start-1 md:py-4">
     <svg ref={model} viewBox="106 -28 930 1592" aria-hidden="true"
       className="mx-auto h-[clamp(300px,48svh,416px)] w-full md:h-[min(64dvh,560px)]">
@@ -57,7 +57,7 @@ function ImplantModel({ step }: { step: number }) {
 export function ImplantExplorer() {
   const [step, setStep] = useState(0);
   return <div className="mx-auto grid w-[min(92%,1100px)] items-center gap-y-4 md:grid-cols-[1fr_1.08fr] md:gap-x-[6%] md:gap-y-2">
-    <h2 id="implant-title" className="text-center text-balance md:col-start-2 md:row-start-1 md:self-end md:text-left">How a dental implant fits together</h2>
+    <h2 id="implant-title" className="mb-1 text-center text-balance md:col-start-2 md:row-start-1 md:self-end md:text-left">How a dental implant fits together</h2>
     <ImplantModel step={step} />
     <div className="min-w-0 md:col-start-2 md:row-start-2 md:self-start">
       <div className="flex gap-1 rounded-full border border-(--rule) bg-(--surface-soft) p-1.5 shadow-(--shadow-soft) md:mt-5 md:gap-1.5" role="group" aria-label="Implant parts">

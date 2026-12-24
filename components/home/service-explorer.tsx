@@ -61,7 +61,7 @@ function DentureIcon() {
 
 export function ServiceExplorer() {
   return <div className="w-[min(94%,1340px)] m-auto text-center [&_.home-section-heading]:[--blue:light-dark(#1e5c94,#9ed0ff)]
-    [&_.home-section-heading]:mb-0 [&_.home-heading-label_p]:text-(--muted)
+    [&_.home-section-heading]:mb-1.5 [&_.home-heading-label_p]:text-(--muted)
     [&_:focus-visible]:outline-(--blue)">
     <header className={sectionHeading}>
       <div className={headingLabel}>

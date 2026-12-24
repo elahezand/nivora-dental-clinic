@@ -81,14 +81,14 @@ for (const scheme of ["light", "dark"] as const) {
   });
 }
 
-test("home interaction metrics and reverse page turn", async ({ page }) => {
+test("home interaction metrics and reverse page turn", async ({ page, isMobile }) => {
   await page.goto("/");
   const gaps = await page.locator(".hero, .home-overview > section, .footer-page").evaluateAll(slides =>
     slides.slice(1).map((slide, i) => slide.getBoundingClientRect().top - slides[i].getBoundingClientRect().bottom));
   expect(gaps.length).toBeGreaterThan(0);
   expect(gaps[0]).toBeGreaterThanOrEqual(18);
   expect(Math.min(...gaps)).toBeGreaterThanOrEqual(0);
-  await expect(page.locator(".home-overview > section").first()).toHaveCSS("overflow-y", "clip");
+  await expect(page.locator(".home-overview > section").first()).toHaveCSS("overflow-y", isMobile ? "hidden" : "clip");
   await expect.poll(() => page.evaluate(() => {
     const nav = document.querySelector(".site-header")!.getBoundingClientRect();
     const scene = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--scene-height"));
@@ -287,6 +287,147 @@ test("the services slide stays below the first viewport with reduced motion", as
   await expect.poll(() => page.locator("#care").evaluate(el =>
     el.getBoundingClientRect().top - innerHeight
   )).toBeGreaterThanOrEqual(12);
+});
+
+test("a mobile page turn follows the drag and can be cancelled", async ({ context, page, isMobile }) => {
+  test.skip(!isMobile, "Requires a touch viewport");
+  await page.setViewportSize({ width: 393, height: 742 });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-mobile-pages", "");
+  await page.evaluate(() => document.fonts.ready);
+  const touch = await context.newCDPSession(page);
+  const send = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
+    touch.send("Input.dispatchTouchEvent", { type, touchPoints: y === undefined ? [] : [{ x: 190, y }] });
+  const fold = page.locator("#page-fold");
+  const crease = fold.locator("#page-edge");
+
+  await send("touchStart", 590);
+  await send("touchMove", 563);
+  await expect(fold).toBeVisible();
+  await send("touchEnd");
+  await expect(fold).toBeHidden();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(2);
+
+  await send("touchStart", 590);
+  await send("touchMove", 560);
+  const first = await crease.getAttribute("points");
+  await send("touchMove", 480);
+  await expect(crease).not.toHaveAttribute("points", first!);
+  await send("touchEnd");
+  await expect(fold).toBeHidden();
+  await expect.poll(() => page.evaluate(() => {
+    const header = document.querySelector(".site-header")!.getBoundingClientRect();
+    return Math.abs(document.querySelector("#care")!.getBoundingClientRect().top - header.bottom);
+  })).toBeLessThanOrEqual(2);
+  await touch.detach();
+});
+
+test("mobile sections fill the screen and longer content turns within its section", async ({ page, context, isMobile }) => {
+  test.skip(!isMobile, "Requires a touch viewport");
+  await page.setViewportSize({ width: 320, height: 660 });
+  await page.goto("/#implant-title");
+  await expect(page.locator("html")).toHaveAttribute("data-mobile-pages", "");
+  await expect(page.locator("html")).toHaveCSS("overflow-y", "hidden");
+  const sections = page.locator(".home-overview > section, .footer-page");
+  const sizes = await sections.evaluateAll(elements => {
+    const header = document.querySelector(".site-header")!.getBoundingClientRect().bottom;
+    return elements.map(element => Math.abs(element.getBoundingClientRect().height - (innerHeight - header)));
+  });
+  expect(Math.max(...sizes)).toBeLessThanOrEqual(2);
+
+  const implant = page.locator(".home-implant");
+  await expect(implant).toHaveCSS("overflow-y", "hidden");
+  await expect(implant.locator("svg").first().locator("..")).toHaveCSS("background-image", /48% 49%/);
+  await implant.evaluate(el => {
+    const headerBottom = document.querySelector(".site-header")!.getBoundingClientRect().bottom;
+    window.scrollBy({ top: el.getBoundingClientRect().top - headerBottom, behavior: "instant" });
+    el.scrollTop = 0;
+  });
+  await expect.poll(() => implant.evaluate(el => el.scrollHeight - el.clientHeight)).toBeGreaterThan(40);
+  const pagePosition = await page.evaluate(() => window.scrollY);
+  const touch = await context.newCDPSession(page);
+  async function dragImplant(direction: number) {
+    const y = direction > 0 ? 565 : 350;
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 160, y }] });
+    for (const distance of [43, 75]) {
+      await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: 160, y: y - distance * direction }] });
+    }
+  }
+
+  for (const [direction, title] of [[1, "Abutment"], [1, "Implant body"], [-1, "Abutment"], [1, "Implant body"]] as const) {
+    await dragImplant(direction);
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect(implant.getByRole("button", { name: title, exact: true })).toHaveAttribute("aria-pressed", "true");
+    expect(await page.evaluate(() => window.scrollY)).toBe(pagePosition);
+    await expect(page.locator("#page-fold")).toBeHidden();
+  }
+
+  await dragImplant(1);
+  await expect(page.locator("#page-fold")).toBeVisible();
+  await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await expect(page.locator("#page-fold")).toBeHidden();
+  await expect(implant).toHaveCount(1);
+  await expect.poll(() => implant.evaluate(el => el.scrollTop)).toBeGreaterThan(40);
+  expect(await page.evaluate(() => window.scrollY)).toBe(pagePosition);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator("html")).toHaveCSS("overflow-y", "hidden");
+  await page.keyboard.press("PageDown");
+  await expect(page.locator("#dentures")).toBeInViewport({ ratio: .95 });
+  await expect(page.locator("#page-fold")).toBeHidden();
+  await touch.detach();
+});
+
+test("the checkup and footer fit on the final page", async ({ page, isMobile }) => {
+  const viewports = isMobile
+    ? [{ width: 320, height: 568 }, { width: 393, height: 742 }, { width: 667, height: 375 }]
+    : [{ width: 1280, height: 680 }, { width: 1520, height: 728 }];
+  for (const viewport of viewports) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    if (isMobile) await expect(page.locator("html")).toHaveAttribute("data-mobile-pages", "");
+    await page.evaluate(() => document.fonts.ready);
+    await page.keyboard.press("End");
+    const closingPage = page.locator(".footer-page");
+    const overflow = await closingPage.evaluate(el => {
+      const availableHeight = innerHeight - document.querySelector(".site-header")!.getBoundingClientRect().bottom;
+      return el.scrollHeight - availableHeight;
+    });
+    expect(overflow, `${viewport.width} × ${viewport.height}`).toBeLessThanOrEqual(1);
+    await expect(closingPage.getByRole("heading", { name: "Ready for your next checkup?" })).toBeInViewport();
+    await expect(closingPage.getByRole("button", { name: "Plan with Emma" })).toBeInViewport();
+    await expect(closingPage.getByRole("navigation", { name: "Footer navigation" })).toBeInViewport({ ratio: .99 });
+    await expect(closingPage.getByText("hello@nivora.example")).toBeInViewport();
+    await expect(closingPage.getByRole("link", { name: "Back to top" })).toBeInViewport({ ratio: .99 });
+  }
+});
+
+test("the children's teeth animate automatically and booking stays reachable", async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/#kids");
+  const section = page.getByRole("region", { name: "Children’s dentistry" });
+  const heading = section.getByRole("heading", { name: "Children’s dentistry" });
+  const marks = await heading.evaluate(el => ["::before", "::after"].map(pseudo => getComputedStyle(el, pseudo).clipPath));
+  expect(marks.every(mark => mark.startsWith("polygon("))).toBe(true);
+  const centerOffset = await heading.evaluate(el => {
+    const title = el.getBoundingClientRect();
+    const container = el.closest("section")!.getBoundingClientRect();
+    return Math.abs(title.left + title.width / 2 - container.left - container.width / 2);
+  });
+  expect(centerOffset).toBeLessThanOrEqual(1);
+  await expect(section.getByRole("button", { name: "Make them giggle" })).toHaveCount(0);
+  const teeth = section.locator('svg > g > g:has(> use[href$="-laugh"])');
+  await expect(teeth).toHaveCount(2);
+  await expect(teeth.first()).toHaveCSS("animation-name", "kids-bump");
+  await expect(teeth.first()).toHaveCSS("animation-play-state", "running");
+  await expect(section.getByText("Before the visit", { exact: true })).toBeInViewport();
+  await expect(section.getByText("At the clinic", { exact: true })).toBeInViewport();
+  await expect(section.getByRole("link", { name: "Book a child’s checkup" })).toBeInViewport();
+  if (isMobile) await expect.poll(() => section.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(teeth.first()).toHaveCSS("animation-name", "none");
+  await section.getByRole("link", { name: "Book a child’s checkup" }).click();
+  await expect(page.getByLabel("Type of care")).toHaveValue("kids");
 });
 
 test("veneers and bonding are available in services and demo planning", async ({ page }) => {

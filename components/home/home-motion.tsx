@@ -10,7 +10,7 @@ const groups = [
   ".denture-comparison > *",
   ".dentist-portrait, .dentist-copy",
   ".home-gallery-links a",
-  ".home-kids > svg, .home-kids > div",
+  ".home-kids > div",
   ".consultation-copy > h2, .consultation-copy blockquote, .consultation-copy figcaption, .consultation-copy > a",
   ".consultation-monitor",
   ".faq-intro",

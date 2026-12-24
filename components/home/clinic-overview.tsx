@@ -8,6 +8,7 @@ import { DentistSlider } from "./dentist-slider";
 import { DentalScanner } from "./dental-scanner";
 import { ServiceExplorer } from "./service-explorer";
 import { VisitJourney } from "./visit-journey";
+import { ChildrenPractice } from "./children-practice";
 
 const visitSteps = [
   { title: "Choose a reason for your visit", description: "Start with a service that matches what you’d like to discuss, from a routine checkup to cosmetic care.", icon: ClipboardList },
@@ -33,7 +34,7 @@ export function ClinicOverview() {
 
     <section className={`${sectionBase} home-doctors
       bg-(--section-base)
-      [&_.home-section-heading]:m-0 [&_.home-section-heading]:pb-[clamp(16px,2.4dvh,32px)]
+      [&_.home-section-heading]:m-0 [&_.home-section-heading]:pb-[clamp(20px,2.9dvh,36px)]
       [&_.home-section-heading]:px-[5%]`} aria-labelledby="home-doctors-title">
       <div className="doctor-stage py-[var(--section-inset)] book:min-h-[var(--scene-height)] book:flex book:flex-col book:justify-center">
         <header className={sectionHeading}>
@@ -148,51 +149,37 @@ export function ClinicOverview() {
       </div>
     </section>
 
-    <section id="kids" className={`${sectionBase} home-kids grid content-center grid-cols-[minmax(0,520px)_minmax(260px,420px)] justify-center items-center gap-[5vw]
-      py-[clamp(20px,3.2dvh,48px)] px-[5%] bg-(--section-base) [&_p]:mt-4 [&_p]:mb-5.5
-      [&_p]:mx-0 [&_p]:text-[length:clamp(16px,1.35vw,19px)] [&_>_svg]:w-full
-      [&_svg_>_g_+_g_.kids-tooth]:[--side:-1] max-[701px]:grid-cols-[minmax(0,480px)] max-[701px]:text-center
-      max-[701px]:[&_>_svg]:row-start-1 max-[701px]:[&_>_svg]:w-[min(76%,250px)]
-      max-[701px]:[&_>_svg]:justify-self-center`} aria-labelledby="kids-title">
-      <div>
-        <h2 id="kids-title">Children’s dentistry</h2>
-        <p>First, a little mirror. Then we count teeth together. You can stay close the whole time.</p>
-        <div className="mb-6 flex items-start gap-3.5 rounded-[20px] border border-(--rule) bg-(--surface-soft) p-4.5 text-left shadow-(--shadow-soft)">
-          <MessagesSquare className="shrink-0 mt-0.5 text-(--blue)" aria-hidden="true" />
-          <div><h3>Try a practice visit at home</h3>
-            <span className="mt-1 block text-(--muted)">Let your child be the dentist and count a favorite toy’s teeth. Then swap roles.</span>
-          </div>
+    <section id="kids" className={`${sectionBase} home-kids grid content-center items-center justify-center gap-3
+      bg-(--section-base) px-[5%] py-4 max-[359px]:py-2 md:grid-cols-[minmax(0,410px)_minmax(0,530px)] md:gap-x-[6vw] md:gap-y-4`}
+      aria-labelledby="kids-title">
+      <header className={`${sectionHeading} mb-1! max-[359px]:[&&_h2]:text-[23px] md:col-span-full md:row-start-1 md:mb-2!`}>
+        <div className="home-heading-label min-w-0">
+          <h2 id="kids-title"><span>Children’s dentistry</span></h2>
+          <p className="mx-auto mt-2 max-w-[47ch] text-pretty md:mt-3 md:text-lg">
+            A playful way to help your child feel more at home before their first checkup.
+          </p>
         </div>
+      </header>
+      <div className="min-w-0 md:col-start-2 md:row-start-2">
+        <ChildrenPractice />
+      </div>
+      <div className="text-center md:col-start-1 md:row-start-2 md:self-center md:rounded-[22px] md:border md:border-(--rule)
+        md:bg-(--surface) md:p-5 md:text-left md:shadow-(--shadow-soft)">
+        <p className="mx-auto mb-2 max-w-[42ch] text-pretty text-sm md:mx-0 md:mb-4 md:text-base">
+          Ask us about baby teeth, brushing routines, or how we introduce the chair and mirror at a first checkup.
+        </p>
+        <dl className="mx-auto mb-2 grid max-w-100 grid-cols-2 gap-2.5 border-t border-(--rule) pt-2.5 text-left md:mx-0 md:mb-3 md:gap-4 md:pt-3">
+          <div>
+            <dt className="flex items-center gap-1.5 text-sm font-semibold text-(--blue)"><ClipboardList size={15} aria-hidden="true" className="shrink-0" /> Before the visit</dt>
+            <dd className="mt-0.5 text-xs leading-snug text-(--muted) md:text-sm">Play dentist with a favorite toy. Count its teeth, then swap roles.</dd>
+          </div>
+          <div>
+            <dt className="flex items-center gap-1.5 text-sm font-semibold text-(--blue)"><MessagesSquare size={15} aria-hidden="true" className="shrink-0" /> At the clinic</dt>
+            <dd className="mt-0.5 text-xs leading-snug text-(--muted) md:text-sm">Tell the team what helps and agree on a signal if your child wants a pause.</dd>
+          </div>
+        </dl>
         <Link className={interiorLink} href="/book?service=kids">Book a child’s checkup <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
-      <svg viewBox="0 0 360 220" aria-hidden="true">
-        <defs>
-          <g id="tooth-body" stroke="#204975" strokeWidth="4" strokeLinecap="round">
-            <path fill="white" d="M0 -63 C-67 -94 -84 -38 -62 5 S-50 80 -28 80 C-10 80 -18 28 0 28 S10 80 28 80 C50 80 40 48 62 5 S67 -94 0 -63Z"/>
-            <path d="M-40 -5h9M31 -5h9" stroke="#ffac94" strokeWidth="8"/>
-          </g>
-          <path id="tooth-smile" d="M-26 -21v5M26 -21v5M-10 -8Q0 5 10 -8" fill="none" stroke="#204975" strokeWidth="4" strokeLinecap="round"/>
-          <g id="tooth-laugh">
-            <path d="M-34 -16q8-13 16 0M18 -16q8-13 16 0" fill="none" stroke="#204975" strokeWidth="4" strokeLinecap="round"/>
-            <path d="M-16 -8Q0 -5 16 -8C14 19 -14 19 -16 -8" fill="#204975"/>
-            <path d="M-10 4Q0 -2 10 4Q0 15 -10 4" fill="#ff9886"/>
-          </g>
-        </defs>
-        <ellipse cx="180" cy="111" rx="149" ry="94" fill="#9ad7ec" opacity=".38"/>
-        {[{ x: 113, y: 108, scale: 1 }, { x: 263, y: 137, scale: .67 }].map(({ x, y, scale }) =>
-          <g key={x} transform={`translate(${x} ${y})`}>
-            <g className="kids-tooth [--side:1] motion-safe:animate-[kids-bump_4.6s_ease-in-out_infinite]">
-              <g transform={`scale(${scale})`}>
-                <use href="#tooth-body"/>
-                <use className="motion-safe:animate-[kids-grin_4.6s_steps(1)_infinite]" href="#tooth-smile"/>
-                <use className="opacity-0 motion-safe:animate-[kids-giggle_4.6s_steps(1)_infinite]" href="#tooth-laugh"/>
-              </g>
-            </g>
-          </g>
-        )}
-        <path fill="#f3b84e" d="M245 12q2 22 22 24-20 2-22 24-2-22-22-24 20-2 22-24M43 120l5 13 13 5-13 5-5 13-5-13-13-5 13-5Z"/>
-        <path fill="#49b4b1" d="M294 70q12-20 23-5 8 11-23 32-31-21-23-32 11-15 23 5"/>
-      </svg>
     </section>
 
     <section id="consultation" className={`${sectionBase} home-consultation grid content-center grid-cols-[minmax(0,490px)_minmax(0,680px)] gap-[4vw] items-center justify-center
@@ -201,7 +188,7 @@ export function ClinicOverview() {
       [&_.home-plan-link]:text-white [&_.home-plan-link:hover]:bg-[#1a4978]
       motion-safe:[&[data-offscreen]_.consultation-scan::after]:[animation-play-state:paused]
       max-[761px]:grid-cols-[minmax(0,480px)] max-[761px]:gap-0`} aria-labelledby="consultation-title">
-      <div className="consultation-copy py-[clamp(20px,3dvh,44px)] [&_h2]:mb-4.5 [&_h2]:text-(--blue) [&_h2]:text-[12.5px]
+      <div className="consultation-copy py-[clamp(20px,3dvh,44px)] [&_h2]:mb-5.5 [&_h2]:text-(--blue) [&_h2]:text-[12.5px]
         [&_h2]:tracking-[.16em] [&_h2]:uppercase [&_figcaption]:mt-4.5 [&_figcaption]:mb-7 [&_figcaption]:mx-0
         [&_figcaption]:text-(--blue)
         [&_figcaption]:text-[clamp(19px,1.7vw,24px)] [&_figcaption]:leading-tight [&_figcaption]:font-semibold [&_figcaption]:tracking-tight

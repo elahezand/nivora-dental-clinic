@@ -27,7 +27,7 @@
     scale: var(--enter-scale);
   }
   .motion [data-reveal]:focus-within { transition-delay: 0s; transition-duration: 0s; }
-  .motion :global(.service-options) li[data-reveal], .motion :global(.home-kids) > svg[data-reveal] {
+  .motion :global(.service-options) li[data-reveal] {
     --enter-scale: .88;
     --enter-y: 12px;
   }
@@ -40,6 +40,13 @@
     mask-image: linear-gradient(black, black);
     mask-repeat: no-repeat;
     animation: pulse-trace .85s .22s ease-out backwards;
+  }
+  .motion [data-page-entering] :global(.home-heading-label) h2::before,
+  .motion [data-page-entering] :global(.home-heading-label) h2::after {
+    mask-image: linear-gradient(black, black);
+    mask-size: 0 100%;
+    mask-repeat: no-repeat;
+    animation: none;
   }
   .motion :global(.home-overview) :is(:global(.home-plan-link), :global(.home-contact-link), :global(.home-gallery-links) a, :global(.dentist-controls) button):not([data-reveal]) {
     transition: background-color .22s, color .22s, transform .22s;

@@ -90,10 +90,12 @@ export function Header() {
         max-[1152px]:max-h-[calc(100dvh_-_100px)] max-[1152px]:overflow-y-auto max-[1152px]:overscroll-contain max-[1152px]:rounded-[20px] max-[1152px]:border max-[1152px]:border-white/20 max-[1152px]:shadow-[0_18px_38px_-10px_#071a3866]
         max-[1152px]:data-[open=true]:[background:var(--home-blue-gradient)] max-[1152px]:data-[open=true]:grid
         max-[1152px]:data-[open=true]:gap-[3px] max-[1152px]:[&_a]:py-[11px] max-[1152px]:[&_a]:px-3.5
-        max-[1152px]:[&_a]:rounded-[12px]" aria-label="Main navigation">
+        max-[1152px]:[&_a]:rounded-[12px] max-[1152px]:[&_a]:text-[15px]" aria-label="Main navigation">
         {links.map(({ label, href }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
+        <Link href="/first-visit" aria-current={pathname === "/first-visit" ? "page" : undefined}
+          className="border-t border-white/20 min-[1152px]:hidden" onClick={() => setOpen(false)}>First visit guide</Link>
         <Link href="/portal" aria-current={pathname === "/portal" ? "page" : undefined}
-          className="border-t border-white/20 min-[1152px]:hidden" onClick={() => setOpen(false)}>Patient portal</Link>
+          className="min-[1152px]:hidden" onClick={() => setOpen(false)}>Patient portal</Link>
       </nav>
       <div className="flex items-center gap-[clamp(6px,1vw,14px)] max-[1152px]:ml-auto">
         <Link href="/portal" aria-current={pathname === "/portal" ? "page" : undefined}

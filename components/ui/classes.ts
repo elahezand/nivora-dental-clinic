@@ -1,4 +1,4 @@
-export const interiorLink = `interior-link inline-flex items-center gap-2 rounded-full px-3.5 py-2 -mx-3.5 text-(--blue) font-semibold hover:bg-(--control-surface) motion-safe:transition-colors`;
+export const interiorLink = `interior-link inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 py-2 -mx-3.5 text-(--blue) font-semibold hover:bg-(--control-surface) motion-safe:transition-colors`;
 
 export const galleryFigure = `motion-safe:[&_.gallery-photo]:transition-transform motion-safe:[&_.gallery-photo]:duration-700
   motion-safe:hover:[&_.gallery-photo]:scale-[1.04] overflow-hidden border border-(--rule) rounded-[var(--card-radius)] bg-(--surface-tint) shadow-(--shadow-soft) [&_img]:block

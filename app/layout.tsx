@@ -96,8 +96,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           [&_a]:font-semibold [&_a]:mt-1.5 [&_a:hover]:underline">
           <h2 id="footer-reception">Reception</h2>
           <p><Clock size={17} aria-hidden="true" />Mon – Fri · 9 am – 5 pm</p>
-          <p><Phone size={17} aria-hidden="true" />+1 (212) 555-0146</p>
-          <p><Mail size={17} aria-hidden="true" />hello@nivora.example</p>
+          <p><Phone size={17} aria-hidden="true" /><a href="tel:+12125550146" className="hover:underline">+1 (212) 555-0146</a></p>
+          <p><Mail size={17} aria-hidden="true" /><a href="mailto:hello@nivora.example" className="hover:underline">hello@nivora.example</a></p>
           <Link href="/contact">Address &amp; reception <span aria-hidden="true">↗</span></Link>
         </div>
       </div>

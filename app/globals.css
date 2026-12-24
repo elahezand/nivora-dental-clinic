@@ -166,8 +166,16 @@ html[data-mobile-pages] .home-faq summary {
   @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-(--primary-action) px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_#10365e80] hover:bg-(--home-navy) hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200;
 }
 
+@utility action-secondary {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-(--rule) bg-(--surface) px-5 py-2.5 text-sm font-semibold text-(--blue) hover:border-(--blue)/40 hover:bg-(--surface-tint) motion-safe:transition-colors motion-safe:duration-200;
+}
+
 @utility surface-card {
   @apply rounded-[var(--card-radius)] border border-(--rule) bg-(--surface) shadow-(--shadow-soft);
+}
+
+@utility field-control {
+  @apply mt-2 block min-h-12 w-full rounded-xl border border-(--rule) bg-(--surface) px-3.5 font-normal text-(--ink) shadow-[inset_0_1px_0_#ffffff80] outline-none hover:border-(--blue)/45 focus:border-(--blue) focus:ring-2 focus:ring-(--blue)/20;
 }
 
 @utility photo-lamps {
@@ -247,7 +255,7 @@ html[data-mobile-pages] .home-faq summary {
     --site-content-width: 1260px;
     --card-radius: 24px;
     --primary-action: #1b5486;
-    --muted: light-dark(#425a75, #b8cce3);
+    --muted: light-dark(#3d5670, #c3d5ea);
     --surface: light-dark(#ffffff, #122034);
     --surface-tint: light-dark(#eaf1fa, #182e48);
     --warm-tint: light-dark(#faf7f2, #152438);

@@ -49,7 +49,7 @@ export function ThemeToggle() {
 
   return <button type="button" className="theme-toggle motion-safe:transition-[background-color,color,transform] motion-safe:duration-[220ms]
     motion-safe:[&_svg]:transition-transform motion-safe:[&_svg]:duration-400 motion-safe:hover:[&_svg]:rotate-[24deg]
-    grid place-items-center shrink-0 w-10.5 h-10.5 border border-(--rule) rounded-xl
+    grid place-items-center shrink-0 w-10.5 h-10.5 border border-(--rule) rounded-full
     text-(--blue) bg-(--surface) hover:bg-(--control-surface)" aria-label="Dark mode" aria-pressed={dark} onClick={toggle}>
     {dark ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
   </button>;

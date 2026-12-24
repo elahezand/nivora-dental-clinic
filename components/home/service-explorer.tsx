@@ -2,6 +2,7 @@ import { headingLabel, sectionHeading } from "../ui/classes";
 import Image, { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { services } from "../clinic/services";
 
 const { props: sprite } = getImageProps({
@@ -70,9 +71,9 @@ export function ServiceExplorer() {
       </div>
     </header>
     <ul style={{ "--service-sprite": `url("${sprite.src}")` } as CSSProperties} className="service-options mx-auto mt-4.5 grid max-w-280 grid-cols-2 gap-2.5 sm:mt-[clamp(24px,3.2vw,40px)] sm:grid-cols-4 sm:gap-4
-      [&_li]:min-w-0 [&_li]:text-center [&_.art-dentures]:bg-none
+      [&_li]:group [&_li]:min-w-0 [&_li]:text-center [&_.art-dentures]:bg-none
       [&_.art-dentures]:[filter:drop-shadow(0_3px_4px_#06142644)] [&_.art-kids]:relative [&_.art-kids]:bg-none
-      [&_a]:grid [&_a]:h-full [&_a]:justify-items-center [&_a]:content-center [&_a]:gap-3.5 [&_a]:px-2.5 [&_a]:py-5
+      [&_a]:relative [&_a]:grid [&_a]:h-full [&_a]:justify-items-center [&_a]:content-center [&_a]:gap-3.5 [&_a]:px-2.5 [&_a]:py-5
       [&_a]:rounded-[22px] [&_a]:border [&_a]:border-(--rule) [&_a]:bg-(--surface)
       [&_a]:shadow-(--shadow-soft)
       [&_a]:text-[length:clamp(14.5px,1.18vw,18px)] [&_a]:leading-[1.25] [&_a]:font-semibold [&_a]:text-balance
@@ -92,6 +93,7 @@ export function ServiceExplorer() {
                 <Icon size={32} aria-hidden="true" />
               </span>}
           {name}
+          <ArrowUpRight size={16} aria-hidden="true" className="absolute top-3 right-3 text-(--blue) opacity-0 motion-safe:transition-opacity group-hover:opacity-100 max-sm:hidden" />
         </Link>
       </li>)}
     </ul>

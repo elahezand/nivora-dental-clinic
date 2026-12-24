@@ -13,9 +13,9 @@ import { ChildrenPractice } from "./children-practice";
 import { VeneersCompare } from "./veneers-compare";
 
 const visitSteps = [
-  { title: "Choose a reason for your visit", description: "Start with a service that matches what you’d like to discuss, from a routine checkup to cosmetic care.", icon: ClipboardList },
-  { title: "Prepare your questions", description: "Note what brought you in and what you’d like to understand about next steps, timing, or costs.", icon: MessagesSquare },
-  { title: "Check clinic details", description: "Visit the contact page for updates on the clinic’s location, opening hours, and reception details.", icon: MapPin },
+  { title: "Choose a reason for your visit", description: "Start with a service that matches what you’d like to discuss, from a routine checkup to cosmetic care.", icon: ClipboardList, href: "/services", action: "Browse services" },
+  { title: "Prepare your questions", description: "Note what brought you in and what you’d like to understand about next steps, timing, or costs.", icon: MessagesSquare, href: "/first-visit", action: "Open the visit guide" },
+  { title: "Check clinic details", description: "Visit the contact page for updates on the clinic’s location, opening hours, and reception details.", icon: MapPin, href: "/contact", action: "See hours and location" },
 ];
 
 const galleryActions = [
@@ -255,13 +255,16 @@ export function ClinicOverview() {
           max-[721px]:[&_li:not(:last-child)::after]:inset-[64px_auto_-16px_25px]
           max-[721px]:[&_li:not(:last-child)::after]:w-0 max-[721px]:[&_li:not(:last-child)::after]:[border-top:0]
           max-[721px]:[&_li:not(:last-child)::after]:[border-left:2px_dashed_light-dark(#b0c7de,#3d5c7c)]">
-          {visitSteps.map(({ title, description, icon: Icon }, index) => <li key={title}>
+          {visitSteps.map(({ title, description, icon: Icon, href, action }, index) => <li key={title}>
             <span className="visit-icon grid place-items-center w-16 h-16 mt-0 mb-5 mx-auto rounded-full bg-(--home-navy) text-white
               shadow-[0_0_0_7px_light-dark(#e3effb,#223e5e),0_10px_20px_-8px_#0e294b66] max-[721px]:w-13 max-[721px]:h-13 max-[721px]:m-0" aria-hidden="true"><Icon size={25} /></span>
             <div>
               <span className="inline-block mb-2 rounded-full bg-(--surface-tint) px-2.5 py-0.5 text-[11.5px] font-bold text-(--blue) uppercase tracking-[.12em]">Step {String(index + 1).padStart(2, "0")}</span>
               <h3>{title}</h3>
               <p>{description}</p>
+              <Link href={href} className="mt-3 hidden min-h-11 items-center gap-1.5 font-semibold text-(--blue) hover:underline md:inline-flex">
+                {action} <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </li>)}
         </ol>

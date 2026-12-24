@@ -1,6 +1,7 @@
 import { ClinicOverview } from "../components/home/clinic-overview";
 import { Hero } from "../components/home/hero";
 import { HomeMotion } from "../components/home/home-motion";
+import { PageIndicator } from "../components/home/page-indicator";
 import styles from "../components/home/home-motion.module.css";
 
 export default function Home() {
@@ -25,6 +26,7 @@ export default function Home() {
     </svg>
     <Hero />
     <ClinicOverview />
+    <PageIndicator />
     <HomeMotion />
   </div>;
 }

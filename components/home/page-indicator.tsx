@@ -34,6 +34,11 @@ export function PageIndicator() {
 
   if (pages.length < 2) return null;
 
+  const labels = pages.map((page, index) => {
+    const heading = page.querySelector("h1, h2");
+    return heading?.textContent?.trim() || `Section ${index + 1}`;
+  });
+
   const jumpTo = (index: number) => {
     const target = pages[index];
     const header = document.querySelector<HTMLElement>(".site-header");
@@ -58,15 +63,17 @@ export function PageIndicator() {
         <button
           key={index}
           type="button"
-          aria-label={`Go to section ${index + 1}`}
+          aria-label={`Go to ${labels[index]}`}
           aria-current={active === index ? "step" : undefined}
           onClick={() => jumpTo(index)}
-          className={`rounded-full motion-safe:transition-all motion-safe:duration-250 ${
+          className="grid size-6 place-items-center rounded-full"
+        >
+          <span className={`rounded-full motion-safe:transition-all motion-safe:duration-250 ${
             active === index
               ? "h-5 w-2 bg-(--blue)"
               : "size-1.5 bg-(--flower-blue)/65 hover:bg-(--blue)"
-          }`}
-        />
+          }`} />
+        </button>
       ))}
       <span className="mt-1 text-[10px] font-medium tabular-nums tracking-[.06em] text-(--muted)">
         {String(pages.length).padStart(2, "0")}

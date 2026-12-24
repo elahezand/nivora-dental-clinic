@@ -3,6 +3,75 @@
 @custom-variant book (@media (prefers-reduced-motion: no-preference));
 @custom-variant scene (@media (min-width: 1100px) and (min-height: 680px) and (prefers-reduced-motion: no-preference));
 
+/* Mobile navigation advances complete sheets, including continuations. */
+html[data-mobile-pages] {
+  overflow-y: hidden;
+}
+
+html[data-mobile-pages] :is(.home-overview > section, .footer-page) {
+  height: var(--scene-height);
+  min-height: 0;
+  overflow: hidden;
+}
+
+html[data-mobile-pages] .home-overview > section {
+  align-content: safe center;
+}
+
+@media (width < 768px) {
+  .footer-page .site-footer-inner {
+    @apply grid grid-cols-[minmax(0,1fr)] gap-2.5 py-2;
+  }
+
+  .footer-page .footer-brand { @apply gap-1 text-xs; }
+  .footer-page .footer-brand .brand { @apply mb-0 gap-2 text-xl; }
+  .footer-page .footer-brand .brand-icon { @apply w-6; }
+  .footer-page .footer-brand :is(p, .brand-tagline) { @apply hidden; }
+
+  .footer-page .site-footer-inner nav {
+    @apply col-auto row-auto gap-x-3 rounded-xl px-3 py-1.5 text-xs shadow-none;
+  }
+
+  .footer-page .site-footer-inner nav > div { @apply gap-0; }
+  .footer-page .site-footer-inner nav p { @apply mb-0 text-xs; }
+  .footer-page .site-footer-inner nav a { @apply flex min-h-7 items-center py-0 leading-tight; }
+
+  .footer-page .footer-reception {
+    @apply grid-cols-2 gap-x-2 gap-y-1 text-xs leading-tight;
+  }
+
+  .footer-page .footer-reception h2 { @apply col-span-full mb-0 text-xs; }
+  .footer-page .footer-reception p { @apply gap-1; }
+  .footer-page .footer-reception svg { @apply size-3.5 shrink-0; }
+  .footer-page .footer-reception a { @apply mt-0; }
+  .footer-page .footer-bottom { @apply grid grid-cols-[minmax(0,1fr)_auto] gap-2 py-1.5 text-xs leading-tight; }
+  .footer-page .footer-bottom a { @apply min-h-9 justify-center px-2.5 py-1; }
+}
+
+@media (width < 360px) {
+  .footer-page .site-footer-inner { @apply gap-2 py-1.5; }
+}
+
+@media (540px <= width < 768px) and (height < 560px) {
+  .footer-page .home-checkup { @apply my-1 grid-cols-[minmax(0,1fr)_60px_auto] py-1.5; }
+  .footer-page .home-checkup h2 { @apply text-xl; }
+  .footer-page .home-checkup > :nth-child(2) { @apply row-span-1; }
+  .footer-page .home-checkup > :last-child { @apply col-start-3 row-start-1 justify-self-end; }
+  .footer-page .site-footer-inner { @apply grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-2 py-1; }
+  .footer-page .site-footer-inner nav { @apply col-start-2 row-span-2 row-start-1 py-1; }
+  .footer-page .site-footer-inner nav a { @apply min-h-6; }
+  .footer-page .footer-reception { @apply col-start-1 row-start-2; }
+  .footer-page .footer-bottom { @apply py-1; }
+}
+
+@media (min-width: 768px) and (max-height: 850px) {
+  .footer-page .home-checkup { @apply my-4 gap-4 px-7 py-5; }
+  .footer-page .home-checkup > div:first-child h2 { @apply text-[clamp(26px,3vw,38px)]; }
+  .footer-page .site-footer-inner { @apply gap-[12px_24px] py-4; }
+  .footer-page .site-footer-inner nav { @apply p-4; }
+  .footer-page .footer-bottom { @apply py-2.5; }
+}
+
 @theme inline {
   --font-sans: var(--clinic-font), Arial, sans-serif;
   --font-heading: var(--display-font), Georgia, serif;
@@ -72,6 +141,7 @@
 
 @layer base {
   :root {
+    --heading-pulse: polygon(0 51%, 34% 51%, 42% 34%, 49% 49%, 57% 5%, 68% 84%, 76% 51%, 100% 51%, 100% 58%, 79% 58%, 67% 98%, 57% 22%, 50% 63%, 42% 44%, 36% 58%, 0 58%);
     --turquoise: #6ee7e8;
     --flower-blue: #8ea4be;
     --home-navy: #0e294b;
@@ -174,15 +244,15 @@
 @keyframes kids-bump {
   0%, 76%, 100% { transform: rotate(calc(var(--side) * 4deg)); }
   14% { transform: translate(calc(var(--side) * -7px), 4px) rotate(calc(var(--side) * -7deg)); }
-  25% { transform: translate(calc(var(--side) * 18px), -5px) rotate(calc(var(--side) * 9deg)); }
+  25% { transform: translate(calc(var(--side) * 25px), -5px) rotate(calc(var(--side) * 9deg)); }
   33% { transform: translate(calc(var(--side) * -4px), 3px) rotate(calc(var(--side) * -5deg)); }
   41%, 53%, 65% { transform: translateY(-10px) rotate(calc(var(--side) * 6deg)); }
   47%, 59%, 71% { transform: translateY(1px) rotate(calc(var(--side) * 1deg)); }
 }
 
-@keyframes kids-grin { 0%, 72%, 100% { opacity: 1; } 27% { opacity: 0; } }
+@keyframes kids-grin { 0%, 25%, 72%, 100% { opacity: 1; } 26% { opacity: 0; } }
 
-@keyframes kids-giggle { 0%, 72%, 100% { opacity: 0; } 27% { opacity: 1; } }
+@keyframes kids-giggle { 0%, 25%, 72%, 100% { opacity: 0; } 26% { opacity: 1; } }
 
 @keyframes faq-reveal {
   from { opacity: 0; transform: translateY(-6px); }

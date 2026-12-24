@@ -68,7 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <div className="site-footer-inner w-[min(92%,var(--site-content-width))] mx-auto py-[clamp(28px,4vw,56px)] flex flex-wrap
         items-start justify-between gap-[32px_48px] max-[1025px]:grid max-[1025px]:grid-cols-[1fr_1fr]
         max-[651px]:grid-cols-[minmax(0,1fr)] max-[541px]:gap-7.5">
-        <div className="grid gap-3 text-(--muted) [&_.brand]:text-(--ink) [&_.brand]:mb-1.5 [&_a:not(.brand)]:flex
+        <div className="footer-brand grid gap-3 text-(--muted) [&_.brand]:text-(--ink) [&_.brand]:mb-1.5 [&_a:not(.brand)]:flex
           [&_a:not(.brand)]:items-center [&_a:not(.brand)]:gap-[9px] [&_a:not(.brand):hover]:text-(--blue)
           [&_svg]:text-(--blue)">
           <Brand showTagline />
@@ -91,7 +91,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/portal">Patient portal</Link>
           </div>
         </nav>
-        <div className="[&_h2]:text-(--blue) [&_h2]:mb-1 [&_h2]:text-[15px] [&_h2]:font-semibold grid gap-2.5 text-(--muted)
+        <div className="footer-reception [&_h2]:text-(--blue) [&_h2]:mb-1 [&_h2]:text-[15px] [&_h2]:font-semibold grid gap-2.5 text-(--muted)
           [&_p]:flex [&_p]:items-center [&_p]:gap-[9px] [&_svg]:text-(--blue) [&_a]:text-(--blue)
           [&_a]:font-semibold [&_a]:mt-1.5 [&_a:hover]:underline">
           <h2 id="footer-reception">Reception</h2>

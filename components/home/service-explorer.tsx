@@ -8,16 +8,16 @@ const { props: sprite } = getImageProps({
   src: "/images/clinic/service-icons.webp", alt: "", width: 540, height: 180,
 });
 
-const serviceArtFrame = `service-art w-[min(100%,clamp(88px,8.5vw,122px))] aspect-[480_/_500]
-  motion-safe:[transition:transform_.28s_cubic-bezier(.2,.75,.25,1)] max-[481px]:w-19 book:max-[481px]:w-[min(19vw,9.5dvh)]`;
+const serviceArtFrame = `service-art w-[min(100%,clamp(82px,8vw,116px))] aspect-[480_/_500]
+  motion-safe:[transition:transform_.28s_cubic-bezier(.2,.75,.25,1)] max-[640px]:w-[64px]`;
 const serviceArt = `${serviceArtFrame} [background:var(--service-sprite)_var(--offset)_center_/_452.5%_144.8%_no-repeat]`;
 
 const serviceArtwork: Record<string, string> = {
-  general: "[--offset:0%] [clip-path:inset(0_10%_0_0)] mr-[-10%]",
+  general: "[--offset:0%] [clip-path:inset(0_10%_0_0)]",
   implants: "[--offset:24%] [clip-path:inset(0_11%_0_1%)]",
   orthodontics: "[--offset:50%]",
   cosmetic: "[--offset:76%] [clip-path:inset(0_4%_0_9%)]",
-  preventive: "[--offset:100%] [clip-path:inset(0_0_0_7%)] ml-[-9%]",
+  preventive: "[--offset:100%] [clip-path:inset(0_0_0_7%)]",
   kids: "art-kids  before:content-[''] before:absolute before:[background:var(--service-sprite)_76%_center_/_452.5%_144.8%_no-repeat] before:[clip-path:inset(0_4%_0_9%)] before:inset-[3%_24%_21%_0] before:[transform:scaleX(-1)_rotate(9deg)] after:content-[''] after:absolute after:[background:var(--service-sprite)_76%_center_/_452.5%_144.8%_no-repeat] after:[clip-path:inset(0_4%_0_9%)] after:inset-[36%_0_6%_42%] after:[transform:rotate(10deg)]",
 };
 
@@ -69,7 +69,7 @@ export function ServiceExplorer() {
         <p>Start with what matters to you.</p>
       </div>
     </header>
-    <ul style={{ "--service-sprite": `url("${sprite.src}")` } as CSSProperties} className="service-options mx-auto mt-[clamp(24px,3.2vw,40px)] grid max-w-280 grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3.5
+    <ul style={{ "--service-sprite": `url("${sprite.src}")` } as CSSProperties} className="service-options mx-auto mt-4.5 grid max-w-280 grid-cols-2 gap-2.5 sm:mt-[clamp(24px,3.2vw,40px)] sm:grid-cols-4 sm:gap-4
       [&_li]:min-w-0 [&_li]:text-center [&_.art-dentures]:bg-none
       [&_.art-dentures]:[filter:drop-shadow(0_3px_4px_#06142644)] [&_.art-kids]:relative [&_.art-kids]:bg-none
       [&_a]:grid [&_a]:h-full [&_a]:justify-items-center [&_a]:content-center [&_a]:gap-3.5 [&_a]:px-2.5 [&_a]:py-5
@@ -80,7 +80,7 @@ export function ServiceExplorer() {
       [&_a:is(:hover,_:focus-visible)]:text-(--blue) [&_a:is(:hover,_:focus-visible)]:border-(--blue)/40
       [&_a:is(:hover,_:focus-visible)]:shadow-(--shadow-lift) motion-safe:[&_a:is(:hover,_:focus-visible)]:-translate-y-1
       motion-safe:[&_a:is(:hover,_:focus-visible)_.service-art]:[transform:translateY(-4px)_scale(1.06)]
-      max-[481px]:[&_a]:text-[14px] max-[481px]:[&_a]:py-3.5 max-[481px]:[&_a]:gap-2">
+      max-[640px]:[&_a]:rounded-[18px] max-[640px]:[&_a]:text-[13.5px] max-[640px]:[&_a]:leading-snug max-[640px]:[&_a]:py-3.5 max-[640px]:[&_a]:px-2 max-[640px]:[&_a]:gap-2">
       {services.map(({ id, name, icon: Icon }) => <li key={id}>
         <Link href={`/services#${id}`}>
           {id === "dentures" ? <DentureIcon />
@@ -88,7 +88,7 @@ export function ServiceExplorer() {
                 sizes="(max-width: 481px) 76px, (max-width: 1440px) min(8.5vw, 122px), 122px"
                 className={`${serviceArtFrame} object-contain`} />
             : serviceArtwork[id] ? <span className={`${serviceArt} ${serviceArtwork[id]}`} aria-hidden="true" />
-            : <span className="grid size-[clamp(60px,8vw,96px)] place-items-center rounded-2xl bg-(--surface-tint) text-(--blue)">
+            : <span className="grid size-[62px] sm:size-[clamp(68px,8vw,96px)] place-items-center rounded-2xl bg-(--surface-tint) text-(--blue)">
                 <Icon size={32} aria-hidden="true" />
               </span>}
           {name}

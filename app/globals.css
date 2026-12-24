@@ -250,6 +250,7 @@ html[data-mobile-pages] .home-faq summary {
     --muted: light-dark(#425a75, #b8cce3);
     --surface: light-dark(#ffffff, #122034);
     --surface-tint: light-dark(#eaf1fa, #182e48);
+    --warm-tint: light-dark(#faf7f2, #152438);
     --footer-base: light-dark(#f8fbff, #0a1423);
     --control-surface: light-dark(#e8f0f9, #1f3754);
     --bubble-border: light-dark(#ffffffd9, #4d729880);

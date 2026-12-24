@@ -57,7 +57,7 @@ export function ClinicOverview() {
             <p>Take a look around before you visit.</p>
           </div>
         </header>
-        <div className="overflow-hidden rounded-[20px] border border-(--rule) bg-(--surface) sm:rounded-[24px]">
+        <div className="overflow-hidden rounded-[22px] border border-(--rule) bg-(--surface) shadow-(--shadow-soft) sm:rounded-[24px]">
           <figure className="home-gallery-image relative h-[clamp(240px,72vw,390px)] overflow-hidden bg-(--surface-tint) [container-type:size]
             md:h-[clamp(330px,37vw,510px)] book:lg:max-h-[max(224px,calc(var(--scene-height)_-_220px))]">
             <div data-room={clinicRooms[0].id} className="photo-lamps absolute top-1/2 left-1/2 w-[max(100cqw,150cqh)] -translate-1/2 aspect-[3/2] lg:top-[40%] lg:-translate-y-[40%]">
@@ -153,11 +153,9 @@ export function ClinicOverview() {
       bg-(--section-base) px-[5%] py-4 max-[359px]:py-2 md:grid-cols-[minmax(0,410px)_minmax(0,530px)] md:gap-x-[6vw] md:gap-y-4`}
       aria-labelledby="kids-title">
       <header className={`${sectionHeading} mb-1! max-[359px]:[&&_h2]:text-[23px] md:col-span-full md:row-start-1 md:mb-2!`}>
-        <div className="home-heading-label min-w-0">
+        <div className={headingLabel}>
           <h2 id="kids-title"><span>Children’s dentistry</span></h2>
-          <p className="mx-auto mt-2 max-w-[47ch] text-pretty md:mt-3 md:text-lg">
-            A playful way to help your child feel more at home before their first checkup.
-          </p>
+          <p>A playful way to help your child feel more at home before their first checkup.</p>
         </div>
       </header>
       <div className="min-w-0 md:col-start-2 md:row-start-2">
@@ -188,13 +186,13 @@ export function ClinicOverview() {
       [&_.home-plan-link]:text-white [&_.home-plan-link:hover]:bg-[#1a4978]
       motion-safe:[&[data-offscreen]_.consultation-scan::after]:[animation-play-state:paused]
       max-[761px]:grid-cols-[minmax(0,480px)] max-[761px]:gap-0`} aria-labelledby="consultation-title">
-      <div className="consultation-copy py-[clamp(20px,3dvh,44px)] [&_h2]:mb-5.5 [&_h2]:text-(--blue) [&_h2]:text-[12.5px]
-        [&_h2]:tracking-[.16em] [&_h2]:uppercase [&_figcaption]:mt-4.5 [&_figcaption]:mb-7 [&_figcaption]:mx-0
+      <div className="consultation-copy py-[clamp(20px,3dvh,44px)] [&_h2]:mb-4 [&_h2]:font-sans [&_h2]:text-(--blue) [&_h2]:text-[12.5px]
+        [&_h2]:font-semibold [&_h2]:tracking-[.16em] [&_h2]:uppercase [&_figcaption]:mt-4.5 [&_figcaption]:mb-7 [&_figcaption]:mx-0
         [&_figcaption]:text-(--blue)
-        [&_figcaption]:text-[clamp(19px,1.7vw,24px)] [&_figcaption]:leading-tight [&_figcaption]:font-semibold [&_figcaption]:tracking-tight
-        [&_figure]:m-0 [&_blockquote]:m-0 [&_blockquote]:[font-family:inherit]
-        [&_blockquote]:text-[length:clamp(25px,2.55vw,38px)] [&_blockquote]:font-semibold
-        [&_blockquote]:leading-[1.21] [&_blockquote]:tracking-[-.025em] [&_blockquote]:text-balance
+        [&_figcaption]:text-[clamp(17px,1.3vw,20px)] [&_figcaption]:leading-tight [&_figcaption]:font-semibold [&_figcaption]:tracking-tight
+        [&_figure]:m-0 [&_blockquote]:m-0 [&_blockquote]:font-heading
+        [&_blockquote]:text-[length:clamp(26px,2.7vw,40px)] [&_blockquote]:font-semibold
+        [&_blockquote]:leading-[1.18] [&_blockquote]:tracking-[-.02em] [&_blockquote]:text-balance
         [&_blockquote]:text-(--ink) max-[761px]:pt-0 max-[761px]:pb-5 max-[761px]:px-0 max-[761px]:text-center">
         <h2 id="consultation-title">Your first consultation</h2>
         <figure>

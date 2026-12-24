@@ -36,8 +36,9 @@ export function usePageTurns() {
     const root = document.documentElement;
     const syncViewport = () => {
       const navHeight = Math.ceil(header.getBoundingClientRect().height);
+      const viewportH = Math.round(window.visualViewport?.height ?? window.innerHeight);
       root.style.setProperty("--nav-height", navHeight + "px");
-      root.style.setProperty("--scene-height", Math.max(0, window.innerHeight - navHeight) + "px");
+      root.style.setProperty("--scene-height", Math.max(0, viewportH - navHeight) + "px");
     };
     const headerSize = new ResizeObserver(syncViewport);
     headerSize.observe(header);
@@ -64,7 +65,8 @@ export function usePageTurns() {
           redirect?.(direction);
           return true;
         }
-        return true;
+        // Complete the active turn immediately on a second same-direction gesture so mobile never freezes.
+        finish(true);
       }
       const top = header.getBoundingClientRect().bottom;
       // Let tall sections scroll naturally until their edge is visible.
@@ -138,16 +140,24 @@ export function usePageTurns() {
         copy.removeAttribute("id");
         copy.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
         Object.assign(copy.style, {
-          position: "fixed", top: `${bounds.top}px`, left: `${bounds.left}px`, width: `${bounds.width}px`,
-          height: `${bounds.height}px`, pointerEvents: "none",
+          position: "fixed", top: `${top}px`, left: `${bounds.left}px`, width: `${bounds.width}px`,
+          height: `${innerHeight - top}px`, overflow: "hidden", background: "var(--section-base)",
+          pointerEvents: "none", willChange: "clip-path",
         });
         currentPage.after(copy);
         copy.scrollTop = startInside;
       }
       const previous = copy ?? currentPage;
-      const styles = { clipPath: previous.style.clipPath, translate: previous.style.translate, zIndex: previous.style.zIndex };
+      const styles = {
+        clipPath: previous.style.clipPath,
+        translate: previous.style.translate,
+        zIndex: previous.style.zIndex,
+        willChange: previous.style.willChange,
+      };
       const viewportHeight = innerHeight - top;
+      const previousTop = copy ? top : bounds.top;
       previous.style.zIndex = "10";
+      previous.style.willChange = "clip-path, translate";
       if (!continued) next.setAttribute("data-page-entering", "");
       positionPage(true);
       if (!continued) previous.style.translate = `0 ${scrollY - start}px`;
@@ -165,7 +175,7 @@ export function usePageTurns() {
       function draw(value: number) {
         progress = value;
         const drawing = paintFold(value, direction);
-        const outline = drawing.page.map(([x, y]) => `${x}% ${top - bounds.top + y / 100 * viewportHeight}px`);
+        const outline = drawing.page.map(([x, y]) => `${x}% ${top - previousTop + y / 100 * viewportHeight}px`);
         previous.style.clipPath = `polygon(${outline.join(",")})`;
         paper?.setAttribute("points", drawing.crease);
         paper?.setAttribute("opacity", String(drawing.bend * .48));
@@ -300,8 +310,8 @@ export function usePageTurns() {
       touch = undefined;
       if (!start?.direction || event.touches.length) return;
       const distance = (start.y - event.changedTouches[0].clientY) * start.direction;
-      if (start.dragging) release?.(distance >= 40);
-      else if (!motion.matches && distance >= 40) turn(start.direction);
+      if (start.dragging) release?.(distance >= 36);
+      else if (distance >= 36) turn(start.direction, "animate", true);
     }
 
     function key(event: KeyboardEvent) {

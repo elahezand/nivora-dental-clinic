@@ -6,6 +6,8 @@
 /* Mobile navigation advances complete sheets, including continuations. */
 html[data-mobile-pages] {
   overflow-y: hidden;
+  overscroll-behavior-y: none;
+  touch-action: pan-x pinch-zoom;
 }
 
 html[data-mobile-pages] :is(.home-overview > section, .footer-page) {

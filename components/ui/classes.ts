@@ -11,18 +11,16 @@ export const footerColumn = `grid [align-content:start] gap-2.5 [&_p]:font-semib
 export const visitConfirmation = `mx-auto max-w-165 surface-card p-6 sm:p-8
   [&_h2]:text-2xl [&_h2]:font-semibold [&_>_svg]:mb-3 [&_>_svg]:text-(--blue)`;
 
-export const sectionHeading = `home-section-heading flex flex-col items-center gap-3 mb-[clamp(22px,3.3dvh,40px)] text-center
+export const sectionHeading = `home-section-heading flex flex-col items-center gap-3 mb-[clamp(20px,3dvh,36px)] text-center
   [&&_h2]:font-heading [&&_h2]:text-[length:clamp(28px,3.1vw,46px)] [&&_h2]:font-semibold
   [&&_h2]:leading-[1.12] [&&_h2]:tracking-[-.02em] [&&_h2]:text-balance [&&_h2]:inline-grid
-  [&&_h2]:grid-cols-[clamp(20px,3.8vw,56px)_minmax(0,auto)_clamp(20px,3.8vw,56px)] [&&_h2]:items-center
+  [&&_h2]:grid-cols-[clamp(18px,3.5vw,52px)_minmax(0,auto)_clamp(18px,3.5vw,52px)] [&&_h2]:items-center
   [&&_h2]:gap-[clamp(10px,1.4vw,20px)]
-  max-sm:[&&_h2]:grid-cols-[clamp(16px,4.6vw,20px)_minmax(0,auto)_clamp(16px,4.6vw,20px)] max-sm:[&&_h2]:gap-x-1.5
-  max-sm:[&&_h2::before]:self-start max-sm:[&&_h2::before]:mt-[calc(.56em_-_5.5px)] max-sm:[&&_h2::before]:h-[11px]
-  max-sm:[&&_h2::after]:self-start max-sm:[&&_h2::after]:mt-[calc(.56em_-_5.5px)] max-sm:[&&_h2::after]:h-[11px]
-  [&&_h2::before]:content-[''] [&&_h2::before]:h-[clamp(13px,1.7vw,23px)]
-  [&&_h2::before]:[background:linear-gradient(90deg,transparent,var(--blue)_38%)] [&&_h2::before]:[clip-path:var(--heading-pulse)]
-  [&&_h2::after]:content-[''] [&&_h2::after]:h-[clamp(13px,1.7vw,23px)]
-  [&&_h2::after]:[background:linear-gradient(90deg,transparent,var(--blue)_38%)] [&&_h2::after]:[clip-path:var(--heading-pulse)] [&&_h2::after]:[scale:-1_1]`;
+  max-sm:[&&_h2]:grid-cols-[clamp(14px,4vw,22px)_minmax(0,auto)_clamp(14px,4vw,22px)] max-sm:[&&_h2]:gap-x-2
+  [&&_h2::before]:content-[''] [&&_h2::before]:h-[2px] [&&_h2::before]:rounded-full
+  [&&_h2::before]:[background:linear-gradient(90deg,transparent,var(--blue))]
+  [&&_h2::after]:content-[''] [&&_h2::after]:h-[2px] [&&_h2::after]:rounded-full
+  [&&_h2::after]:[background:linear-gradient(90deg,var(--blue),transparent)]`;
 
 export const headingLabel = `home-heading-label w-fit max-w-full [&_p]:max-w-[54ch] [&_p]:mt-3 [&_p]:mb-0 [&_p]:mx-auto
   [&_p]:text-[length:clamp(15px,1.2vw,17.5px)] [&_p]:leading-[1.6] [&_p]:text-balance`;
@@ -36,10 +34,10 @@ export const planLink = `home-plan-link [&:is(.home-visit_*,.home-doctors_*)]:[b
 export const contactLink = `home-contact-link inline-flex gap-2 items-center py-3 px-5.5 border border-[#6986a5] rounded-full
   font-semibold text-[#f4f8ff] motion-safe:transition-all motion-safe:duration-200 hover:-translate-y-0.5`;
 
-export const sectionBase = `home-section w-full m-0 [&_:where(h2)]:text-[length:clamp(28px,3.15vw,48px)] [&_:where(h2)]:font-[700]
-  [&_:where(h2)]:leading-[1.09] [&_:where(h2)]:tracking-[-.035em]
-  [&_:where(h3)]:text-[length:clamp(18px,1.5vw,22px)] [&_:where(h3)]:font-semibold [&_:where(h3)]:leading-[1.24]
-  [&_:where(h3)]:tracking-[-.018em] [&_:where(p)]:text-(--muted) [&_:where(p)]:leading-[1.6]`;
+export const sectionBase = `home-section w-full m-0 [&_:where(h2)]:font-heading [&_:where(h2)]:text-[length:clamp(28px,3.1vw,46px)] [&_:where(h2)]:font-semibold
+  [&_:where(h2)]:leading-[1.12] [&_:where(h2)]:tracking-[-.02em]
+  [&_:where(h3)]:text-[length:clamp(18px,1.45vw,21px)] [&_:where(h3)]:font-semibold [&_:where(h3)]:leading-[1.28]
+  [&_:where(h3)]:tracking-[-.015em] [&_:where(p)]:text-(--muted) [&_:where(p)]:text-[length:clamp(14.5px,1.1vw,16.5px)] [&_:where(p)]:leading-[1.6]`;
 
 export const dentistFrame = `relative isolate aspect-square overflow-hidden rounded-[28px]
   before:absolute before:inset-[14%_6%_0] before:rounded-[34%_12%_24px_24px]

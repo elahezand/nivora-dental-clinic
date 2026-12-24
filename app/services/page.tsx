@@ -18,11 +18,11 @@ export default function ServicesPage() {
     </div>}>
     <ul className="motion-safe:[&_li]:animate-rise motion-safe:[&_li:nth-child(2)]:[animation-delay:60ms]
       motion-safe:[&_li:nth-child(3)]:[animation-delay:120ms] motion-safe:[&_li:nth-child(n+4)]:[animation-delay:180ms]
-      surface-card overflow-hidden divide-y divide-(--rule)">
+      grid gap-3">
       {services.map(({ id, name, icon: Icon, description }) =>
-        <li id={id} key={id} className="scroll-mt-6 border-l-4 border-l-transparent target:border-l-(--blue) target:bg-(--surface-tint)">
+        <li id={id} key={id} className="scroll-mt-6">
           <Link href={`/book?service=${id}`}
-            className="group motion-safe:transition-colors motion-safe:duration-250 grid grid-cols-[auto_1fr_auto] items-start gap-4 px-4 py-6 hover:bg-(--surface-soft) focus-within:bg-(--surface-soft) sm:gap-5 sm:px-6">
+            className="group surface-card motion-safe:transition-all motion-safe:duration-250 grid grid-cols-[auto_1fr_auto] items-start gap-4 p-5 hover:-translate-y-0.5 hover:border-(--blue)/35 hover:shadow-(--shadow-lift) focus-within:border-(--blue)/35 sm:gap-5 sm:p-6">
             <span className="mt-0.5 grid size-12 place-items-center rounded-2xl bg-(--surface-tint) text-(--blue) motion-safe:transition-all motion-safe:group-hover:bg-(--home-navy) motion-safe:group-hover:text-white"><Icon size={24} aria-hidden="true" /></span>
             <div>
               <h2 className="text-xl font-semibold tracking-tight group-hover:text-(--blue) sm:text-2xl">{name}</h2>

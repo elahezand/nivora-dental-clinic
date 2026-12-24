@@ -19,7 +19,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
         <Info size={18} aria-hidden="true" className="shrink-0 text-(--blue)" />
         No appointment will be booked or sent to a clinic.
       </p>
-      <Link href="/contact" className="inline-flex min-h-10 items-center rounded-full px-3.5 text-sm font-semibold text-(--blue) hover:bg-(--control-surface) motion-safe:transition-colors">
+      <Link href="/contact" className="inline-flex min-h-11 items-center rounded-full px-3.5 text-sm font-semibold text-(--blue) hover:bg-(--control-surface) motion-safe:transition-colors">
         View sample contact details →
       </Link>
     </div>

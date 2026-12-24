@@ -59,7 +59,7 @@ export default function FirstVisitPage() {
                 <div>
                   <h2 className="font-heading text-xl leading-tight font-semibold">{title}</h2>
                   <p className="mt-1.5 text-sm leading-relaxed text-(--muted) sm:text-base">{copy}</p>
-                  <Link className={interiorLink} href={href}>{link} <ArrowRight size={16} aria-hidden="true" /></Link>
+                  <Link className={`${interiorLink} mt-1`} href={href}>{link} <ArrowRight size={16} aria-hidden="true" /></Link>
                 </div>
               </li>
             ))}

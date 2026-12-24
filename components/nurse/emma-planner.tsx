@@ -30,7 +30,7 @@ export function EmmaPlanner({ service = "general" }: { service?: string }) {
         <div>
           <label htmlFor={id + "-care"} className="block text-base font-semibold">What would you like to talk about?</label>
           <select id={id + "-care"} value={care} onChange={event => setCare(event.target.value)}
-            className="my-2 min-h-12 w-full rounded-xl border border-(--rule) bg-(--surface) px-3 text-base">
+            className="field-control my-2 text-base">
             {services.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
           </select>
         </div>

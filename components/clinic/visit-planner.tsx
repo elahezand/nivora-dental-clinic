@@ -61,7 +61,7 @@ type PlannerProps = {
   options: { id: string; name: string; previousName?: string }[];
 };
 
-const selectStyle = "mt-2 block min-h-12 w-full rounded-xl border border-(--rule) bg-(--surface) px-3 font-normal";
+const selectStyle = "field-control";
 
 export function VisitPlanner(props: PlannerProps) {
   const { visit, ready, error, save } = useDemoVisit();
@@ -117,26 +117,26 @@ function VisitForm({ options, initialDoctor, initialService, suggestedDay, sugge
         <summary className="cursor-pointer font-semibold">Current demo visit</summary>
         <Summary visit={visit} />
       </details>}
-      <label className="font-semibold">Type of care
+      <label className="font-semibold"><span className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 1</span>Type of care
         <select required className={selectStyle} name="service" value={service} onChange={e => setService(e.target.value)}>
           <option value="">Choose a service</option>
           {options.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
         </select>
       </label>
-      <label className="font-semibold">Dentist
+      <label className="font-semibold"><span className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 2</span>Dentist
         <select required className={selectStyle} name="doctor" value={doctor} onChange={e => setDoctor(e.target.value)}>
           <option value="">Choose a dentist</option>
           {sampleDoctors.map(({ name, role }) => <option key={name} value={name}>{name} &middot; {role}</option>)}
         </select>
       </label>
-      <label className="font-semibold">Visit date
+      <label className="font-semibold"><span className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 3</span>Visit date
         <select required className={selectStyle} name="day" value={day} onChange={e => setDay(e.target.value)}>
           <option value="">Choose a weekday</option>
           {days.map(date => <option key={date}>{date}</option>)}
         </select>
       </label>
       <fieldset className="min-w-0">
-        <legend className="mb-2 font-semibold">Time at the clinic (ET)</legend>
+        <legend className="mb-2 font-semibold"><span className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 4</span>Time at the clinic (ET)</legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {times.map(slot => <label key={slot} className="relative cursor-pointer">
             <input className="peer sr-only" type="radio" name="time" required value={slot}
@@ -147,6 +147,9 @@ function VisitForm({ options, initialDoctor, initialService, suggestedDay, sugge
           </label>)}
         </div>
       </fieldset>
+      <button className="action-primary w-full md:hidden" disabled={completed < 4}>
+        {visit ? "Replace demo visit" : "Book demo visit"}
+      </button>
     </div>
     <aside className="flex flex-col p-6 text-white [background:var(--home-blue-gradient)] sm:p-9">
       <h2 className="text-2xl font-semibold tracking-tight">Your visit</h2>
@@ -155,7 +158,7 @@ function VisitForm({ options, initialDoctor, initialService, suggestedDay, sugge
         <p className="mb-4 text-sm leading-relaxed text-blue-100">
           {visit ? "Saving replaces your current demo visit in this tab." : "This demo saves your choices in this tab only."}
         </p>
-        <button className="motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 w-full rounded-xl bg-white px-3 py-3 font-bold text-[#102d53] hover:bg-blue-100 focus-visible:outline-white">
+        <button className="motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 hidden w-full rounded-xl bg-white px-3 py-3 font-bold text-[#102d53] hover:bg-blue-100 focus-visible:outline-white md:block">
           {visit ? "Replace demo visit" : "Book demo visit"}
         </button>
         {error && <p role="alert" className="mt-3">{error}</p>}

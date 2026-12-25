@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import localFont from "next/font/local";
 import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ChristmasSnow } from "../components/layout/christmas-snow";
 import { Header } from "../components/layout/header";
 import progressStyles from "../components/layout/scroll-progress.module.css";
 import { Brand, Tooth } from "../components/ui/brand";
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${jakarta.variable} ${fraunces.variable} has-[dialog[open]]:overflow-hidden scroll-pt-(--nav-height) [--nav-height:calc(clamp(76px,5.7vw,94px)_+_1px)] [--scene-height:calc(100dvh_-_var(--nav-height))]`} suppressHydrationWarning>
+  return <html lang="en" data-season="christmas" className={`${jakarta.variable} ${fraunces.variable} has-[dialog[open]]:overflow-hidden scroll-pt-(--nav-height) [--nav-height:calc(clamp(76px,5.7vw,94px)_+_1px)] [--scene-height:calc(100dvh_-_var(--nav-height))]`} suppressHydrationWarning>
     <head>
       <script dangerouslySetInnerHTML={{ __html: `
         try {
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <body id="top" className="m-0 bg-(--page) text-(--ink) font-sans min-h-dvh flex flex-col">
     <a className="fixed top-2 left-2 z-50 rounded-full [transform:translateY(-150%)] py-2.5 px-4.5 bg-(--surface) text-(--ink) shadow-(--shadow-soft) focus:[transform:none]" href="#main">Skip to content</a>
     <Header />
+    <ChristmasSnow />
     <div aria-hidden="true" className={progressStyles.progress}>
       <span className={progressStyles.progressTooth}><Tooth size={15} /></span>
     </div>

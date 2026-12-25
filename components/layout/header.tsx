@@ -7,6 +7,9 @@ import { CalendarDays, CircleUserRound, Menu, X } from "lucide-react";
 import { Brand } from "../ui/brand";
 import { ThemeToggle } from "./theme-toggle";
 
+const headerFrame = `pointer-events-none absolute inset-x-[clamp(8px,2.4vw,36px)] inset-y-1.5 mx-auto
+  max-w-410 rounded-full max-[1152px]:rounded-[20px]`;
+
 const bookingButton = `header-book inline-flex min-h-11 shrink-0 items-center justify-center gap-2
   rounded-full bg-(--button-face) px-4.5 text-sm font-bold text-[#0e294b]
   shadow-[0_6px_16px_-6px_#04112466] hover:bg-[#e0f0ff]
@@ -74,10 +77,8 @@ export function Header() {
     [&_.brand-icon]:w-[clamp(36px,3.35vw,52px)] [&_.brand-tagline]:text-(--muted)
     min-[1152px]:max-[1280px]:[&_.brand-clinic]:hidden max-[581px]:[&_.brand-clinic]:hidden max-[411px]:[&_.brand-icon]:hidden max-[411px]:[&_.brand]:text-base max-[351px]:[&_.brand]:text-[16px] max-[351px]:[&_.brand-icon]:w-7
     max-[351px]:[&_.brand-tagline]:hidden max-[481px]:[&_.brand-tagline]:hidden">
-    <div aria-hidden="true" data-header-shell className="pointer-events-none absolute -z-1 inset-x-[clamp(8px,2.4vw,36px)] inset-y-1.5 mx-auto
-      max-w-410 rounded-full border border-white/20 bg-[#0d2749]/90 backdrop-blur-xl ring-1 ring-white/10 shadow-[0_10px_28px_-8px_#04122666]
-      max-[1152px]:rounded-[20px]" />
-    <div className="max-w-420 min-h-[clamp(76px,5.7vw,94px)] py-2.5 px-[clamp(22px,4vw,64px)] m-auto flex justify-between
+    <div aria-hidden="true" data-header-shell className={`${headerFrame} -z-1 border border-white/20 bg-[#0d2749]/90 backdrop-blur-xl ring-1 ring-white/10 shadow-[0_10px_28px_-8px_#04122666]`} />
+    <div className="relative z-10 max-w-420 min-h-[clamp(76px,5.7vw,94px)] py-2.5 px-[clamp(22px,4vw,64px)] m-auto flex justify-between
       items-center gap-[clamp(12px,1.5vw,25px)] max-[1152px]:gap-3 max-[411px]:gap-1 max-[411px]:px-3.5">
       <Brand showTagline />
       <nav ref={menu} id="primary-nav" data-open={open} className="site-nav max-[1152px]:motion-safe:data-[open=true]:animate-settle

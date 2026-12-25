@@ -1,0 +1,40 @@
+.layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 32;
+  overflow: hidden;
+}
+
+.flakes {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.groundDrift {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(14px, 2.4vh, 22px);
+  color: light-dark(#c5d9e8, #e8f3fb);
+}
+
+.groundDrift svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.groundShade {
+  fill: light-dark(#b7cfe0, #d7e8f4);
+}
+
+@media (max-width: 767px) {
+  .groundDrift { height: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flakes { display: none; }
+}

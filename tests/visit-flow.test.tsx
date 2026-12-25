@@ -53,6 +53,8 @@ test("requires a complete visit and carries the selections into the portal", asy
   assert.match(document.body.textContent!, /Ready to review/);
   await click("Book demo visit");
   assert.equal(document.activeElement?.textContent, "Demo visit saved");
+  assert.match(document.body.textContent!, /Approved/);
+  assert.match(document.body.textContent!, /We're waiting for you/);
   assert.ok(document.querySelector('a[href="/portal"]'));
   await show(<DemoPortal />);
   const summary = [...document.querySelectorAll("dd")].map(item => item.textContent);

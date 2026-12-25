@@ -8,7 +8,7 @@ export const galleryFigure = `motion-safe:[&_.gallery-photo]:transition-transfor
 export const footerColumn = `grid [align-content:start] gap-2.5 [&_p]:font-semibold [&_p]:text-(--blue) [&_p]:mb-1 [&_p]:text-[15px] [&_p]:tracking-[-.01em]
   [&_a]:text-(--muted) [&_a]:motion-safe:transition-colors max-[541px]:[&_a]:py-[5px]`;
 
-export const visitConfirmation = `mx-auto max-w-165 surface-card p-6 sm:p-8
+export const visitConfirmation = `mx-auto max-w-260 surface-card p-6 sm:p-8
   [&_h2]:text-2xl [&_h2]:font-semibold [&_>_svg]:mb-3 [&_>_svg]:text-(--blue)`;
 
 export const sectionHeading = `home-section-heading flex flex-col items-center gap-3 mb-[clamp(20px,3dvh,36px)] text-center

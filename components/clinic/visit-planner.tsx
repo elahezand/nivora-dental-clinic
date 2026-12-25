@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CalendarDays, Clock, Stethoscope, UserRound, CheckCircle2 } from "lucide-react";
 import { sampleDoctors } from "./doctors";
+import { EmmaApproval } from "./emma-approval";
 import { readVisit, times, upcomingDays, type Visit } from "./visit";
 
 const key = "nivora.demo.visit";
@@ -68,14 +69,18 @@ export function VisitPlanner(props: PlannerProps) {
   const [confirmed, setConfirmed] = useState(false);
   const confirmation = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (confirmed) confirmation.current?.focus();
+    if (!confirmed) return;
+    confirmation.current?.focus();
+    confirmation.current?.scrollIntoView?.({ block: "start", behavior: "smooth" });
   }, [confirmed]);
   if (!ready) return <div role="status" className="mx-auto grid min-h-96 max-w-260 place-items-center surface-card text-(--muted)">Loading visit options…</div>;
   if (confirmed && visit) return <div className={visitConfirmation} role="status">
     <CheckCircle2 className="motion-safe:animate-confirm" aria-hidden="true" size={32} />
-    <h2 ref={confirmation} tabIndex={-1}>Demo visit saved</h2>
+    <h2 ref={confirmation} tabIndex={-1} className="scroll-mt-[calc(var(--nav-height)+1rem)]">Demo visit saved</h2>
     <p className="mt-2 text-(--muted)">No real appointment was booked. You can edit this demo in the portal until you close this tab.</p>
-    <Summary visit={visit} />
+    <div className="my-6">
+      <EmmaApproval visit={visit} />
+    </div>
     <Link className="action-primary" href="/portal">Manage visit in patient portal &rarr;</Link>
   </div>;
   return <VisitForm {...props} visit={visit} error={error} onSave={next => setConfirmed(save(next))} />;

@@ -21,6 +21,7 @@ export function HomeMotion() {
   usePageTurns();
   useEffect(() => {
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
+    const compactViewport = matchMedia("(max-width: 767px)");
     const sections = document.querySelectorAll(".home-overview > section");
     const loops = document.querySelectorAll<HTMLElement>(
       ".home-implant, .home-kids, .home-consultation, .home-faq"
@@ -52,7 +53,8 @@ export function HomeMotion() {
 
     function setup() {
       reset();
-      if (preference.matches) return;
+      // Mobile sheets turn as whole pages; keep their content visible during the fold.
+      if (preference.matches || compactViewport.matches) return;
       sections.forEach(section => {
         groups.forEach(selector => {
           section.querySelectorAll<HTMLElement>(selector).forEach((item, index) => {
@@ -67,11 +69,13 @@ export function HomeMotion() {
 
     setup();
     preference.addEventListener("change", setup);
+    compactViewport.addEventListener("change", setup);
     return () => {
       reset();
       visibility.disconnect();
       loops.forEach(section => section.removeAttribute("data-offscreen"));
       preference.removeEventListener("change", setup);
+      compactViewport.removeEventListener("change", setup);
     };
   }, []);
 

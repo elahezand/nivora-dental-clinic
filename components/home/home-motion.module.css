@@ -26,6 +26,13 @@
     translate: var(--enter-x) var(--enter-y);
     scale: var(--enter-scale);
   }
+  html[data-mobile-pages] .motion [data-reveal],
+  html[data-mobile-pages] .motion [data-reveal="waiting"]:not(:focus-within) {
+    opacity: 1;
+    translate: none;
+    scale: 1;
+    transition: none;
+  }
   .motion [data-reveal]:focus-within { transition-delay: 0s; transition-duration: 0s; }
   .motion :global(.service-options) li[data-reveal] {
     --enter-scale: .88;

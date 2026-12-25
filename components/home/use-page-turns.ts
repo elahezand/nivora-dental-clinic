@@ -54,6 +54,7 @@ export function usePageTurns() {
     let wheelDistance = 0;
     let wheelTurned = false;
     let nativeTouchScroll = false;
+    let settleFrame = 0;
 
     function turn(direction: number, mode: "preview" | "drag" | "animate" = "animate", nativeInterior = false) {
       const mobilePage = root.hasAttribute("data-mobile-pages");
@@ -95,9 +96,10 @@ export function usePageTurns() {
         }
         return true;
       }
-      // Always advance one complete section per gesture on mobile (never turn the same section twice).
-      const innerRemaining = 0;
-      const continued = false;
+      const innerRemaining = direction > 0
+        ? currentPage.scrollHeight - currentPage.clientHeight - currentPage.scrollTop
+        : currentPage.scrollTop;
+      const continued = mobilePage && innerRemaining > 2 && currentPage !== pages[0];
       const remaining = direction > 0 ? bounds.bottom - innerHeight : top - bounds.top;
       const leavingFooter = direction < 0 && !nativeInterior && pages[current].classList.contains("footer-page");
       if (!mobilePage && !returningHome && !leavingFooter && remaining > 2 && bounds.height > innerHeight - top + 2) {
@@ -157,7 +159,10 @@ export function usePageTurns() {
       const previousTop = copy ? top : bounds.top;
       previous.style.zIndex = "10";
       previous.style.willChange = "clip-path, translate";
-      if (mobilePage) next.scrollTop = 0;
+      if (mobilePage && !continued) next.scrollTop = 0;
+      next.querySelectorAll<HTMLElement>("[data-reveal]").forEach(item => {
+        item.dataset.reveal = "shown";
+      });
       next.setAttribute("data-page-entering", "");
       positionPage(true);
       if (!continued) previous.style.translate = `0 ${scrollY - start}px`;
@@ -358,7 +363,7 @@ export function usePageTurns() {
         nativeTouchScroll = false;
         return;
       }
-      if (!motion.matches || !header || finish || touch ||
+      if ((!motion.matches && !root.hasAttribute("data-mobile-pages")) || !header || finish || touch ||
           document.querySelector('dialog[open], .site-nav[data-open="true"]')) return;
       const top = header.getBoundingClientRect().bottom;
       let closest: { page: HTMLElement; rect: DOMRect; visible: number } | undefined;
@@ -378,11 +383,20 @@ export function usePageTurns() {
       if (Math.abs(offset) > 2) window.scrollBy({ top: offset, behavior: "instant" });
     }
 
+    function queueSettle() {
+      if (settleFrame) return;
+      settleFrame = requestAnimationFrame(() => {
+        settleFrame = 0;
+        settleScroll();
+      });
+    }
+
     syncMode();
     const initialAnchor = requestAnimationFrame(alignMobileAnchor);
     motion.addEventListener("change", syncMode);
     compactViewport.addEventListener("change", syncMode);
     window.addEventListener("scrollend", settleScroll);
+    window.addEventListener("scroll", queueSettle, { passive: true });
     window.addEventListener("hashchange", alignMobileAnchor);
     window.addEventListener("touchstart", startTouch, { passive: true });
     window.addEventListener("touchmove", moveTouch, { passive: false });
@@ -401,8 +415,10 @@ export function usePageTurns() {
       motion.removeEventListener("change", syncMode);
       compactViewport.removeEventListener("change", syncMode);
       window.removeEventListener("scrollend", settleScroll);
+      window.removeEventListener("scroll", queueSettle);
       window.removeEventListener("hashchange", alignMobileAnchor);
       cancelAnimationFrame(initialAnchor);
+      cancelAnimationFrame(settleFrame);
       stopMotion();
       window.removeEventListener("touchend", endTouch);
       window.removeEventListener("touchcancel", cancelGesture);

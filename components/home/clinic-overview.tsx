@@ -2,10 +2,11 @@ import { ImplantExplorer } from "./implant-explorer";
 import { contactLink, headingLabel, interiorLink, planLink, sectionBase, sectionHeading } from "../ui/classes";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ClipboardList, Images, Info, MapPin, MessagesSquare, Plus, ScanLine, Stethoscope } from "lucide-react";
+import { ArrowRight, ClipboardList, Images, MapPin, MessagesSquare, Plus } from "lucide-react";
 import { clinicRooms } from "../clinic/gallery";
 import { DentistSlider } from "./dentist-slider";
 import { DentalScanner } from "./dental-scanner";
+import { FaqList } from "./faq-list";
 import { DentureShowcase } from "./denture-showcase";
 import { ServiceExplorer } from "./service-explorer";
 import { VisitJourney } from "./visit-journey";
@@ -19,16 +20,16 @@ const visitSteps = [
 ];
 
 const galleryActions = [
-  { href: "/gallery", label: "View gallery", icon: Images },
-  { href: `/gallery#${clinicRooms[0].id}`, label: clinicRooms[0].title, icon: Stethoscope },
-  { href: `/gallery#${clinicRooms[1].id}`, label: clinicRooms[1].title, icon: ScanLine },
-  { href: "/about", label: "About the clinic", icon: Info },
+  { href: "/gallery", label: "View gallery" },
+  { href: `/gallery#${clinicRooms[0].id}`, label: clinicRooms[0].title },
+  { href: `/gallery#${clinicRooms[1].id}`, label: clinicRooms[1].title },
+  { href: "/about", label: "About the clinic" },
 ];
 
 export function ClinicOverview() {
   return <div className="home-overview relative z-2 isolate grid grid-cols-[minmax(0,1fr)] gap-(--slide-gap) pt-[clamp(18px,2vw,28px)] pb-(--slide-gap)
-    [--slide-gap:clamp(14px,1.6vw,22px)] book:min-[900px]:[--slide-gap:0px] [--section-inset:clamp(16px,2.4dvh,32px)] [&>section]:overflow-clip
-    book:[&>section]:min-h-[var(--scene-height)] book:min-[900px]:[&>section:not(#care,#veneers)]:h-[var(--scene-height)] book:[&>section]:relative">
+    [--slide-gap:clamp(14px,1.6vw,22px)] max-[767px]:[--slide-gap:0px] book:min-[900px]:[--slide-gap:0px] [--section-inset:clamp(16px,2.4dvh,32px)] [&>section]:overflow-clip
+    book:[&>section:not(.home-gallery)]:min-h-[var(--scene-height)] book:min-[900px]:[&>section:not(#care,#veneers,.home-gallery)]:h-[var(--scene-height)] book:[&>section]:relative">
     <section id="care" className={`${sectionBase} book:min-h-[var(--scene-height)] book:grid book:items-center relative py-[clamp(20px,3dvh,44px)] px-[max(2%,calc((100%_-_1440px)_/_2))]
       bg-(--section-base) text-(--section-ink) [--muted:var(--section-muted)]`} aria-labelledby="home-services-title">
       <ServiceExplorer />
@@ -51,33 +52,31 @@ export function ClinicOverview() {
       </div>
     </section>
 
-    <section className={`${sectionBase} relative isolate grid min-h-[68svh] grid-rows-[auto_1fr_auto] overflow-hidden bg-[#0b1f38] p-0 text-white`} aria-labelledby="home-gallery-title">
-      <div className="home-gallery-image absolute inset-0 -z-2">
-        <div data-room={clinicRooms[0].id} className="photo-lamps relative h-full w-full">
-          <Image src={clinicRooms[0].src} alt={clinicRooms[0].alt} fill sizes="100vw" className="object-cover object-center" />
-        </div>
-      </div>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-1 [background:linear-gradient(to_bottom,#07182db8_0%,transparent_34%,transparent_58%,#07182dc9_100%)]" />
-      <header className={`${sectionHeading} relative z-1 m-0! px-[5%] pt-[clamp(24px,4dvh,48px)] [--blue:#9ed0ff] [&_h2]:text-white [&_p]:text-white/90 [text-shadow:0_2px_12px_#061426b3]`}>
+    <section className={`${sectionBase} home-gallery grid content-center gap-[clamp(16px,2.6dvh,28px)]
+      bg-(--section-base) px-[5%] py-[clamp(22px,3.4dvh,44px)] text-(--section-ink)`} aria-labelledby="home-gallery-title">
+      <header className={sectionHeading}>
         <div className={headingLabel}>
           <h2 id="home-gallery-title"><span>Inside Nivora</span></h2>
           <p>Take a look around before you visit.</p>
         </div>
       </header>
-      <div aria-hidden="true" />
-      <div className="relative z-1 px-[4%] pb-[clamp(18px,3.2dvh,36px)]">
-        <nav className="home-gallery-links mx-auto grid w-fit max-w-full grid-cols-2 gap-1.5 rounded-[22px] border border-white/30 bg-[#0d2749]/65 p-1.5 text-sm text-white shadow-[0_14px_34px_-10px_#04122699] backdrop-blur-xl
-          sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:rounded-full sm:p-2"
-          aria-label="Explore the clinic">
-          {galleryActions.map(({ href, label, icon: Icon }, index) => <Link key={href} href={href}
-            className={`flex min-h-11 items-center justify-center gap-2 rounded-full px-3.5 py-2 leading-tight whitespace-nowrap motion-safe:transition-colors
-              ${index ? "text-white/90 hover:bg-white/15 hover:text-white" : "bg-white font-semibold text-[#0e294b] hover:bg-[#e5f2ff]"}`}>
-            <Icon size={16} aria-hidden="true" className="shrink-0" />
-            <span>{label}</span>
-            {index === 0 && <ArrowRight size={15} aria-hidden="true" className="shrink-0" />}
-          </Link>)}
-        </nav>
+      <div className="home-gallery-image mx-auto w-full max-w-250 overflow-hidden rounded-[var(--card-radius)] border border-(--rule) bg-(--surface-tint) shadow-(--shadow-soft)">
+        <div className="photo-lamps relative aspect-[16/8] max-h-[min(46dvh,420px)] w-full max-[767px]:aspect-[4/3] max-[767px]:max-h-[34dvh]">
+          <Image src="/images/clinic/waiting-lounge-photoreal.webp" alt="Waiting lounge with a cream sofa looking into the glass treatment room" fill sizes="(max-width: 1100px) 90vw, 1000px" className="object-cover object-center" />
+        </div>
       </div>
+      <nav className="home-gallery-links mx-auto flex w-full max-w-250 flex-wrap items-center justify-center gap-x-5 gap-y-2"
+        aria-label="Explore the clinic">
+        {galleryActions.map(({ href, label }, index) => <Link key={href} href={href}
+          className={`inline-flex min-h-11 items-center gap-2 leading-tight whitespace-nowrap motion-safe:transition-colors
+            ${index
+              ? "text-[15px] font-medium text-(--blue) hover:underline"
+              : `${planLink}`}`}>
+          {index === 0 && <Images size={16} aria-hidden="true" className="shrink-0" />}
+          <span>{label}</span>
+          {index === 0 && <ArrowRight size={15} aria-hidden="true" className="shrink-0" />}
+        </Link>)}
+      </nav>
     </section>
 
     <section className={`${sectionBase} home-implant grid items-center bg-(--section-base) py-6`} aria-labelledby="implant-title">
@@ -308,7 +307,7 @@ export function ClinicOverview() {
         <DentalScanner />
         <Link className={contactLink} href="/contact">Contact us <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
-      <div className="home-faq-list grid gap-2.5">
+      <FaqList>
         <details>
           <summary>Can I book online? <Plus size={18} aria-hidden="true" /></summary>
           <p>You can <Link href="/book">try a demo booking</Link> with a sample dentist. This saves a visit in this tab only and does not reserve a real appointment.</p>
@@ -325,7 +324,7 @@ export function ClinicOverview() {
           <summary>Can I access appointments or records online? <Plus size={18} aria-hidden="true" /></summary>
           <p>In the <Link href="/portal">patient portal</Link> you can manage a demo visit and see a sample history. Real patient records are not connected.</p>
         </details>
-      </div>
+      </FaqList>
     </section>
 
   </div>;

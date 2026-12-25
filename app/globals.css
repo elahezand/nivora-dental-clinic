@@ -8,22 +8,50 @@ html[data-mobile-pages] {
   overflow-y: hidden;
   overscroll-behavior-y: none;
   touch-action: pan-x pinch-zoom;
+  scroll-behavior: auto;
 }
 
-html[data-mobile-pages] :is(.home-overview > section, .footer-page) {
+html[data-mobile-pages] :is(.hero, .home-overview > section, .footer-page) {
   height: var(--scene-height);
   min-height: 0;
   overflow: hidden;
 }
 
-/* Keep every section fitting cleanly on a single mobile sheet without internal scroll. */
+html[data-mobile-pages] .home-overview {
+  gap: 0;
+}
+
 html[data-mobile-pages] .home-overview > section {
-  align-content: center;
-  padding-block: clamp(12px, 2.2dvh, 22px) !important;
+  align-content: safe center;
+  padding-block: 0 clamp(12px, 2.2dvh, 22px) !important;
+}
+
+html[data-mobile-pages] .home-section-heading,
+html[data-mobile-pages] .home-implant h2 {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--section-base);
+  box-shadow: 0 -8px 0 var(--section-base);
 }
 
 html[data-mobile-pages] .home-section-heading {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
   margin-bottom: clamp(10px, 1.8dvh, 18px) !important;
+  padding: 8px 5% 12px;
+  box-sizing: border-box;
+}
+
+html[data-mobile-pages] .home-implant {
+  padding-top: 0 !important;
+}
+
+html[data-mobile-pages] .home-implant h2 {
+  width: 100%;
+  padding: 8px 5% 10px;
+  box-sizing: border-box;
 }
 
 html[data-mobile-pages] .home-section-heading h2 {
@@ -48,6 +76,7 @@ html[data-mobile-pages] .service-options a {
 }
 
 html[data-mobile-pages] .home-doctors .doctor-stage {
+  min-height: 0 !important;
   padding-block: 8px !important;
 }
 
@@ -75,13 +104,55 @@ html[data-mobile-pages] .denture-comparison img {
   max-width: 165px !important;
 }
 
+html[data-mobile-pages] #veneers .home-section-heading {
+  margin-bottom: 8px !important;
+  padding-bottom: 8px !important;
+}
+
+html[data-mobile-pages] #veneers > div {
+  gap: 8px !important;
+}
+
+html[data-mobile-pages] #veneers > div > div {
+  gap: 6px !important;
+}
+
 html[data-mobile-pages] #veneers figure img {
-  max-height: 22dvh;
+  max-height: min(17dvh, 128px);
   object-fit: cover;
 }
 
-html[data-mobile-pages] #veneers .surface-card.p-5 {
-  padding: 12px !important;
+html[data-mobile-pages] #veneers figure [class*="grid-cols-2"] span {
+  padding-block: 5px !important;
+  font-size: 11px !important;
+}
+
+html[data-mobile-pages] #veneers figure figcaption {
+  padding: 5px 8px !important;
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+}
+
+html[data-mobile-pages] #veneers > div > div .surface-card {
+  padding: 10px !important;
+}
+
+html[data-mobile-pages] #veneers h3 {
+  font-size: 15px !important;
+  line-height: 1.25 !important;
+}
+
+html[data-mobile-pages] #veneers > div > div .surface-card p {
+  margin-top: 4px !important;
+  font-size: 12.5px !important;
+  line-height: 1.35 !important;
+}
+
+html[data-mobile-pages] #veneers .action-primary {
+  margin-top: 2px !important;
+  min-height: 40px !important;
+  padding-block: 8px !important;
+  font-size: 13px !important;
 }
 
 html[data-mobile-pages] .home-consultation .consultation-copy {
@@ -101,6 +172,61 @@ html[data-mobile-pages] .home-faq summary {
   min-height: 44px !important;
   padding-block: 8px !important;
   font-size: 14px !important;
+}
+
+@media (max-height: 700px) {
+  html[data-mobile-pages] .home-overview > section {
+    padding-block: 0 10px !important;
+  }
+
+  html[data-mobile-pages] .service-options {
+    margin-top: 8px !important;
+    gap: 6px !important;
+  }
+
+  html[data-mobile-pages] .service-options a {
+    padding: 8px 4px !important;
+    gap: 4px !important;
+  }
+
+  html[data-mobile-pages] .service-art {
+    width: 48px !important;
+  }
+
+  html[data-mobile-pages] .dentist-portrait {
+    max-width: min(46vw, 148px) !important;
+    margin-bottom: 6px !important;
+  }
+
+  html[data-mobile-pages] .dentist-copy p {
+    margin-block: 4px 8px !important;
+  }
+
+  html[data-mobile-pages] #veneers .home-section-heading {
+    margin-bottom: 6px !important;
+    padding-bottom: 6px !important;
+  }
+
+  html[data-mobile-pages] #veneers figure img {
+    max-height: min(13dvh, 96px);
+  }
+
+  html[data-mobile-pages] #veneers > div {
+    gap: 6px !important;
+  }
+
+  html[data-mobile-pages] #veneers > div > div {
+    gap: 5px !important;
+  }
+
+  html[data-mobile-pages] #veneers > div > div .surface-card {
+    padding: 8px !important;
+  }
+
+  html[data-mobile-pages] #veneers > div > div .surface-card p {
+    margin-top: 3px !important;
+    font-size: 12px !important;
+  }
 }
 
 @media (width < 768px) {
@@ -357,3 +483,4 @@ html[data-mobile-pages] .home-faq summary {
   from { opacity: 0; transform: translateX(-10px); }
   to { opacity: 1; transform: translateX(0); }
 }
+

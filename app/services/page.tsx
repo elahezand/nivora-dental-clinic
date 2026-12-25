@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Interior } from "../../components/layout/interior";
 import { services } from "../../components/clinic/services";
+import { EmmaIntro } from "../../components/nurse/emma-intro";
 
 export const metadata: Metadata = { title: "Dental Services" };
 
 export default function ServicesPage() {
   return <Interior layout="split" title="Dental services"
     description="What’s on your mind? Pick a service to start your demo visit."
-    visual={<div className="relative mt-6 aspect-[3/1] w-full surface-card overflow-hidden [container-type:size] lg:aspect-[4/3] lg:max-h-[42dvh]">
-      <div data-room="treatment-room" className="photo-lamps absolute top-1/2 left-1/2 w-[max(100cqw,150cqh)] -translate-1/2 aspect-[3/2]">
-        <Image src="/images/clinic/treatment-room-photoreal.webp" alt="Dental chair in the treatment room"
-          fill sizes="(min-width: 1024px) 36vw, 92vw" />
-      </div>
+    visual={<div className="mt-6">
+      <EmmaIntro label="Emma introduces dental services" message="I’m Emma. Pick a service that matches what you’d like to discuss, and we can start a demo visit together." />
     </div>}>
     <ul className="motion-safe:[&_li]:animate-rise motion-safe:[&_li:nth-child(2)]:[animation-delay:60ms]
       motion-safe:[&_li:nth-child(3)]:[animation-delay:120ms] motion-safe:[&_li:nth-child(n+4)]:[animation-delay:180ms]

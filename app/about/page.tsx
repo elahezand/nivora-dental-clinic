@@ -1,9 +1,9 @@
 import { interiorLink } from "../../components/ui/classes";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Images, Stethoscope, UserRound } from "lucide-react";
 import { Interior } from "../../components/layout/interior";
+import { EmmaIntro } from "../../components/nurse/emma-intro";
 
 export const metadata: Metadata = { title: "About Nivora" };
 
@@ -33,7 +33,10 @@ const topics = [
 
 export default function AboutPage() {
   return <Interior title="About Nivora Dental Clinic" description="Meet the people behind Nivora and see where your first visit begins.">
-    <div className="grid items-start gap-8 lg:grid-cols-[1.35fr_0.85fr] lg:gap-12">
+    <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.35fr] lg:gap-12">
+      <div className="lg:sticky lg:top-[calc(var(--nav-height)+2rem)]">
+        <EmmaIntro label="Emma introduces Nivora Dental Clinic" message="Emma can help you compare services, dentists and sample visit times." />
+      </div>
       <ul className="grid gap-4">
         {topics.map(({ title, copy, href, label, icon: Icon }) => (
           <li key={title} className="surface-card p-5 sm:p-6">
@@ -53,13 +56,6 @@ export default function AboutPage() {
           <Link className={interiorLink} href="/first-visit">First visit guide <ArrowRight size={16} aria-hidden="true" /></Link>
         </li>
       </ul>
-      <figure className="overflow-hidden border border-(--rule) rounded-[var(--card-radius)] bg-(--surface-tint) [&_img]:block
-        [&_img]:w-full [&_img]:h-auto [&_figcaption]:py-3.5 [&_figcaption]:px-5 [&_figcaption]:text-(--muted)
-        [&_figcaption]:bg-(--surface) grid [place-items:end_center] pt-4.5 lg:sticky lg:top-[calc(var(--nav-height)+2rem)]
-        [background:radial-gradient(ellipse_at_top,var(--surface),var(--surface-tint))] [&_img]:max-w-57.5">
-        <Image src="/images/nurse/emma.webp" width={882} height={1285} sizes="230px" alt="Emma, Nivora’s illustrated virtual guide" />
-        <figcaption>Emma can help you compare services, dentists and sample visit times.</figcaption>
-      </figure>
     </div>
   </Interior>;
 }

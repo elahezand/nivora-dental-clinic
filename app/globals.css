@@ -402,7 +402,7 @@ html[data-mobile-pages] .home-faq summary {
       radial-gradient(ellipse 3.3% 8% at 34.38% 26.38%, #fff8df 7%, #ffcf87a0 20%, #ffb66626 53%, transparent 100%);
   }
 
-  main :where(img:not(.clinic-image, .emma-portrait img, .emma-approval img)) {
+  main :where(img:not(.clinic-image, .emma-portrait img, .emma-approval img, .emma-intro-portrait img)) {
     filter: brightness(var(--site-image-brightness));
   }
 
@@ -683,5 +683,89 @@ html[data-mobile-pages] .home-faq summary {
 
 :root[data-theme="dark"] .emma-approval-caret {
   background: #9ed0ff;
+}
+
+.emma-intro {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+
+.emma-intro-portrait {
+  margin: 0;
+  overflow: hidden;
+  width: 88px;
+  height: 124px;
+}
+
+.emma-intro-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 8%;
+}
+
+@media (min-width: 1024px) {
+  .emma-intro {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 16px;
+  }
+
+  .emma-intro-portrait {
+    width: min(100%, 240px);
+    height: 320px;
+  }
+
+  .emma-intro-portrait img {
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  .emma-intro-bubble {
+    width: 100%;
+    padding: 18px 20px 19px;
+  }
+
+  .emma-intro-bubble p:last-child {
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+}
+
+.emma-intro-bubble {
+  padding: 14px 16px 15px;
+  border: 1px solid var(--bubble-border);
+  border-radius: 22px 22px 22px 8px;
+  background: linear-gradient(145deg, var(--bubble-face), var(--bubble-edge));
+  box-shadow: var(--shadow-soft);
+}
+
+.emma-intro-name {
+  margin: 0 0 4px;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.emma-intro-bubble p:last-child {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .emma-intro-portrait {
+    animation: emma-arrive 0.65s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+
+  .emma-intro-bubble {
+    animation: settle 0.4s 0.18s ease-out both;
+  }
 }
 

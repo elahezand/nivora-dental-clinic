@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import type { Visit } from "./visit";
 
-const approved = "Approved";
-const waiting = "We're waiting for you";
+const status = "Sample visit saved";
+const nextStep = "Manage it in the portal";
 
 function prefersReducedMotion() {
   return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,9 +39,9 @@ function useTyped(text: string, active: boolean, delay: number) {
 
 export function EmmaApproval({ visit }: { visit: Visit }) {
   const [animate, setAnimate] = useState(false);
-  const approvedText = useTyped(approved, animate, 780);
-  const waitingText = useTyped(waiting, animate, 780 + approved.length * 46 + 220);
-  const writingDone = approvedText === approved && waitingText === waiting;
+  const statusText = useTyped(status, animate, 780);
+  const nextStepText = useTyped(nextStep, animate, 780 + status.length * 46 + 220);
+  const writingDone = statusText === status && nextStepText === nextStep;
 
   useEffect(() => {
     setAnimate(!prefersReducedMotion());
@@ -57,14 +57,14 @@ export function EmmaApproval({ visit }: { visit: Visit }) {
         <div className="emma-approval-screen">
           <p className="emma-approval-kicker">Nivora Dental Clinic</p>
           <p className="emma-approval-line" aria-hidden="true">
-            {approvedText}
-            {animate && approvedText !== approved && <span className="emma-approval-caret" />}
+            {statusText}
+            {animate && statusText !== status && <span className="emma-approval-caret" />}
           </p>
           <p className="emma-approval-wait" aria-hidden="true">
-            {waitingText}
-            {animate && approvedText === approved && waitingText !== waiting && <span className="emma-approval-caret" />}
+            {nextStepText}
+            {animate && statusText === status && nextStepText !== nextStep && <span className="emma-approval-caret" />}
           </p>
-          <p className="sr-only">Approved. We're waiting for you.</p>
+          <p className="sr-only">{status}. {nextStep}.</p>
           {writingDone && <dl className="emma-approval-details">
             <div><dt>Service</dt><dd>{visit.service}</dd></div>
             <div><dt>Dentist</dt><dd>{visit.doctor}</dd></div>

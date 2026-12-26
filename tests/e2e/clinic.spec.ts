@@ -65,7 +65,7 @@ for (const scheme of ["light", "dark"] as const) {
         const header = page.locator(".site-header");
         await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
         expect((await page.locator(".hero-backdrop").boundingBox())?.y).toBeLessThanOrEqual(1);
-        await page.evaluate(() => window.scrollTo(0, 160));
+        await page.keyboard.press("PageDown");
         const pageColor = await page.locator("body").evaluate(el => getComputedStyle(el).backgroundColor);
         await expect(header).toHaveCSS("background-color", pageColor);
       }
@@ -339,6 +339,11 @@ test("mobile sections fill the screen and longer content turns within its sectio
   await expect(implant).toHaveCSS("overflow-y", "hidden");
   await expect(implant.locator("svg").first().locator("..")).toHaveCSS("background-image", /48% 49%/);
   await implant.evaluate(el => {
+    // Keep the overflow branch covered even when the real implant layout fits on one page.
+    const continuation = document.createElement("div");
+    continuation.setAttribute("aria-hidden", "true");
+    continuation.style.minHeight = "160px";
+    el.firstElementChild!.append(continuation);
     const headerBottom = document.querySelector(".site-header")!.getBoundingClientRect().bottom;
     window.scrollBy({ top: el.getBoundingClientRect().top - headerBottom, behavior: "instant" });
     el.scrollTop = 0;
@@ -406,9 +411,10 @@ test("the children's teeth animate automatically and booking stays reachable", a
   if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
   await page.goto("/#kids");
   const section = page.getByRole("region", { name: "Children’s dentistry" });
+  await section.scrollIntoViewIfNeeded();
   const heading = section.getByRole("heading", { name: "Children’s dentistry" });
-  const marks = await heading.evaluate(el => ["::before", "::after"].map(pseudo => getComputedStyle(el, pseudo).clipPath));
-  expect(marks.every(mark => mark.startsWith("polygon("))).toBe(true);
+  const marks = await heading.evaluate(el => ["::before", "::after"].map(pseudo => getComputedStyle(el, pseudo).maskImage));
+  expect(marks.every(mark => mark.includes("data:image/svg+xml"))).toBe(true);
   const centerOffset = await heading.evaluate(el => {
     const title = el.getBoundingClientRect();
     const container = el.closest("section")!.getBoundingClientRect();

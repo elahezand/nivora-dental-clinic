@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ClipboardList, MapPin } from "lucide-react";
 import { Interior } from "../../components/layout/interior";
-import { interiorLink } from "../../components/ui/classes";
+import { interiorLink, interiorNotice } from "../../components/ui/classes";
 
 export const metadata: Metadata = {
   title: "Your first visit",
@@ -64,7 +64,7 @@ export default function FirstVisitPage() {
               </li>
             ))}
           </ol>
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 rounded-[var(--card-radius)] bg-(--surface-tint) p-4">
+          <div className={`${interiorNotice} mt-4`}>
             <p className="text-sm text-(--muted)">The demo doesn’t reserve a real appointment.</p>
             <Link href="/book" className="action-primary">Book a demo visit <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>

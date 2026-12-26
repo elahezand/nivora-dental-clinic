@@ -122,26 +122,26 @@ function VisitForm({ options, initialDoctor, initialService, suggestedDay, sugge
         <summary className="cursor-pointer font-semibold">Current demo visit</summary>
         <Summary visit={visit} />
       </details>}
-      <label className="font-semibold"><span className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 1</span>Type of care
+      <label className="font-semibold"><span aria-hidden="true" className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 1</span>Type of care
         <select required className={selectStyle} name="service" value={service} onChange={e => setService(e.target.value)}>
           <option value="">Choose a service</option>
           {options.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
         </select>
       </label>
-      <label className="font-semibold"><span className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 2</span>Dentist
+      <label className="font-semibold"><span aria-hidden="true" className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 2</span>Dentist
         <select required className={selectStyle} name="doctor" value={doctor} onChange={e => setDoctor(e.target.value)}>
           <option value="">Choose a dentist</option>
           {sampleDoctors.map(({ name, role }) => <option key={name} value={name}>{name} &middot; {role}</option>)}
         </select>
       </label>
-      <label className="font-semibold"><span className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 3</span>Visit date
+      <label className="font-semibold"><span aria-hidden="true" className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 3</span>Visit date
         <select required className={selectStyle} name="day" value={day} onChange={e => setDay(e.target.value)}>
           <option value="">Choose a weekday</option>
           {days.map(date => <option key={date}>{date}</option>)}
         </select>
       </label>
       <fieldset className="min-w-0">
-        <legend className="mb-2 font-semibold"><span className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 4</span>Time at the clinic (ET)</legend>
+        <legend className="mb-2 font-semibold"><span aria-hidden="true" className="mb-1 block text-xs font-bold tracking-[.12em] text-(--blue) uppercase">Step 4</span>Time at the clinic (ET)</legend>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {times.map(slot => <label key={slot} className="relative cursor-pointer">
             <input className="peer sr-only" type="radio" name="time" required value={slot}

@@ -82,9 +82,17 @@ html[data-mobile-pages] .home-section-heading {
 
 html[data-mobile-pages] .home-implant h2 {
   width: 100%;
-  padding: 0 5% 10px;
+  padding: 0 5% 4px;
   box-sizing: border-box;
 }
+
+html[data-mobile-pages] .home-implant > div { row-gap: 6px; }
+html[data-mobile-pages] .home-implant .implant-model { padding-block: 0; }
+html[data-mobile-pages] .home-implant .implant-model svg { height: clamp(138px, 26svh, 224px); }
+html[data-mobile-pages] .home-implant .implant-detail { margin-top: 8px; padding: 12px; }
+html[data-mobile-pages] .home-implant .implant-detail p { margin-top: 6px; }
+html[data-mobile-pages] .home-implant .implant-detail + div { margin-top: 8px; }
+html[data-mobile-pages] .home-implant .implant-action { padding-inline: 12px; }
 
 html[data-mobile-pages] :is(#hero-title, .home-overview > section h2[id], #home-next-title) {
   font-size: var(--mobile-slide-title) !important;
@@ -133,10 +141,13 @@ html[data-mobile-pages] .dentist-copy p {
   min-height: 0 !important;
 }
 
+html[data-mobile-pages] :is(.comparison-layout, .home-visit > div) {
+  margin-block: 4px 12px !important;
+}
+
 html[data-mobile-pages] .comparison-layout {
   --comparison-media-size: clamp(140px, calc(34svh - 52px), 218px);
   gap: 10px !important;
-  margin-bottom: 12px !important;
 }
 
 html[data-mobile-pages] .comparison-card {
@@ -181,12 +192,12 @@ html[data-mobile-pages] .home-consultation blockquote {
 }
 
 html[data-mobile-pages] .home-visit ol {
-  margin-top: 12px !important;
+  margin-top: 0 !important;
   gap: 12px !important;
 }
 
 html[data-mobile-pages] .home-visit nav {
-  margin-top: 10px;
+  margin-top: 0;
   padding-top: 6px;
 }
 
@@ -272,7 +283,7 @@ html[data-mobile-pages] .home-faq details p {
     max-height: clamp(86px, calc(27svh - 67px), 125px);
   }
 
-  html[data-mobile-pages] .comparison-section .home-section-heading {
+  html[data-mobile-pages] :is(.comparison-section, .home-visit) .home-section-heading {
     margin-bottom: 8px !important;
     padding-bottom: 8px;
   }
@@ -315,7 +326,8 @@ html[data-mobile-pages] .home-faq details p {
   html[data-mobile-pages] .home-faq .faq-intro { margin-bottom: 6px; }
   html[data-mobile-pages] .home-faq summary { padding-block: 4px !important; }
   html[data-mobile-pages] .home-faq details p { padding-bottom: 6px; }
-  html[data-mobile-pages] .denture-comparison { margin-bottom: 6px !important; }
+  html[data-mobile-pages] :is(.comparison-layout, .home-visit > div) { margin-bottom: 6px !important; }
+  html[data-mobile-pages] .denture-comparison > :nth-child(2) { max-width: 124px; }
 }
 
 @media (540px <= width < 768px) and (height <= 480px) {
@@ -330,7 +342,7 @@ html[data-mobile-pages] .home-faq details p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
   }
-  html[data-mobile-pages] .home-implant h2 { grid-column: 2; grid-row: 1; padding-inline: 0; }
+  html[data-mobile-pages] .home-implant h2 { position: static; grid-column: 2; grid-row: 1; padding: 0; margin-bottom: 0; }
   html[data-mobile-pages] .implant-model { grid-column: 1; grid-row: 1 / span 2; }
   html[data-mobile-pages] .home-implant .implant-model svg { height: min(35svh, 165px); }
   html[data-mobile-pages] .home-implant .implant-detail p { line-height: 1.3 !important; }
@@ -353,13 +365,13 @@ html[data-mobile-pages] .home-faq details p {
   }
   html[data-mobile-pages] .comparison-layout > :nth-child(2) { grid-column: 2; grid-row: 1; }
   html[data-mobile-pages] .comparison-card { padding: 8px !important; }
-  html[data-mobile-pages] .comparison-layout { margin-bottom: 4px !important; }
+  html[data-mobile-pages] :is(.comparison-layout, .home-visit > div) { margin-bottom: 4px !important; }
   html[data-mobile-pages] #veneers figure img { max-height: 74px; }
 
-  html[data-mobile-pages] .home-visit ol { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; margin-top: 4px !important; }
+  html[data-mobile-pages] .home-visit ol { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
   html[data-mobile-pages] .home-visit li { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 5px; text-align: center; }
   html[data-mobile-pages] .home-visit li p { margin-top: 2px !important; line-height: 1.3 !important; }
-  html[data-mobile-pages] .home-visit nav { margin-top: 4px; padding-top: 2px; }
+  html[data-mobile-pages] .home-visit nav { padding-top: 2px; }
   html[data-mobile-pages] .home-faq-list { gap: 2px; }
   html[data-mobile-pages] .home-faq .faq-intro { flex-direction: column; align-items: center; margin-bottom: 0; }
   html[data-mobile-pages] :is(.home-visit, .home-faq, .home-kids, .home-consultation, .comparison-section) .home-heading-label p { display: none; }

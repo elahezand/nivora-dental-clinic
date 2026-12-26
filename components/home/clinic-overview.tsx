@@ -270,7 +270,7 @@ export function ClinicOverview() {
     <section className={`${sectionBase} home-visit grid content-center bg-(--section-base) text-(--section-ink)
       [--muted:var(--section-muted)] text-center
       book:min-[900px]:[@media(min-height:680px)]:grid-rows-[auto_minmax(0,1fr)_auto]
-      [html[data-mobile-pages]_&]:grid-rows-[auto_minmax(0,1fr)_auto]
+      [html[data-mobile-pages]_&]:grid-rows-[auto_minmax(min-content,1fr)_auto]
       [&>div]:self-center
       py-[clamp(20px,3.2dvh,48px)] max-[721px]:py-6 px-[5%]`} aria-labelledby="home-visit-title">
       <header className={`${sectionHeadingWithMarks} [html[data-mobile-pages]_&]:static!`}>

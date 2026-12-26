@@ -349,6 +349,45 @@ test("a mobile page turn follows the drag and can be cancelled", async ({ contex
   await touch.detach();
 });
 
+test("one swipe switches between the first visit and questions with an answer open", async ({ page, context, isMobile }) => {
+  test.skip(!isMobile, "Requires a touch viewport");
+  await page.goto("/#home-visit-title");
+  await expect(page.locator("html")).toHaveAttribute("data-mobile-pages", "");
+  const touch = await context.newCDPSession(page);
+  const visit = page.locator(".home-visit");
+  const faq = page.locator(".home-faq");
+  const fold = page.locator("#page-fold");
+  for (const [width, height] of [[393, 742], [320, 568], [360, 705], [667, 375], [640, 360]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => document.fonts.ready);
+    await visit.evaluate(el => window.scrollBy({
+      top: el.getBoundingClientRect().top - document.querySelector(".site-header")!.getBoundingClientRect().bottom,
+      behavior: "instant",
+    }));
+    await expect(visit).toBeInViewport({ ratio: .99 });
+    for (const direction of [1, -1]) {
+      const start = Math.round(height * .65);
+      const point = (y: number) => [{ x: Math.round(width / 2), y }];
+      await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: point(start) });
+      for (const dy of [42, 85]) {
+        await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: point(start - dy * direction) });
+      }
+      await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      await expect(fold).toBeHidden();
+      const destination = direction > 0 ? faq : visit;
+      await expect(destination).toBeInViewport({ ratio: .99 });
+      if (direction > 0) {
+        await faq.locator("summary").first().tap();
+        await expect(faq.locator("details[open]")).toHaveCount(1);
+        await expect.poll(() => faq.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(2);
+        await expect(faq.locator("summary").last()).toBeInViewport({ ratio: .99 });
+      }
+    }
+    await faq.locator("details[open]").evaluate(el => { el.removeAttribute("open"); });
+  }
+  await touch.detach();
+});
+
 test("mobile sections fill the screen and longer content turns within its section", async ({ page, context, isMobile }) => {
   test.skip(!isMobile, "Requires a touch viewport");
   await page.setViewportSize({ width: 320, height: 660 });
@@ -386,19 +425,15 @@ test("mobile sections fill the screen and longer content turns within its sectio
     }
   }
 
-  for (const [direction, title] of [[1, "Abutment"], [1, "Implant body"], [-1, "Abutment"], [1, "Implant body"]] as const) {
-    await dragImplant(direction);
-    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
-    await expect(implant.getByRole("button", { name: title, exact: true })).toHaveAttribute("aria-pressed", "true");
-    expect(await page.evaluate(() => window.scrollY)).toBe(pagePosition);
-    await expect(page.locator("#page-fold")).toBeHidden();
-  }
-
+  const abutment = implant.getByRole("button", { name: "Abutment", exact: true });
+  await abutment.tap();
+  await expect(abutment).toHaveAttribute("aria-pressed", "true");
   await dragImplant(1);
   await expect(page.locator("#page-fold")).toBeVisible();
   await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
   await expect(page.locator("#page-fold")).toBeHidden();
   await expect(implant).toHaveCount(1);
+  await expect(abutment).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => implant.evaluate(el => el.scrollTop)).toBeGreaterThan(40);
   expect(await page.evaluate(() => window.scrollY)).toBe(pagePosition);
 

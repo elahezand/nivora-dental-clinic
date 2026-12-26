@@ -33,6 +33,7 @@ export function usePageTurns() {
     const edge = fold.querySelector("#page-edge");
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
     const compactViewport = window.matchMedia("(max-width: 767px)");
+    const coarsePointer = window.matchMedia("(pointer: coarse)");
     const root = document.documentElement;
     const syncViewport = () => {
       const navHeight = Math.ceil(header.getBoundingClientRect().height);
@@ -82,7 +83,7 @@ export function usePageTurns() {
       if (current < 0) return false;
       const bounds = pages[current].getBoundingClientRect();
       const currentPage = pages[current];
-      const part = !mobilePage || currentPage.scrollTop <= 2
+      const part = !mobilePage && !coarsePointer.matches
         ? currentPage.querySelector<HTMLButtonElement>(`button[data-part-step="${direction}"]:enabled`)
         : null;
       if (part) {

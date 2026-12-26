@@ -185,6 +185,15 @@ html[data-mobile-pages] .home-visit ol {
   gap: 12px !important;
 }
 
+html[data-mobile-pages] .home-visit nav {
+  margin-top: 10px;
+  padding-top: 6px;
+}
+
+html[data-mobile-pages] .home-faq .home-section-heading {
+  position: static;
+}
+
 html[data-mobile-pages] .home-faq summary {
   min-height: 44px !important;
   padding-block: 8px !important;
@@ -192,7 +201,25 @@ html[data-mobile-pages] .home-faq summary {
 }
 
 html[data-mobile-pages] .faq-intro > :first-child {
-  max-width: clamp(88px, 22svh, 180px);
+  max-width: clamp(88px, 19svh, 180px);
+}
+
+html[data-mobile-pages] .home-faq .faq-intro {
+  margin-bottom: 12px;
+  gap: 10px;
+}
+
+html[data-mobile-pages] .home-faq:has(details[open]) .faq-intro > :first-child {
+  max-width: clamp(64px, calc(var(--scene-height) - 590px), 168px);
+}
+
+html[data-mobile-pages] .home-faq details {
+  padding-inline: 12px;
+}
+
+html[data-mobile-pages] .home-faq details p {
+  padding: 0 0 10px;
+  line-height: 1.35 !important;
 }
 
 @media (max-height: 700px) {
@@ -217,15 +244,19 @@ html[data-mobile-pages] .faq-intro > :first-child {
     width: 48px !important;
   }
 
-  html[data-mobile-pages] .faq-intro {
+  html[data-mobile-pages] .home-faq .faq-intro {
     display: flex;
     justify-content: center;
     gap: 12px;
     margin-bottom: 10px;
   }
 
-  html[data-mobile-pages] .faq-intro > :first-child {
+  html[data-mobile-pages] .home-faq .faq-intro > :first-child {
     max-width: 88px;
+  }
+
+  html[data-mobile-pages] .home-faq:has(details[open]) .faq-intro > :first-child {
+    display: none;
   }
 
   html[data-mobile-pages] .dentist-portrait {
@@ -279,12 +310,16 @@ html[data-mobile-pages] .faq-intro > :first-child {
   html[data-mobile-pages] .home-visit ol { gap: 10px !important; }
   html[data-mobile-pages] .home-visit li { grid-template-columns: 38px minmax(0, 1fr); gap: 12px; }
   html[data-mobile-pages] .home-visit li::after { display: none; }
-  html[data-mobile-pages] .home-visit nav { margin-top: 10px; padding-top: 6px; }
   html[data-mobile-pages] .home-faq-list { gap: 5px; }
+  html[data-mobile-pages] .home-faq .home-section-heading { padding-bottom: 4px; margin-bottom: 6px !important; }
+  html[data-mobile-pages] .home-faq .faq-intro { margin-bottom: 6px; }
+  html[data-mobile-pages] .home-faq summary { padding-block: 4px !important; }
+  html[data-mobile-pages] .home-faq details p { padding-bottom: 6px; }
+  html[data-mobile-pages] .denture-comparison { margin-bottom: 6px !important; }
 }
 
 @media (540px <= width < 768px) and (height <= 480px) {
-  html[data-mobile-pages] .home-section-heading { padding-bottom: 2px; margin-bottom: 4px !important; }
+  html[data-mobile-pages] .home-section-heading { position: static; padding-bottom: 2px; margin-bottom: 4px !important; }
   html[data-mobile-pages] .home-heading-label p { margin-top: 3px !important; }
   html[data-mobile-pages] .service-art { width: 30px !important; }
   html[data-mobile-pages] .home-doctors [aria-roledescription="carousel"] { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
@@ -297,11 +332,14 @@ html[data-mobile-pages] .faq-intro > :first-child {
   }
   html[data-mobile-pages] .home-implant h2 { grid-column: 2; grid-row: 1; padding-inline: 0; }
   html[data-mobile-pages] .implant-model { grid-column: 1; grid-row: 1 / span 2; }
-  html[data-mobile-pages] .home-implant .implant-model svg { height: min(46svh, 195px); }
+  html[data-mobile-pages] .home-implant .implant-model svg { height: min(35svh, 165px); }
+  html[data-mobile-pages] .home-implant .implant-detail p { line-height: 1.3 !important; }
+  html[data-mobile-pages] .home-consultation .consultation-copy { padding-bottom: 0 !important; }
+  html[data-mobile-pages] .home-consultation figcaption { margin-block: 8px 12px; }
   html[data-mobile-pages] .home-implant > div { grid-template-columns: minmax(0, .52fr) minmax(0, 1fr); gap: 4px 16px; }
   html[data-mobile-pages] .home-implant .implant-detail { margin-top: 6px; padding: 6px 10px; }
   html[data-mobile-pages] .home-implant .implant-detail p { margin-top: 4px; }
-  html[data-mobile-pages] .home-implant .implant-detail + div { margin-top: 6px; }
+  html[data-mobile-pages] .home-implant .implant-detail + div { margin-top: 2px; }
   html[data-mobile-pages] .home-kids > header { grid-column: 1 / -1; }
   html[data-mobile-pages] .home-kids { row-gap: 2px; }
   html[data-mobile-pages] .home-kids > :nth-child(2) > div > div { height: min(35svh, 145px); }
@@ -320,12 +358,16 @@ html[data-mobile-pages] .faq-intro > :first-child {
 
   html[data-mobile-pages] .home-visit ol { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; margin-top: 4px !important; }
   html[data-mobile-pages] .home-visit li { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 5px; text-align: center; }
-  html[data-mobile-pages] .home-visit li p { margin-top: 2px; }
+  html[data-mobile-pages] .home-visit li p { margin-top: 2px !important; line-height: 1.3 !important; }
   html[data-mobile-pages] .home-visit nav { margin-top: 4px; padding-top: 2px; }
-  html[data-mobile-pages] .home-faq { grid-template-columns: minmax(0, .45fr) minmax(0, 1fr); }
-  html[data-mobile-pages] .home-faq summary { padding-block: 4px !important; }
-  html[data-mobile-pages] .home-faq-list { gap: 3px; }
-  html[data-mobile-pages] .faq-intro { flex-direction: column; align-items: center; margin-bottom: 0; }
+  html[data-mobile-pages] .home-faq-list { gap: 2px; }
+  html[data-mobile-pages] .home-faq .faq-intro { flex-direction: column; align-items: center; margin-bottom: 0; }
+  html[data-mobile-pages] :is(.home-visit, .home-faq, .home-kids, .home-consultation, .comparison-section) .home-heading-label p { display: none; }
+  html[data-mobile-pages] .home-faq { grid-template-columns: minmax(0, .35fr) minmax(0, 1fr); }
+  html[data-mobile-pages] .home-faq:has(details[open]) .faq-intro > :first-child { display: block; }
+  html[data-mobile-pages] .home-faq summary { min-height: 36px !important; padding-block: 2px !important; line-height: 1.2; }
+  html[data-mobile-pages] .home-faq summary svg { padding: 4px; }
+  html[data-mobile-pages] .home-faq details p { font-size: 12px !important; padding-right: 0; }
 }
 
 @media (width < 768px) {
@@ -410,30 +452,8 @@ html[data-mobile-pages] .faq-intro > :first-child {
   }
 }
 
-@media (width >= 900px) and (height >= 680px) and (prefers-reduced-motion: no-preference) {
-  .home-overview > section:not(.home-implant, .home-consultation) {
-    align-content: start;
-  }
-
-  .home-overview #care > div {
-    margin-block: 0;
-  }
-
-  .home-overview .home-doctors {
-    align-content: stretch;
-  }
-
-  .home-overview .doctor-stage {
-    justify-content: flex-start;
-  }
-
-  .home-overview .doctor-stage > div {
-    margin-block: auto;
-  }
-
-  .home-overview .home-kids {
-    grid-template-rows: auto minmax(0, 1fr);
-  }
+@media (width >= 768px) and (height < 680px) {
+  .home-doctors .dentist-copy { padding-bottom: 0; }
 }
 
 @theme inline {

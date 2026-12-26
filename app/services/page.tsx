@@ -11,7 +11,7 @@ export default function ServicesPage() {
   return <Interior layout="split" title="Dental services"
     description="What’s on your mind? Pick a service to start your demo visit."
     visual={<div className="mt-6">
-      <EmmaIntro label="Emma introduces dental services" message="I’m Emma. Pick a service that matches what you’d like to discuss, and we can start a demo visit together." />
+      <EmmaIntro portrait="services" label="Emma introduces dental services" message="I’m Emma. Pick a service that matches what you’d like to discuss, and we can start a demo visit together." />
     </div>}>
     <ul className="motion-safe:[&_li]:animate-rise motion-safe:[&_li:nth-child(2)]:[animation-delay:60ms]
       motion-safe:[&_li:nth-child(3)]:[animation-delay:120ms] motion-safe:[&_li:nth-child(n+4)]:[animation-delay:180ms]

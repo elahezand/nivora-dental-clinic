@@ -30,7 +30,7 @@ function ImplantModel({ step }: { step: number }) {
     return () => observer.disconnect();
   }, []);
   const { marker, lift } = parts[step];
-  return <div className="relative [background:radial-gradient(ellipse_48%_49%_at_50%_50%,light-dark(#dceaf8,#1b3453),light-dark(#ebf3fb,#182b45)_46%,transparent_100%)] px-2 py-1.5
+  return <div className="implant-model relative [background:radial-gradient(ellipse_48%_49%_at_50%_50%,light-dark(#dceaf8,#1b3453),light-dark(#ebf3fb,#182b45)_46%,transparent_100%)] px-2 py-1.5
     md:col-start-1 md:row-span-2 md:row-start-1 md:py-4">
     <svg ref={model} viewBox="106 -28 930 1592" aria-hidden="true"
       className="mx-auto h-[clamp(185px,30svh,260px)] w-full md:h-[min(64dvh,560px)]">
@@ -57,7 +57,7 @@ function ImplantModel({ step }: { step: number }) {
 export function ImplantExplorer() {
   const [step, setStep] = useState(0);
   return <div className="mx-auto grid w-[min(92%,1100px)] items-center gap-y-2.5 md:grid-cols-[1fr_1.08fr] md:gap-x-[6%] md:gap-y-2">
-    <h2 id="implant-title" className="mb-1 text-center text-balance md:col-start-2 md:row-start-1 md:self-end md:text-left">How a dental implant fits together</h2>
+    <h2 id="implant-title" className="mb-1 text-center text-balance text-(--blue) md:col-start-2 md:row-start-1 md:self-end md:text-left">How a dental implant fits together</h2>
     <ImplantModel step={step} />
     <div className="min-w-0 md:col-start-2 md:row-start-2 md:self-start">
       <div className="flex gap-1 rounded-full border border-(--rule) bg-(--surface-soft) p-1.5 shadow-(--shadow-soft) md:mt-5 md:gap-1.5" role="group" aria-label="Implant parts">
@@ -67,7 +67,7 @@ export function ImplantExplorer() {
           {title}
         </button>)}
       </div>
-      <div aria-live="polite" aria-atomic="true" className="mt-3 min-h-0 rounded-[18px] border border-(--rule) bg-(--surface) p-4 shadow-(--shadow-soft) md:mt-5 md:min-h-40 md:rounded-[22px] md:p-7">
+      <div aria-live="polite" aria-atomic="true" className="implant-detail mt-3 min-h-0 rounded-[18px] border border-(--rule) bg-(--surface) p-4 shadow-(--shadow-soft) md:mt-5 md:min-h-40 md:rounded-[22px] md:p-7">
         <div key={step} className="motion-safe:animate-settle">
           <h3 className="flex items-center gap-3">
             <span className="inline-grid size-8 place-items-center rounded-full bg-(--surface-tint) text-sm font-bold text-(--blue)">0{step+1}</span>
@@ -81,7 +81,7 @@ export function ImplantExplorer() {
           <button data-part-step="-1" disabled={step === 0} onClick={() => setStep(step-1)} aria-label="Previous part"><ChevronLeft size={19}/></button>
           <button data-part-step="1" disabled={step === parts.length-1} onClick={() => setStep(step+1)} aria-label="Next part"><ChevronRight size={19}/></button>
         </div>
-        <Link href="/services#implants" className="inline-flex items-center gap-2 rounded-full bg-(--surface-tint) px-5 py-2.5 text-sm font-semibold text-(--blue) motion-safe:transition-all hover:bg-(--home-navy) hover:text-white">Explore implants <ArrowRight size={16} /></Link>
+        <Link href="/services#implants" className="implant-action inline-flex items-center gap-2 rounded-full bg-[light-dark(var(--home-navy),#285782)] px-5 py-2.5 text-sm font-semibold text-white motion-safe:transition-colors hover:bg-[#1a4978]">Explore implants <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
   </div>;

@@ -1,6 +1,6 @@
 .showcase {
   position: relative;
-  width: min(100%, 360px);
+  width: min(100%, 440px);
   aspect-ratio: 1;
   margin-inline: auto;
   display: grid;

@@ -44,15 +44,11 @@
   }
   .motion :global(.home-heading-label)[data-reveal="shown"] h2::before,
   .motion :global(.home-heading-label)[data-reveal="shown"] h2::after {
-    mask-image: linear-gradient(black, black);
-    mask-repeat: no-repeat;
-    animation: pulse-trace .85s .22s ease-out backwards;
+    animation: heading-mark-reveal .6s .16s ease-out backwards;
   }
   .motion [data-page-entering] :global(.home-heading-label) h2::before,
   .motion [data-page-entering] :global(.home-heading-label) h2::after {
-    mask-image: linear-gradient(black, black);
-    mask-size: 0 100%;
-    mask-repeat: no-repeat;
+    clip-path: inset(0 100% 0 0);
     animation: none;
   }
   .motion :global(.home-overview) :is(:global(.home-plan-link), :global(.home-contact-link), :global(.home-gallery-links) a, :global(.dentist-controls) button):not([data-reveal]) {
@@ -90,7 +86,7 @@
 @keyframes nurse-arrival { from { opacity: .35; transform: translateY(14px); } }
 @keyframes greeting { from { opacity: 0; scale: .92; } }
 @keyframes icon-arrival { from { opacity: 0; translate: 0 7px; } }
-@keyframes pulse-trace { from { mask-size: 0% 100%; } to { mask-size: 100% 100%; } }
+@keyframes heading-mark-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 @keyframes clinic-depth {
   from { transform: translateY(-2%) scale(1.055); }
   to { transform: translateY(2%) scale(1.055); }

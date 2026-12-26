@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 function ToothFriends({ id }: { id: string }) {
-  return <svg aria-hidden="true" viewBox="12 4 336 166" className="mx-auto h-full w-full max-w-112 overflow-visible">
+  return <svg aria-hidden="true" viewBox="12 4 336 166" className="mx-auto h-full w-full max-w-112 overflow-visible min-[900px]:max-w-140">
     <defs>
       <linearGradient id={id + "-warm"} x2=".8" y2="1">
         <stop stopColor="#fffdf7" />
@@ -63,8 +63,9 @@ function ToothFriends({ id }: { id: string }) {
 export function ChildrenPractice() {
   const id = useId();
 
-  return <div className="mx-auto w-full max-w-122">
-    <div className="relative isolate grid h-[clamp(185px,49vw,258px)] w-full place-items-center text-(--blue) max-[359px]:h-39 md:h-[clamp(235px,39dvh,344px)]
+  return <div className="mx-auto w-full max-w-122 min-[900px]:max-w-152">
+    <div className="relative isolate grid h-[clamp(185px,49vw,258px)] w-full place-items-center text-(--blue) max-[359px]:h-39
+      max-[359px]:[@media(max-height:600px)]:h-30 md:h-[clamp(235px,39dvh,344px)]
       before:absolute before:inset-[7%_9%_5%] before:-z-1 before:rounded-[49%_51%_42%_58%_/56%_48%_52%_44%]
       before:border before:border-(--rule) before:bg-[radial-gradient(ellipse_at_52%_60%,var(--surface-tint),var(--surface-soft)_74%)]
       after:pointer-events-none after:absolute after:inset-[12%_12%_10%] after:-z-1 after:rounded-[47%_53%_48%_52%] after:border after:border-(--rule)/60">

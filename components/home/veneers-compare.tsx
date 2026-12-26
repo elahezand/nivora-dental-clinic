@@ -9,7 +9,7 @@ export function VeneersCompare() {
         height={887}
         sizes="(min-width: 1240px) 570px, (min-width: 768px) 46vw, 420px"
         alt="Simulated before-and-after smiles showing a subtle change to the front teeth"
-        className="block h-auto w-full"
+        className="block h-auto w-full min-[900px]:aspect-[7/4] min-[900px]:object-cover"
       />
       <div
         aria-hidden="true"

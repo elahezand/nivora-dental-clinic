@@ -106,7 +106,7 @@ export function Hero() {
           font-semibold text-[13px] leading-[1.25] hover:bg-(--blue) hover:text-white motion-safe:transition-colors [&_svg]:shrink-0 max-[621px]:text-[13px]" href={direction.nextStep.href}>{direction.nextStep.label} <ArrowRight size={15} /></Link>}
       </div>
       </div>
-    <div className="absolute inset-x-0 bottom-[clamp(16px,2.4vw,32px)] z-1 min-w-0">
+    <div className="hero-guide absolute inset-x-0 bottom-[clamp(16px,2.4vw,32px)] z-1 min-w-0">
       <div role="group" aria-label="Ask Emma for help" className={guideBar}>
         {actions.map(({ id, label, icon: Icon }) => (
           <button key={id} type="button" className={guideButton} aria-controls="emma"

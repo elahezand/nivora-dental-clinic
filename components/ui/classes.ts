@@ -1,9 +1,6 @@
 export const interiorLink = `interior-link inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 py-2 -mx-3.5 text-(--blue) font-semibold hover:bg-(--control-surface) motion-safe:transition-colors`;
 
-export const galleryFigure = `motion-safe:[&_.gallery-photo]:transition-transform motion-safe:[&_.gallery-photo]:duration-700
-  motion-safe:hover:[&_.gallery-photo]:scale-[1.04] overflow-hidden border border-(--rule) rounded-[var(--card-radius)] bg-(--surface-tint) shadow-(--shadow-soft) [&_img]:block
-  [&_img]:w-full [&_img]:h-auto [&_figcaption]:py-4 [&_figcaption]:px-5 [&_figcaption]:text-(--muted)
-  [&_figcaption]:bg-(--surface)`;
+export const interiorNotice = "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-[var(--card-radius)] border border-(--rule) bg-(--surface-tint) px-5 py-3";
 
 export const footerColumn = `grid [align-content:start] gap-2.5 [&_p]:font-semibold [&_p]:text-(--blue) [&_p]:mb-1 [&_p]:text-[15px] [&_p]:tracking-[-.01em]
   [&_a]:text-(--muted) [&_a]:motion-safe:transition-colors max-[541px]:[&_a]:py-[5px]`;
@@ -14,13 +11,14 @@ export const visitConfirmation = `mx-auto max-w-260 surface-card p-6 sm:p-8
 export const sectionHeading = `home-section-heading flex flex-col items-center gap-3 mb-[clamp(20px,3dvh,36px)] text-center
   [&&_h2]:font-heading [&&_h2]:text-[length:clamp(28px,3.1vw,46px)] [&&_h2]:font-semibold
   [&&_h2]:leading-[1.12] [&&_h2]:tracking-[-.02em] [&&_h2]:text-balance [&&_h2]:inline-grid
-  [&&_h2]:grid-cols-[clamp(18px,3.5vw,52px)_minmax(0,auto)_clamp(18px,3.5vw,52px)] [&&_h2]:items-center
-  [&&_h2]:gap-[clamp(10px,1.4vw,20px)]
-  max-sm:[&&_h2]:grid-cols-[clamp(14px,4vw,22px)_minmax(0,auto)_clamp(14px,4vw,22px)] max-sm:[&&_h2]:gap-x-2
-  [&&_h2::before]:content-[''] [&&_h2::before]:h-[2px] [&&_h2::before]:rounded-full
-  [&&_h2::before]:[background:linear-gradient(90deg,transparent,var(--blue))]
-  [&&_h2::after]:content-[''] [&&_h2::after]:h-[2px] [&&_h2::after]:rounded-full
-  [&&_h2::after]:[background:linear-gradient(90deg,var(--blue),transparent)]`;
+  [&&_h2]:[--heading-mark:clamp(19px,2.4vw,30px)] max-sm:[&&_h2]:[--heading-mark:17px]
+  [&&_h2]:grid-cols-[var(--heading-mark)_minmax(0,auto)_var(--heading-mark)] [&&_h2]:items-center
+  [&&_h2]:gap-[clamp(8px,1.4vw,18px)]
+  [&&_h2::before]:content-[''] [&&_h2::after]:content-['']
+  [&&_h2::before]:size-(--heading-mark) [&&_h2::after]:size-(--heading-mark)
+  [&&_h2::before]:bg-(--blue) [&&_h2::after]:bg-(--blue)
+  [&&_h2::before]:[mask:var(--heading-enamel)_center/contain_no-repeat] [&&_h2::after]:[mask:var(--heading-enamel)_center/contain_no-repeat]
+  [&&_h2::after]:-scale-x-100`;
 
 export const headingLabel = `home-heading-label w-fit max-w-full [&_p]:max-w-[54ch] [&_p]:mt-3 [&_p]:mb-0 [&_p]:mx-auto
   [&_p]:text-[length:clamp(15px,1.2vw,17.5px)] [&_p]:leading-[1.6] [&_p]:text-balance`;

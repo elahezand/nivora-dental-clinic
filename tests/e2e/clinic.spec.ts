@@ -232,6 +232,33 @@ test("booking stays visible and Emma announces only the answer", async ({ page, 
   }
 });
 
+test("Emma's banner links reach the requested sections", async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto("/");
+  const guide = page.getByRole("group", { name: "Ask Emma for help" });
+  const panel = page.locator("#emma");
+  for (const [label, target] of [
+    ["Our Services", "#care"],
+    ["Find a dentist", "#home-doctors-title"],
+    ["Opening hours", "#footer-reception"],
+  ] as const) {
+    const button = guide.getByRole("button", { name: label });
+    if (isMobile) await button.tap();
+    else await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    const link = panel.getByRole("link");
+    await expect(link).toHaveAttribute("href", target);
+    if (isMobile) await link.tap();
+    else await link.click();
+    await expect(page.locator(target)).toBeInViewport();
+    await expect(page.locator(target)).toBeFocused();
+    await page.keyboard.press("Home");
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await panel.getByRole("button", { name: "Reset Emma’s greeting" }).click();
+    await expect(panel.getByRole("button", { name: "Plan with Emma" })).toBeVisible();
+  }
+});
+
 test("Emma suggests an editable demo time without saving it", async ({ page }) => {
   await page.goto("/");
   const start = page.locator(".hero").getByRole("button", { name: "Plan with Emma" });
@@ -403,7 +430,12 @@ test("the checkup and footer fit on the final page", async ({ page, isMobile }) 
     await expect(closingPage.getByRole("button", { name: "Plan with Emma" })).toBeInViewport();
     await expect(closingPage.getByRole("navigation", { name: "Footer navigation" })).toBeInViewport({ ratio: .99 });
     await expect(closingPage.getByText("hello@nivora.example")).toBeInViewport();
-    await expect(closingPage.getByRole("link", { name: "Back to top" })).toBeInViewport({ ratio: .99 });
+    const backToTop = closingPage.getByRole("link", { name: "Back to top" });
+    await expect(backToTop).toBeInViewport({ ratio: .99 });
+    await backToTop.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+    await expect(page.locator("#main")).toBeFocused();
+    await expect(page.locator(".site-header")).toHaveAttribute("data-hero-overlay", "true");
   }
 });
 
@@ -414,7 +446,7 @@ test("the children's teeth animate automatically and booking stays reachable", a
   await section.scrollIntoViewIfNeeded();
   const heading = section.getByRole("heading", { name: "Children’s dentistry" });
   const marks = await heading.evaluate(el => ["::before", "::after"].map(pseudo => getComputedStyle(el, pseudo).maskImage));
-  expect(marks.every(mark => mark.includes("data:image/svg+xml"))).toBe(true);
+  expect(marks).toEqual(["none", "none"]);
   const centerOffset = await heading.evaluate(el => {
     const title = el.getBoundingClientRect();
     const container = el.closest("section")!.getBoundingClientRect();
@@ -440,9 +472,9 @@ test("veneers and bonding are available in services and demo planning", async ({
   await page.goto("/#veneers");
   const section = page.getByRole("region", { name: "Veneers & composite bonding" });
   await expect(section.getByRole("heading", { name: "Porcelain veneers" })).toBeVisible();
-  await section.getByRole("img", { name: /simulated before-and-after smiles/i }).evaluate(
-    (image: HTMLImageElement) => image.decode()
-  );
+  const comparison = section.getByRole("img", { name: /simulated before-and-after smiles/i });
+  await comparison.scrollIntoViewIfNeeded();
+  await comparison.evaluate((image: HTMLImageElement) => image.decode());
   await section.getByRole("link", { name: "Plan a demo consultation" }).click();
   await expect(page.getByLabel("Type of care")).toHaveValue("veneers");
 

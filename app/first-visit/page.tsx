@@ -38,15 +38,15 @@ export default function FirstVisitPage() {
   return (
     <Interior title="Your first visit" description="Know what to expect and get ready to try a visit with Nivora.">
       <div className="grid items-start gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-        <figure className="surface-card overflow-hidden">
-          <div data-room="reception" className="photo-lamps relative">
+        <figure className="overflow-hidden">
+          <div data-room="reception" className="photo-lamps relative overflow-hidden rounded-[var(--card-radius)]">
             <Image src="/images/clinic/reception-photoreal.webp" width={1942} height={809}
               sizes="(max-width: 1023px) 92vw, (max-width: 1370px) 47vw, 625px"
               alt="Illustration of the Nivora reception with a blue desk and glass treatment rooms"
               className="block h-auto w-full" />
           </div>
-          <figcaption className="px-5 py-2 sm:px-6">
-            <Link className={interiorLink} href="/gallery">Explore the clinic <ArrowRight size={16} aria-hidden="true" /></Link>
+          <figcaption className="pt-2 pl-3.5">
+            <Link className={interiorLink} href="/gallery">View the clinic gallery <ArrowRight size={16} aria-hidden="true" /></Link>
           </figcaption>
         </figure>
         <div>

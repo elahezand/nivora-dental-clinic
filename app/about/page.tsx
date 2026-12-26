@@ -35,7 +35,7 @@ export default function AboutPage() {
           <Link className={interiorLink} href="/#emma">Talk to Emma <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <div className="relative min-w-0 justify-self-center">
-          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 aspect-square rounded-t-full border border-b-0 border-(--rule) bg-(--surface)/55" />
+          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 aspect-square rounded-t-full border border-b-0 border-(--rule) bg-(--warm-tint)" />
           <Image src={emmaPortrait} alt="" sizes="(min-width: 1024px) 310px, (min-width: 640px) 240px, 176px"
             className="relative z-10 mx-auto mt-5 block h-auto w-44 filter-none sm:w-60 lg:w-[310px]" />
         </div>

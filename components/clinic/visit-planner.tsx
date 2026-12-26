@@ -160,10 +160,10 @@ function VisitForm({ options, initialDoctor, initialService, suggestedDay, sugge
       <h2 className="text-2xl font-semibold tracking-tight">Your visit</h2>
       <Summary visit={draft} />
       <div className="mt-auto border-t border-white/25 pt-5">
-        <p className="mb-4 text-sm leading-relaxed text-blue-100">
+        <p className="mb-4 text-sm leading-relaxed text-[#def6f1]">
           {visit ? "Saving replaces your current demo visit in this tab." : "This demo saves your choices in this tab only."}
         </p>
-        <button className="motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 hidden w-full rounded-xl bg-white px-3 py-3 font-bold text-[#102d53] hover:bg-blue-100 focus-visible:outline-white md:block">
+        <button className="motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 hidden w-full rounded-xl bg-white px-3 py-3 font-bold text-(--home-navy) hover:bg-[#e5f1ed] focus-visible:outline-white md:block">
           {visit ? "Replace demo visit" : "Book demo visit"}
         </button>
         {error && <p role="alert" className="mt-3">{error}</p>}

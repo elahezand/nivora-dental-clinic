@@ -1,4 +1,4 @@
-import { headingLabel, sectionHeading } from "../ui/classes";
+import { headingLabel, sectionHeadingWithMarks } from "../ui/classes";
 import Image, { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -61,10 +61,10 @@ function DentureIcon() {
 }
 
 export function ServiceExplorer() {
-  return <div className="w-[min(94%,1340px)] m-auto text-center [&_.home-section-heading]:[--blue:light-dark(#1e5c94,#9ed0ff)]
+  return <div className="w-[min(94%,1340px)] m-auto text-center
     [&_.home-section-heading]:mb-1.5 [&_.home-heading-label_p]:text-(--muted)
     [&_:focus-visible]:outline-(--blue)">
-    <header className={sectionHeading}>
+    <header className={sectionHeadingWithMarks}>
       <div className={headingLabel}>
         <h2 id="home-services-title"><span>Find the dental care you need</span></h2>
         <p>Start with what matters to you.</p>

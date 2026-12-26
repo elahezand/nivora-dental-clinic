@@ -1,5 +1,5 @@
 import { ImplantExplorer } from "./implant-explorer";
-import { contactLink, headingLabel, interiorLink, planLink, sectionBase, sectionHeading } from "../ui/classes";
+import { contactLink, headingLabel, interiorLink, planLink, sectionBase, sectionHeading, sectionHeadingWithMarks } from "../ui/classes";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ClipboardList, Images, MapPin, MessagesSquare, Plus } from "lucide-react";
@@ -34,13 +34,14 @@ const comparisonLayout = `comparison-layout mx-auto mt-1 mb-7 grid max-w-310 min
   book:min-[900px]:[@media(min-height:680px)]:my-0 book:min-[900px]:[@media(min-height:680px)]:self-center
   min-[900px]:w-full min-[900px]:gap-[clamp(14px,1.35vw,22px)] min-[900px]:[--comparison-visual-max:440px]
   book:min-[900px]:[@media(min-height:680px)]:[--comparison-visual-max:clamp(210px,calc(var(--scene-height)_-_230px),440px)]
-  min-[900px]:grid-cols-[minmax(0,1fr)_min(36%,var(--comparison-visual-max))_minmax(0,1fr)]
   grid-cols-[1fr_minmax(230px,46%)_1fr]
   [&_h3]:text-(--blue) [&_p]:mt-2.5 [&_p]:text-pretty
   max-[681px]:max-w-[410px] max-[681px]:grid-cols-1 max-[681px]:gap-4
   max-[681px]:[&>:nth-child(2)]:row-start-1 max-[681px]:[&>:nth-child(2)]:justify-self-center
   max-[681px]:[&_p]:mt-2`;
 const comparisonCard = "comparison-card min-w-0 rounded-[22px] border border-(--rule) bg-(--surface) p-5 text-left shadow-(--shadow-soft) sm:px-6 sm:py-7";
+const veneerDetails = `${comparisonCard} min-[900px]:col-start-2 min-[900px]:rounded-none min-[900px]:border-0!
+  min-[900px]:bg-transparent min-[900px]:p-0! min-[900px]:shadow-none`;
 const sectionActionRow = "mx-auto flex w-fit justify-center border-t border-(--rule) pt-4";
 
 export function ClinicOverview() {
@@ -71,7 +72,7 @@ export function ClinicOverview() {
 
     <section className={`${sectionBase} home-gallery grid content-center gap-[clamp(16px,2.6dvh,28px)]
       bg-(--section-base) px-[5%] py-[clamp(22px,3.4dvh,44px)] text-(--section-ink) max-md:gap-3`} aria-labelledby="home-gallery-title">
-      <header className={sectionHeading}>
+      <header className={sectionHeadingWithMarks}>
         <div className={headingLabel}>
           <h2 id="home-gallery-title"><span>Inside Nivora</span></h2>
           <p>Take a look around before you visit.</p>
@@ -108,7 +109,7 @@ export function ClinicOverview() {
           <p>Compare the two options or ask about the fit of your current dentures.</p>
         </div>
       </header>
-      <div className={`denture-comparison ${comparisonLayout}`}>
+      <div className={`denture-comparison ${comparisonLayout} min-[900px]:grid-cols-[minmax(0,1fr)_min(36%,var(--comparison-visual-max))_minmax(0,1fr)]`}>
         <div className={comparisonCard}>
           <h3>Full dentures</h3>
           <p>Replace all the teeth in the upper jaw, lower jaw or both.</p>
@@ -137,8 +138,10 @@ export function ClinicOverview() {
           <p>Compare two ways to change the shape or shade of your smile.</p>
         </div>
       </header>
-      <div className={comparisonLayout}>
-        <div className={comparisonCard}>
+      <div className={`${comparisonLayout} min-[900px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]
+        min-[900px]:gap-x-[clamp(24px,4vw,60px)] min-[900px]:gap-y-4
+        min-[900px]:[&>figure]:col-start-1 min-[900px]:[&>figure]:row-span-2 min-[900px]:[&>figure]:row-start-1`}>
+        <div className={`${veneerDetails} min-[900px]:row-start-1 min-[900px]:self-end`}>
           <h3>Porcelain veneers</h3>
           <p>Ask how you’d choose the shape and shade.</p>
           <p className="hidden min-[900px]:block">
@@ -146,7 +149,7 @@ export function ClinicOverview() {
           </p>
         </div>
         <VeneersCompare />
-        <div className={comparisonCard}>
+        <div className={`${veneerDetails} min-[900px]:row-start-2 min-[900px]:self-start min-[900px]:border-t! min-[900px]:pt-4!`}>
           <h3>Composite bonding</h3>
           <p>Discuss the small changes you’d like to make.</p>
           <p className="hidden min-[900px]:block">
@@ -159,7 +162,7 @@ export function ClinicOverview() {
       </div>
     </section>
 
-    <section id="kids" className={`${sectionBase} home-kids relative isolate grid content-center items-center justify-center gap-3
+    <section id="kids" className={`${sectionBase} home-kids [--section-base:var(--surface-tint)] relative isolate grid content-center items-center justify-center gap-3
       bg-(--section-base) px-[5%] py-4 max-[359px]:py-2 md:max-[899px]:grid-cols-[minmax(0,410px)_minmax(0,530px)] md:gap-x-[6vw] md:gap-y-4
       min-[900px]:grid-cols-[minmax(0,410px)_min(57%,640px)]`}
       aria-labelledby="kids-title">
@@ -200,8 +203,8 @@ export function ClinicOverview() {
 
     <section id="consultation" className={`${sectionBase} home-consultation grid content-center grid-cols-[minmax(0,490px)_minmax(0,680px)] gap-[4vw] items-center justify-center
       bg-(--section-base) [--ink:var(--section-ink)]
-      py-[clamp(16px,2.5dvh,32px)] px-[6%] [&_.home-plan-link]:[background:light-dark(var(--home-navy),#285782)]
-      [&_.home-plan-link]:text-white [&_.home-plan-link:hover]:bg-[#1a4978]
+      py-[clamp(16px,2.5dvh,32px)] px-[6%] [&_.home-plan-link]:[background:var(--primary-action)]
+      [&_.home-plan-link]:text-white [&_.home-plan-link:hover]:bg-[var(--home-navy)]
       motion-safe:[&[data-offscreen]_.consultation-scan::after]:[animation-play-state:paused]
       max-[761px]:grid-cols-[minmax(0,480px)] max-[761px]:gap-0`} aria-labelledby="consultation-title">
       <div className="consultation-copy py-[clamp(20px,3dvh,44px)] [&_h2]:mb-4 [&_h2]:font-sans [&_h2]:text-(--blue) [&_h2]:text-[12.5px]
@@ -270,7 +273,7 @@ export function ClinicOverview() {
       [html[data-mobile-pages]_&]:grid-rows-[auto_minmax(0,1fr)_auto]
       [&>div]:self-center
       py-[clamp(20px,3.2dvh,48px)] max-[721px]:py-6 px-[5%]`} aria-labelledby="home-visit-title">
-      <header className={`${sectionHeading} [html[data-mobile-pages]_&]:static!`}>
+      <header className={`${sectionHeadingWithMarks} [html[data-mobile-pages]_&]:static!`}>
         <div className={headingLabel}>
           <h2 id="home-visit-title"><span>Getting ready for your first visit</span></h2>
           <p>Bring your questions. We’ll take it one step at a time.</p>
@@ -282,15 +285,15 @@ export function ClinicOverview() {
           [&_li:not(:last-child)::after]:absolute [&_li:not(:last-child)::after]:top-8
           [&_li:not(:last-child)::after]:left-[calc(50%_+_46px)]
           [&_li:not(:last-child)::after]:w-[calc(100%_-_92px)]
-          [&_li:not(:last-child)::after]:[border-top:2px_dashed_light-dark(#b0c7de,#3d5c7c)] max-[721px]:grid-cols-[1fr]
+          [&_li:not(:last-child)::after]:[border-top:2px_dashed_light-dark(#a2c9bd,#41736c)] max-[721px]:grid-cols-[1fr]
           max-[721px]:gap-7 max-[721px]:max-w-110 max-[721px]:text-left max-[721px]:[&_li]:grid
           max-[721px]:[&_li]:grid-cols-[52px_1fr] max-[721px]:[&_li]:gap-4.5 max-[721px]:[&_li]:p-0
           max-[721px]:[&_li:not(:last-child)::after]:inset-[64px_auto_-16px_25px]
           max-[721px]:[&_li:not(:last-child)::after]:w-0 max-[721px]:[&_li:not(:last-child)::after]:[border-top:0]
-          max-[721px]:[&_li:not(:last-child)::after]:[border-left:2px_dashed_light-dark(#b0c7de,#3d5c7c)]">
+          max-[721px]:[&_li:not(:last-child)::after]:[border-left:2px_dashed_light-dark(#a2c9bd,#41736c)]">
           {visitSteps.map(({ title, description, icon: Icon, href, action }, index) => <li key={title}>
             <span className="visit-icon grid place-items-center w-16 h-16 mt-0 mb-5 mx-auto rounded-full bg-(--home-navy) text-white
-              shadow-[0_0_0_7px_light-dark(#e3effb,#223e5e),0_10px_20px_-8px_#0e294b66] max-[721px]:w-13 max-[721px]:h-13 max-[721px]:m-0" aria-hidden="true"><Icon size={25} /></span>
+              shadow-[0_0_0_7px_light-dark(#e5f1ed,#183936),0_10px_20px_-8px_#0e294b66] max-[721px]:w-13 max-[721px]:h-13 max-[721px]:m-0" aria-hidden="true"><Icon size={25} /></span>
             <div>
               <span className="visit-step-number inline-block mb-2 rounded-full bg-(--surface-tint) px-2.5 py-0.5 text-[11.5px] font-bold text-(--blue) uppercase tracking-[.12em]">Step {String(index + 1).padStart(2, "0")}</span>
               <h3>{title}</h3>
@@ -307,7 +310,7 @@ export function ClinicOverview() {
       </nav>
     </section>
 
-    <section className={`${sectionBase} home-faq book:content-center [--muted:var(--section-muted)] [--rule:light-dark(#d1e0ef,#2d4763)]
+    <section className={`${sectionBase} home-faq book:content-center [--muted:var(--section-muted)]
       text-(--section-ink) bg-(--section-base)
         py-[clamp(24px,3.5dvh,48px)] book:py-[clamp(14px,2.2dvh,28px)] px-[5%] grid
       grid-cols-[minmax(0,440px)_minmax(0,670px)] justify-center items-center gap-x-[clamp(28px,5vw,80px)]
@@ -335,9 +338,9 @@ export function ClinicOverview() {
       <div className="faq-intro grid justify-items-center gap-5 text-center
         book:[&>:first-child]:max-w-[max(200px,calc(var(--scene-height)_-_265px))]
         book:max-[761px]:[&>:first-child]:max-w-[max(145px,calc(var(--scene-height)_-_580px))]
-        [&_.home-contact-link]:[background:light-dark(var(--home-navy),#285782)] [&_.home-contact-link]:text-white
+        [&_.home-contact-link]:[background:var(--primary-action)] [&_.home-contact-link]:text-white
         [&_.home-contact-link]:rounded-full [&_.home-contact-link]:px-6
-        [&_.home-contact-link:hover]:bg-[#1a4978] max-[761px]:mb-7">
+        [&_.home-contact-link:hover]:bg-[var(--home-navy)] max-[761px]:mb-7">
         <DentalScanner />
         <Link className={contactLink} href="/contact">
           Contact us <ArrowRight size={17} aria-hidden="true" />

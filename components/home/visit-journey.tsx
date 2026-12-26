@@ -80,7 +80,7 @@ export function VisitJourney({ children }: { children: ReactNode }) {
   return <div className="relative" ref={container}>
     {children}
     <span className="visit-tooth absolute grid place-items-center rounded-full inset-[0_auto_auto_0] [translate:-50%_-50%] w-12
-      h-12 opacity-0 pointer-events-none text-[#174c78] bg-[#bde6ff] shadow-[0_3px_10px_#102d5330]
+      h-12 opacity-0 pointer-events-none text-[#116863] bg-[#c8ece3] shadow-[0_3px_10px_#102d5330]
       [&_svg]:[fill:white] motion-reduce:hidden" aria-hidden="true"><Tooth size={32} /></span>
   </div>;
 }

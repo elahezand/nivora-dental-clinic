@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, Clock, RotateCcw, Stethoscope } from "lucide-react";
 import { useVisit } from "../../stores/visit";
 import { directions } from "../nurse/directions";
@@ -20,9 +19,9 @@ const guideBar = `mx-auto grid w-[min(92%,920px)] grid-cols-3 gap-1.5 rounded-fu
   ring-1 ring-[#102d53]/8 sm:gap-2 sm:p-2 max-[621px]:rounded-[22px]`;
 
 const guideButton = `hero-action flex min-h-12 flex-col items-center justify-center gap-1.5
-  rounded-full px-2 py-2 text-center text-xs font-semibold leading-tight text-[#0f2b4f]
-  hover:bg-white/75 aria-pressed:bg-[#0e294b] aria-pressed:text-white aria-pressed:shadow-[0_6px_16px_-6px_#0e294b88]
-  focus-visible:outline-[#1e5c94]
+  rounded-full px-2 py-2 text-center text-xs font-semibold leading-tight text-[#142e4a]
+  hover:bg-white/75 aria-pressed:bg-[#116863] aria-pressed:text-white aria-pressed:shadow-[0_6px_16px_-6px_#0e294b88]
+  focus-visible:outline-[#116863]
   sm:flex-row sm:gap-2.5 sm:px-5 sm:text-[15px] motion-safe:transition-all motion-safe:duration-200
   max-[621px]:rounded-[16px]`;
 
@@ -39,7 +38,7 @@ export function Hero() {
     bg-(--section-tint) z-1 [clip-path:inset(calc(-1*var(--nav-height))_0_0)] max-[621px]:[--hero-stage-height:425px]" aria-labelledby="hero-title">
     <div className="hero-stage relative isolate grid min-h-[calc(var(--hero-stage-height)+48px)] grid-cols-[minmax(0,1fr)]">
       <div className="hero-backdrop absolute inset-x-0 -top-(--nav-height) bottom-0 -z-2 isolate overflow-hidden
-        [background:light-dark(#eaf3ff,#101c30)] [container-type:size]">
+        [background:light-dark(#e5f1ed,#102429)] [container-type:size]">
       <div className="hero-scene absolute -z-3 top-1/2 left-1/2 [translate:-50%_-50%] w-[max(100cqw,240cqh)] aspect-[1920_/_800]
         max-[621px]:left-[54%] max-[621px]:[translate:-54%_-50%]">
         <picture>
@@ -102,8 +101,8 @@ export function Hero() {
           </p>
         </div>
         {!direction && <div className="mt-3.5"><EmmaPlanner /></div>}
-        {direction?.nextStep && <Link className="inline-flex items-center gap-1.5 mt-3.5 py-2 px-3.5 rounded-full bg-(--control-surface) text-(--blue)
-          font-semibold text-[13px] leading-[1.25] hover:bg-(--blue) hover:text-white motion-safe:transition-colors [&_svg]:shrink-0 max-[621px]:text-[13px]" href={direction.nextStep.href}>{direction.nextStep.label} <ArrowRight size={15} /></Link>}
+        {direction?.nextStep && <a className="inline-flex items-center gap-1.5 mt-3.5 py-2 px-3.5 rounded-full bg-(--control-surface) text-(--blue)
+          font-semibold text-[13px] leading-[1.25] hover:bg-(--primary-action) hover:text-white motion-safe:transition-colors [&_svg]:shrink-0 max-[621px]:text-[13px]" href={direction.nextStep.href}>{direction.nextStep.label} <ArrowRight size={15} /></a>}
       </div>
       </div>
     <div className="hero-guide absolute inset-x-0 bottom-[clamp(16px,2.4vw,32px)] z-1 min-w-0">
@@ -117,7 +116,7 @@ export function Hero() {
                 behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
               });
             }}>
-            <span className={`action-icon ${action === id ? "text-(--turquoise)" : "text-[#1e5c94]"}`}><Icon size={20} aria-hidden="true" /></span>
+            <span className={`action-icon ${action === id ? "text-(--turquoise)" : "text-[#116863]"}`}><Icon size={20} aria-hidden="true" /></span>
             <span>{label}</span>
           </button>
         ))}

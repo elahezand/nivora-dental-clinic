@@ -42,7 +42,7 @@ export function DentistSlider() {
       <div className="mb-6 hidden flex-wrap items-center gap-2 py-2.5 lg:col-span-full lg:flex" role="group" aria-label="Choose a dentist">
         {sampleDoctors.map((item, i) => <button key={item.id} type="button" aria-pressed={i === index}
           onClick={() => setIndex(i)} className="flex items-center gap-2.5 rounded-full border border-transparent p-1 pr-3.5 text-sm font-semibold
-          hover:bg-(--control-surface) hover:border-(--rule) aria-pressed:bg-(--home-navy) aria-pressed:text-white aria-pressed:shadow-[0_8px_18px_-8px_#0e294b80] motion-safe:transition-all motion-safe:duration-200">
+          hover:bg-(--control-surface) hover:border-(--rule) aria-pressed:bg-(--primary-action) aria-pressed:text-white aria-pressed:shadow-[0_8px_18px_-8px_#0e294b80] motion-safe:transition-all motion-safe:duration-200">
           <span className="relative size-9 overflow-hidden rounded-full bg-[#dcecff] ring-1 ring-white/40">
             <Image src="/images/clinic/dentists-cutout.webp" alt="" fill sizes="120px" className="object-cover" style={{ objectPosition: item.position }} />
           </span>

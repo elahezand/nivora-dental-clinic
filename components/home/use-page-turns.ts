@@ -339,6 +339,31 @@ export function usePageTurns() {
       finish?.();
     }
 
+    function followPageLink(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('.footer-page a[href="#top"], #emma a[href^="#"]');
+      if (!link || !header) return;
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      const sheet = pages.find(page => page.contains(target));
+      if (link.hash !== "#top" && !sheet) return;
+      // The page snapper would otherwise interrupt the browser's smooth anchor scroll.
+      event.preventDefault();
+      stopMotion();
+      if (sheet) {
+        sheet.scrollTop = 0;
+        window.scrollBy({ top: sheet.getBoundingClientRect().top - header.getBoundingClientRect().bottom, behavior: "instant" });
+        if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
+        if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      document.getElementById("main")?.focus({ preventScroll: true });
+      if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+    }
+
     function syncMode() {
       stopMotion();
       root.toggleAttribute("data-mobile-pages", compactViewport.matches);
@@ -398,6 +423,7 @@ export function usePageTurns() {
     window.addEventListener("scrollend", settleScroll);
     window.addEventListener("scroll", queueSettle, { passive: true });
     window.addEventListener("hashchange", alignMobileAnchor);
+    window.addEventListener("click", followPageLink);
     window.addEventListener("touchstart", startTouch, { passive: true });
     window.addEventListener("touchmove", moveTouch, { passive: false });
     window.addEventListener("touchend", endTouch);
@@ -417,6 +443,7 @@ export function usePageTurns() {
       window.removeEventListener("scrollend", settleScroll);
       window.removeEventListener("scroll", queueSettle);
       window.removeEventListener("hashchange", alignMobileAnchor);
+      window.removeEventListener("click", followPageLink);
       cancelAnimationFrame(initialAnchor);
       cancelAnimationFrame(settleFrame);
       stopMotion();

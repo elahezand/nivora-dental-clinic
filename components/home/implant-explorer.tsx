@@ -30,7 +30,7 @@ function ImplantModel({ step }: { step: number }) {
     return () => observer.disconnect();
   }, []);
   const { marker, lift } = parts[step];
-  return <div className="implant-model relative [background:radial-gradient(ellipse_48%_49%_at_50%_50%,light-dark(#dceaf8,#1b3453),light-dark(#ebf3fb,#182b45)_46%,transparent_100%)] px-2 py-1.5
+  return <div className="implant-model relative [background:radial-gradient(ellipse_48%_49%_at_50%_50%,light-dark(#d4eae4,#1b403e),light-dark(#edf6f1,#152f31)_46%,transparent_100%)] px-2 py-1.5
     md:col-start-1 md:row-span-2 md:row-start-1 md:py-4">
     <svg ref={model} viewBox="106 -28 930 1592" aria-hidden="true"
       className="mx-auto h-[clamp(185px,30svh,260px)] w-full md:h-[min(64dvh,560px)]">
@@ -81,7 +81,7 @@ export function ImplantExplorer() {
           <button data-part-step="-1" disabled={step === 0} onClick={() => setStep(step-1)} aria-label="Previous part"><ChevronLeft size={19}/></button>
           <button data-part-step="1" disabled={step === parts.length-1} onClick={() => setStep(step+1)} aria-label="Next part"><ChevronRight size={19}/></button>
         </div>
-        <Link href="/services#implants" className="implant-action inline-flex items-center gap-2 rounded-full bg-[light-dark(var(--home-navy),#285782)] px-5 py-2.5 text-sm font-semibold text-white motion-safe:transition-colors hover:bg-[#1a4978]">Explore implants <ArrowRight size={16} aria-hidden="true" /></Link>
+        <Link href="/services#implants" className="implant-action inline-flex items-center gap-2 rounded-full bg-[var(--primary-action)] px-5 py-2.5 text-sm font-semibold text-white motion-safe:transition-colors hover:bg-[var(--home-navy)]">Explore implants <ArrowRight size={16} aria-hidden="true" /></Link>
       </div>
     </div>
   </div>;

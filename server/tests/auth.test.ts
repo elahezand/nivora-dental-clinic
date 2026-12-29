@@ -2,12 +2,13 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import test from "node:test";
 import mongoose from "mongoose";
-import User from "../app/models/User.js";
-import Session from "../app/models/session.js";
-import { loginSchema, profileSchema, verifyOtpSchema } from "../app/validator/user.js";
+import User from "../src/modules/users/schemas/user.schema.js";
+import Session from "../src/modules/auth/schemas/session.schema.js";
+import { profileSchema } from "../src/modules/users/dto/profile.dto.js";
+import { loginSchema, verifyOtpSchema } from "../src/modules/auth/dto/auth.dto.js";
 import {
   issueSessionSchema, revokeSessionSchema, sessionTokenSchema,
-} from "../app/validator/session.js";
+} from "../src/modules/auth/dto/session.dto.js";
 
 test("normalize phone numbers and reject unexpected login fields", () => {
   const valid = { phone: "+1 (212) 555-0146" };

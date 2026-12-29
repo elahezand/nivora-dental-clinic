@@ -1,31 +1,36 @@
-import type { Server } from "node:http";
-import type { RequestHandler } from "express";
+import { Body, Controller, Delete, Get, Header, HttpCode, Module, Param, Post, Req, UseGuards, UseInterceptors } from "@nestjs/common";
+import type { Request } from "express";
+import { AppModule } from "../src/app.module.js";
 import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
-import { once } from "node:events";
 import test from "node:test";
-import express from "express";
 import mongoose from "mongoose";
-import { createApp } from "../app.js";
-import { redis } from "../app/config/redis.js";
-import { auth, optionalAuth, requireRole } from "../app/middlewares/auth.js";
-import { cache, clearCache, invalidateCache } from "../app/middlewares/cache.js";
-import { byPhone, byUser, rateLimit } from "../app/middlewares/rate-limit.js";
-import { upload } from "../app/middlewares/upload.js";
-import { validate } from "../app/middlewares/validate.js";
-import { validateObjectId } from "../app/middlewares/validate-object-id.js";
-import { loginSchema } from "../app/validator/user.js";
-import User from "../app/models/User.js";
+import { createApp } from "../src/bootstrap.js";
+import { SmsService } from "../src/modules/auth/sms.service.js";
+import { OtpService } from "../src/modules/auth/otp.service.js";
+import { AuthService } from "../src/modules/auth/auth.service.js";
+import { redis } from "../src/config/redis.js";
+import { Auth, OptionalAuth } from "../src/common/decorators/auth.decorator.js";
+import { AuthGuard } from "../src/common/guards/auth.guard.js";
+import { Cache, ClearCache, invalidateCache } from "../src/common/interceptors/cache.interceptor.js";
+import { byPhone, byUser, RateLimitGuard } from "../src/common/guards/rate-limit.guard.js";
+import { UploadInterceptor } from "../src/common/interceptors/upload.interceptor.js";
+import { ZodValidationPipe } from "../src/common/pipes/zod-validation.pipe.js";
+import { ObjectIdPipe } from "../src/common/pipes/object-id.pipe.js";
+import { loginSchema } from "../src/modules/auth/dto/auth.dto.js";
+import User from "../src/modules/users/schemas/user.schema.js";
 import jwt from "jsonwebtoken";
-import { ACCESS_COOKIE, signAccess } from "../app/utils/tokens.js";
-import Session from "../app/models/session.js";
-import { AppError } from "../app/utils/AppError.js";
+import { ACCESS_COOKIE, signAccess } from "../src/modules/auth/utils/tokens.js";
+import Session from "../src/modules/auth/schemas/session.schema.js";
+import { AppError } from "../src/common/utils/app-error.js";
 
-test("HTTP middleware", async t => {
+test("Nest HTTP integration", async t => {
   const scope = "test_" + randomUUID();
   const doctors = scope + "_doctors";
   const home = scope + "_home";
   const secret = randomBytes(32).toString("hex");
+  process.env.OTP_SECRET = randomBytes(32).toString("hex");
+  process.env.ADMIN_PHONE = "+989120000001";
   process.env.ACCESS_TOKEN_SECRET = secret;
   const createSession = (user: string, type = "mobile") => Session.create({
     user, tokenHash: randomBytes(32).toString("hex"),
@@ -35,52 +40,183 @@ test("HTTP middleware", async t => {
   const cookie = (token: string) => ({ headers: { cookie: ACCESS_COOKIE + "=" + token } });
   const access = (userId: string, sessionId: string) => cookie(signAccess({ userId, sessionId }));
   process.env.RATE_LIMIT_SECRET = randomBytes(32).toString("hex");
-  let server: Server | undefined;
+  process.env.MONGODB_URI = "mongodb://127.0.0.1:27017/" + scope;
+  @Controller()
+  class TestController {
+    private hits = 0;
+
+    @Post("input/:id")
+    @HttpCode(200)
+    input(@Param("id", ObjectIdPipe) id: string, @Body(new ZodValidationPipe(loginSchema)) body: unknown) {
+      return { params: { id }, body };
+    }
+
+    @Get("failure")
+    failure() { throw new AppError("private detail", 503); }
+
+    @Get("me")
+    @Auth()
+    me(@Req() req: Request) { return { id: req.user?._id, sessionId: req.sessionId }; }
+
+    @Get("optional")
+    @OptionalAuth()
+    optional(@Req() req: Request) { return { loggedIn: !!req.user }; }
+
+    @Get("admin")
+    @Auth("admin")
+    admin() { return "OK"; }
+
+    @Get("mixed")
+    @OptionalAuth()
+    @Cache(10)
+    mixed(@Req() req: Request) { return { id: req.user?._id ?? null }; }
+
+    @Get("limit")
+    @UseGuards(new RateLimitGuard({ name: scope, max: 1, windowSec: 1 }))
+    limit() { return "OK"; }
+
+    @Post("phone")
+    @HttpCode(200)
+    @UseGuards(new RateLimitGuard({
+      name: scope + "_phone", max: 1, windowSec: 30, key: byPhone, message: "Wait before retrying",
+    }))
+    phone(@Body(new ZodValidationPipe(loginSchema)) body: unknown) { return body; }
+
+    @Get("user")
+    @UseGuards(AuthGuard, new RateLimitGuard({ name: scope + "_user", max: 1, windowSec: 30, key: byUser }))
+    user() { return "OK"; }
+
+    @Post("upload")
+    @UseInterceptors(new UploadInterceptor())
+    upload() { return "OK"; }
+
+    @Get("public")
+    @Cache(10)
+    publicPage() { return { hits: ++this.hits }; }
+
+    @Get("private")
+    @Header("Cache-Control", "private")
+    @Cache(10)
+    privatePage() { return { hits: ++this.hits }; }
+
+    @Get(["doctors", "doctors/:id"])
+    @Cache(30, doctors)
+    doctorPage() { return { value: randomUUID() }; }
+
+    @Get("home")
+    @Cache(30, home)
+    homePage() { return { value: randomUUID() }; }
+
+    @Get("gallery")
+    @Cache(30, scope + "_gallery")
+    gallery() { return { value: randomUUID() }; }
+
+    @Delete("doctors/:id")
+    @Auth()
+    @ClearCache(doctors, home)
+    @HttpCode(204)
+    remove(@Param("id") id: string) {
+      if (id === "missing") throw new AppError("Not found", 404);
+    }
+  }
+
+  @Module({ imports: [AppModule], controllers: [TestController] })
+  class TestModule {}
+
+  const app = await createApp(scope + "_api", TestModule);
   t.after(async () => {
-    server?.close();
-    if (redis.isReady) await redis.del([doctors, home].map(name => "nivora:cache:version:" + name));
-    if (redis.isOpen) redis.destroy();
-    if (mongoose.connection.name === scope) await mongoose.connection.dropDatabase();
-    await mongoose.disconnect();
+    try {
+      if (redis.isReady) await redis.del([doctors, home].map(name => "nivora:cache:version:" + name));
+      if (mongoose.connection.name === scope) await mongoose.connection.dropDatabase();
+    } finally {
+      await app.close();
+    }
   });
-  await mongoose.connect("mongodb://127.0.0.1:27017", { dbName: scope, serverSelectionTimeoutMS: 3000 });
-  await redis.connect();
-  const routes = express.Router();
-  const json: RequestHandler = (req, res) => res.json(req.validated);
-  routes.post("/input/:id", validateObjectId(), validate(loginSchema), json);
-  routes.get("/failure", () => { throw new AppError("private detail", 503); });
-  routes.get("/me", auth, (req, res) => res.json({ id: req.user?._id, sessionId: req.sessionId }));
-  routes.get("/optional", optionalAuth, (req, res) => res.json({ loggedIn: !!req.user }));
-  routes.get("/admin", auth, requireRole("admin"), (req, res) => res.sendStatus(200));
-  routes.get("/mixed", optionalAuth, cache(10), (req, res) => {
-    res.json({ id: req.user?._id ?? null });
+  await app.listen(0, "127.0.0.1");
+  const base = await app.getUrl() + "/api";
+  const request = (path: string, options?: RequestInit) => fetch(base + path, options);
+
+  await t.test("Nest phone signup, single-use OTP, session rotation and signout", async ctx => {
+    let code = "";
+    const phone = "+12125550155";
+    const sms = ctx.mock.method(app.get(SmsService), "sendCode", async (to: string, value: string) => {
+      assert.equal(to, phone);
+      code = value;
+    });
+    const post = (path: string, body = {}, cookie = "") => request("/auth/" + path, {
+      method: "POST", headers: { "content-type": "application/json", cookie }, body: JSON.stringify(body),
+    });
+    const readCookie = (response: Response, name: string) => {
+      const row = response.headers.getSetCookie().find(value => value.startsWith(name + "="));
+      assert.ok(row && row.includes("HttpOnly") && row.includes("SameSite=Lax"));
+      return row.split(";")[0];
+    };
+    assert.equal((await post("refresh")).status, 401);
+    assert.equal((await post("verify-code", { phone, code: "12" })).status, 422);
+    const sends = await Promise.all([post("send-code", { phone: "+1 (212) 555-0155" }), post("send-code", { phone })]);
+    assert.deepEqual(sends.map(r => r.status).sort(), [200, 429]);
+    assert.equal(sms.mock.callCount(), 1);
+    assert.match(code, /^[0-9]{6}$/);
+    const sent = sends.find(r => r.ok)!;
+    assert.equal(sent.headers.get("cache-control"), "no-store");
+    assert.ok(sent.headers.get("ratelimit")?.includes("send-otp"));
+    const attempts = await Promise.all([post("verify-code", { phone, code }), post("verify-code", { phone, code })]);
+    assert.deepEqual(attempts.map(r => r.status).sort(), [200, 400]);
+    const verified = attempts.find(r => r.ok)!;
+    const body = await verified.json();
+    assert.equal(body.data.phone, phone);
+    assert.equal(body.data.role, "user");
+    assert.ok(body.data.lastLoginAt);
+    assert.equal(body.tokens, undefined);
+    const first = readCookie(verified, "accessToken");
+    const second = readCookie(verified, "refreshToken");
+    const me = (cookie: string) => request("/me", { headers: { cookie } });
+    const current = await (await me(first)).json();
+    assert.equal(current.id, body.data._id);
+    assert.equal(await Session.countDocuments({ user: current.id }), 1);
+    const rotations = await Promise.all([post("refresh", {}, second), post("refresh", {}, second)]);
+    assert.deepEqual(rotations.map(r => r.status).sort(), [200, 401]);
+    const refreshed = rotations.find(r => r.ok)!;
+    const third = readCookie(refreshed, "accessToken");
+    const fourth = readCookie(refreshed, "refreshToken");
+    assert.notEqual(third, first);
+    assert.notEqual(fourth, second);
+    assert.deepEqual(await (await me(third)).json(), current);
+    const out = await post("signout", {}, fourth);
+    assert.equal(out.headers.getSetCookie().filter(value => value.includes("1970")).length, 2);
+    assert.equal((await me(first)).status, 401);
+    assert.equal((await me(third)).status, 401);
+    assert.equal((await post("refresh", {}, fourth)).status, 401);
   });
-  const ok: RequestHandler = (_req, res) => res.sendStatus(200);
-  routes.get("/limit", rateLimit({ name: scope, max: 1, windowSec: 1 }), ok);
-  routes.post("/phone", validate(loginSchema), rateLimit({
-    name: scope + "_phone", max: 1, windowSec: 30, key: byPhone, message: "Wait before retrying",
-  }), ok);
-  routes.get("/user", auth, rateLimit({
-    name: scope + "_user", max: 1, windowSec: 30, key: byUser,
-  }), ok);
-  routes.post("/upload", upload(), (req, res) => res.sendStatus(201));
-  let hits = 0;
-  routes.get("/public", cache(10), (req, res) => res.json({ hits: ++hits }));
-  routes.get("/private", cache(10), (req, res) => res.set("Cache-Control", "private").json({ hits: ++hits }));
-  const snapshot: RequestHandler = (_req, res) => res.json({ value: randomUUID() });
-  routes.get("/doctors", cache(30, doctors), snapshot);
-  routes.get("/doctors/:id", cache(30, doctors), snapshot);
-  routes.get("/home", cache(30, home), snapshot);
-  routes.get("/gallery", cache(30, scope + "_gallery"), snapshot);
-  routes.delete("/doctors/:id", auth, clearCache(doctors, home), (req, res) => {
-    if (req.params.id === "missing") throw new AppError("Not found", 404);
-    res.sendStatus(204);
+
+  await t.test("OTP attempt cap, resend after SMS failure, admin login and banned users", async ctx => {
+    const phone = "+989120000001";
+    let code = "";
+    let unavailable = true;
+    ctx.mock.method(app.get(SmsService), "sendCode", async (_phone: string, value: string) => {
+      if (unavailable) throw new AppError("Provider failed", 502);
+      code = value;
+    });
+    const otp = app.get(OtpService);
+    await assert.rejects(otp.send(phone), { status: 502 });
+    unavailable = false;
+    await otp.send(phone);
+    for (let i = 0; i < 5; i++) await assert.rejects(otp.verify(phone, "000000"), { status: 400 });
+    await assert.rejects(otp.verify(phone, code), /expired/);
+    const service = app.get(AuthService);
+    const login = async () => {
+      await service.sendCode(phone);
+      return service.verifyCode({ phone, code }, { ip: "127.0.0.1", userAgent: "" });
+    };
+    const first = await login();
+    assert.equal(first.user.role, "admin");
+    const second = await login();
+    assert.equal(first.user.id, second.user.id);
+    assert.equal(await Session.countDocuments({ user: first.user.id }), 2);
+    await first.user.updateOne({ isBanned: true });
+    await assert.rejects(login(), { status: 403 });
+    await assert.rejects(service.refresh(first.tokens.refreshToken, { ip: "", userAgent: "" }), { status: 401 });
   });
-  server = createApp(routes, scope + "_api").listen(0, "127.0.0.1");
-  await once(server, "listening");
-  const address = server.address();
-  assert.ok(address && typeof address !== "string");
-  const request = (path: string, options?: RequestInit) => fetch("http://127.0.0.1:" + address.port + path, options);
 
   await t.test("Zod, ObjectId, JSON errors and missing routes", async () => {
     const id = new mongoose.Types.ObjectId().toString();
@@ -95,11 +231,13 @@ test("HTTP middleware", async t => {
     assert.equal(form.success, false);
     assert.equal(form.message, "Please check the form");
     assert.ok(form.errors.phone);
-    assert.equal((await post(id, "{")).status, 400);
+    const malformed = await post(id, "{");
+    assert.equal(malformed.status, 400);
+    assert.deepEqual(await malformed.json(), { success: false, message: "Invalid JSON" });
     assert.deepEqual(await (await post(id, data)).json(), { params: { id }, body: { phone: "+12125550146" } });
     const missing = await request("/missing?secret=hidden");
     assert.equal(missing.status, 404);
-    assert.deepEqual(await missing.json(), { success: false, message: "Not found: GET /missing" });
+    assert.deepEqual(await missing.json(), { success: false, message: "Not found: GET /api/missing" });
   });
 
   await t.test("HTTP errors use a consistent, non-cacheable response", async () => {
@@ -219,7 +357,7 @@ test("HTTP middleware", async t => {
     assert.equal(await get("/public", { authorization: "Bearer test" }), 3);
     assert.equal(await get("/private"), 4);
     assert.equal(await get("/private"), 5);
-    assert.equal(await invalidateCache("/public?id=" + scope), 1);
+    assert.equal(await invalidateCache("/api/public?id=" + scope), 1);
     assert.equal(await get("/public"), 6);
   });
 

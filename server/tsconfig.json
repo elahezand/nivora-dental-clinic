@@ -3,6 +3,8 @@
     "target": "ES2022",
     "module": "NodeNext",
     "strict": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
     "noEmitOnError": true,
@@ -10,5 +12,5 @@
     "rootDir": ".",
     "types": ["node"]
   },
-  "include": ["*.ts", "app/**/*.ts", "tests/**/*.ts"]
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
 }

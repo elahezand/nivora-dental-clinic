@@ -6,7 +6,7 @@ export const issueSessionSchema = z.strictObject({
   userAgent: z.string().nullish().transform(value => value?.slice(0, 512).trim() ?? ""),
 });
 
-export const sessionTokenSchema = z.string().regex(/^[\w-]{43}$/);
+export const sessionTokenSchema = z.string().max(2048).pipe(z.jwt());
 
 export const revokeSessionSchema = z.strictObject({
   userId: objectIdSchema,

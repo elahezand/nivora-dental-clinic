@@ -8,14 +8,18 @@ const options: CookieOptions = {
   sameSite: "lax",
   path: "/",
 };
-const refreshOptions = { ...options, path: "/api/auth" };
+const legacyRefreshOptions = { ...options, path: "/api/auth" };
 
 export function setAuthCookies(res: Response, tokens: AuthTokens) {
   res.cookie(ACCESS_COOKIE, tokens.accessToken, { ...options, maxAge: ACCESS_TTL_SECONDS * 1000 });
-  res.cookie(REFRESH_COOKIE, tokens.refreshToken, { ...refreshOptions, maxAge: REFRESH_TTL_MS });
+  res.cookie(REFRESH_COOKIE, tokens.refreshToken, { ...options, maxAge: REFRESH_TTL_MS });
+  res.clearCookie(REFRESH_COOKIE, legacyRefreshOptions);
+  res.clearCookie("sessionHint", options);
 }
 
 export function clearAuthCookies(res: Response) {
+  res.clearCookie("sessionHint", options);
   res.clearCookie(ACCESS_COOKIE, options);
-  res.clearCookie(REFRESH_COOKIE, refreshOptions);
+  res.clearCookie(REFRESH_COOKIE, options);
+  res.clearCookie(REFRESH_COOKIE, legacyRefreshOptions);
 }

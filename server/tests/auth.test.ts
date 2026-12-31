@@ -41,7 +41,7 @@ test("validate session IDs, user agents and tokens", () => {
   assert.equal(issueSessionSchema.safeParse({ userId: { $ne: null } }).success, false);
   assert.equal(revokeSessionSchema.safeParse({ userId, sessionId: "invalid" }).success, false);
   assert.equal(sessionTokenSchema.safeParse("invalid").success, false);
-  assert.equal(sessionTokenSchema.safeParse("a".repeat(43)).success, true);
+  assert.equal(sessionTokenSchema.safeParse("a".repeat(43)).success, false);
 });
 
 test("store separate device records and exclude hashes from public data", async t => {

@@ -20,7 +20,7 @@ import { ObjectIdPipe } from "../src/common/pipes/object-id.pipe.js";
 import { loginSchema } from "../src/modules/auth/dto/auth.dto.js";
 import User from "../src/modules/users/schemas/user.schema.js";
 import jwt from "jsonwebtoken";
-import { ACCESS_COOKIE, signAccess } from "../src/modules/auth/utils/tokens.js";
+import { ACCESS_COOKIE, signAccess, verifyAccess, verifyRefresh } from "../src/modules/auth/utils/tokens.js";
 import Session from "../src/modules/auth/schemas/session.schema.js";
 import { AppError } from "../src/common/utils/app-error.js";
 
@@ -32,6 +32,7 @@ test("Nest HTTP integration", async t => {
   process.env.OTP_SECRET = randomBytes(32).toString("hex");
   process.env.ADMIN_PHONE = "+989120000001";
   process.env.ACCESS_TOKEN_SECRET = secret;
+  process.env.REFRESH_TOKEN_SECRET = randomBytes(32).toString("hex");
   const createSession = (user: string, type = "mobile") => Session.create({
     user, tokenHash: randomBytes(32).toString("hex"),
     device: { type, browser: "test", os: "test" },
@@ -169,7 +170,16 @@ test("Nest HTTP integration", async t => {
     assert.ok(body.data.lastLoginAt);
     assert.equal(body.tokens, undefined);
     const first = readCookie(verified, "accessToken");
+    assert.equal((await request("/auth/admin-access")).status, 401);
+    assert.equal((await request("/auth/admin-access", { headers: { cookie: first } })).status, 403);
+    assert.ok(verified.headers.getSetCookie().some(row => /^refreshToken=[^;]+;/.test(row) && row.includes("Path=/;")));
+    assert.equal(verifyAccess(first.split("=")[1]).role, "user");
     const second = readCookie(verified, "refreshToken");
+    const refreshClaims = verifyRefresh(second.split("=")[1]);
+    assert.equal(refreshClaims?.sessionId, verifyAccess(first.split("=")[1]).sessionId);
+    assert.equal(refreshClaims?.role, "user");
+    assert.equal(verifyRefresh(first.split("=")[1]), null);
+    assert.throws(() => verifyAccess(second.split("=")[1]));
     const me = (cookie: string) => request("/me", { headers: { cookie } });
     const current = await (await me(first)).json();
     assert.equal(current.id, body.data._id);
@@ -179,11 +189,14 @@ test("Nest HTTP integration", async t => {
     const refreshed = rotations.find(r => r.ok)!;
     const third = readCookie(refreshed, "accessToken");
     const fourth = readCookie(refreshed, "refreshToken");
+    assert.equal(verifyAccess(third.split("=")[1]).role, "user");
     assert.notEqual(third, first);
     assert.notEqual(fourth, second);
     assert.deepEqual(await (await me(third)).json(), current);
     const out = await post("signout", {}, fourth);
-    assert.equal(out.headers.getSetCookie().filter(value => value.includes("1970")).length, 2);
+    for (const name of ["accessToken", "refreshToken", "sessionHint"]) {
+      assert.ok(out.headers.getSetCookie().some(value => value.startsWith(name + "=") && value.includes("1970")));
+    }
     assert.equal((await me(first)).status, 401);
     assert.equal((await me(third)).status, 401);
     assert.equal((await post("refresh", {}, fourth)).status, 401);
@@ -210,6 +223,8 @@ test("Nest HTTP integration", async t => {
     };
     const first = await login();
     assert.equal(first.user.role, "admin");
+    assert.equal((await request("/auth/admin-access", cookie(first.tokens.accessToken))).status, 200);
+    assert.equal(verifyAccess(first.tokens.accessToken).role, "admin");
     const second = await login();
     assert.equal(first.user.id, second.user.id);
     assert.equal(await Session.countDocuments({ user: first.user.id }), 2);

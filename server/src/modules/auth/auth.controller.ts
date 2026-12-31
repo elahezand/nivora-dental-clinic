@@ -1,4 +1,5 @@
-import { Body, Controller, Header, UseGuards, HttpCode, Inject, Post, Req, Res } from "@nestjs/common";
+import { Auth } from "../../common/decorators/auth.decorator.js";
+import { Get, Body, Controller, Header, UseGuards, HttpCode, Inject, Post, Req, Res } from "@nestjs/common";
 import type { Request, Response } from "express";
 import type { RequestMeta, SendCodeBody, VerifyCodeBody } from "./dto/auth.types.js";
 import { byPhone, RateLimitGuard } from "../../common/guards/rate-limit.guard.js";
@@ -23,6 +24,13 @@ function refreshCookie(req: Request): string | undefined {
 @Controller("auth")
 export class AuthController {
   constructor(@Inject(AuthService) private readonly auth: AuthService) {}
+
+  @Get("admin-access")
+  @Auth("admin")
+  @Header("Cache-Control", "private, no-store")
+  adminAccess() {
+    return { success: true };
+  }
 
   @Post("send-code")
   @HttpCode(200)

@@ -158,7 +158,7 @@ export function ClinicOverview() {
         </div>
       </div>
       <div className={`${sectionActionRow} max-md:pt-1.5`}>
-        <Link className={interiorLink} href="/book?service=veneers">Plan a demo consultation <ArrowRight size={17} aria-hidden="true" /></Link>
+        <Link className={interiorLink} href="/book?service=veneers">Request a consultation <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     </section>
 
@@ -197,7 +197,7 @@ export function ClinicOverview() {
             </div>
           </dl>
         </div>
-        <Link className={`${interiorLink} md:mx-0 md:mt-3`} href="/book?service=kids">Book a child’s checkup <ArrowRight size={17} aria-hidden="true" /></Link>
+        <Link className={`${interiorLink} md:mx-0 md:mt-3`} href="/book?service=kids">Request a child’s checkup <ArrowRight size={17} aria-hidden="true" /></Link>
       </div>
     </section>
 
@@ -348,7 +348,7 @@ export function ClinicOverview() {
       <FaqList>
         <details>
           <summary>Can I book online? <Plus size={18} aria-hidden="true" /></summary>
-          <p>You can <Link href="/book">try a demo booking</Link> with a sample dentist. This saves a visit in this tab only and does not reserve a real appointment.</p>
+          <p>You can <Link href="/book">request a visit</Link> after signing in. Choose a dentist and a preferred time.</p>
         </details>
         <details>
           <summary>Where should I start if I’m unsure which service I need? <Plus size={18} aria-hidden="true" /></summary>
@@ -360,7 +360,7 @@ export function ClinicOverview() {
         </details>
         <details>
           <summary>Can I access appointments or records online? <Plus size={18} aria-hidden="true" /></summary>
-          <p>In the <Link href="/portal">patient portal</Link> you can manage a demo visit and see a sample history. Real patient records are not connected.</p>
+          <p>In the <Link href="/portal">patient portal</Link> you can review, change or cancel your visit request.</p>
         </details>
       </FaqList>
     </section>

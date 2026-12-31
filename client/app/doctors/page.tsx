@@ -8,7 +8,7 @@ import { interiorLink, interiorNotice } from "../../components/ui/classes";
 export const metadata: Metadata = { title: "Our Doctors" };
 
 export default function DoctorsPage() {
-  return <Interior title="Our doctors" description="Who would you like to meet? Choose a sample profile for your demo visit.">
+  return <Interior title="Our doctors" description="Who would you like to meet? Choose a dentist profile for your visit.">
     <div className={`${interiorNotice} mb-6`}>
       <p className="text-sm text-(--muted) sm:text-base">Not sure who to see? Start with a first-visit checkup and we’ll help you choose.</p>
       <Link href="/first-visit" className={`${interiorLink} mx-0 text-sm`}>

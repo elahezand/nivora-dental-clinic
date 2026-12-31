@@ -15,7 +15,7 @@ export function CheckupPanel() {
         <h2 id="home-next-title" className="font-heading text-[clamp(24px,3.4vw,48px)] leading-[1.08] font-semibold tracking-[-.02em] text-pretty max-md:text-[clamp(21px,5.6vw,26px)]">
           Ready for your next checkup?
         </h2>
-        <p className="mt-2 text-sm text-(--muted) sm:text-base max-md:mt-1 max-md:text-xs">Pick a sample time with Emma.</p>
+        <p className="mt-2 text-sm text-(--muted) sm:text-base max-md:mt-1 max-md:text-xs">Pick a preferred time with Emma.</p>
       </div>
       <div className="col-start-2 row-span-2 row-start-1 w-full self-center [background:radial-gradient(ellipse_at_center,#63e3e526,transparent_68%)] md:row-span-1">
         <CheckupEmblem />

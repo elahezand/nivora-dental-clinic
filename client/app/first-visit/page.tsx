@@ -7,7 +7,7 @@ import { interiorLink, interiorNotice } from "../../components/ui/classes";
 
 export const metadata: Metadata = {
   title: "Your first visit",
-  description: "Get ready for a sample visit, look around Nivora and try the demo booking flow.",
+  description: "Get ready for your first visit and explore the clinic.",
 };
 
 const steps = [
@@ -26,8 +26,8 @@ const steps = [
     icon: MapPin,
   },
   {
-    title: "Review your demo visit",
-    copy: "Choose a service, dentist and sample time. You can review, reschedule or cancel the demo in the patient portal from the same tab.",
+    title: "Review your visit",
+    copy: "Choose a service, dentist and preferred time. Manage your request in the patient portal.",
     href: "/portal",
     link: "View patient portal",
     icon: CalendarDays,
@@ -36,7 +36,7 @@ const steps = [
 
 export default function FirstVisitPage() {
   return (
-    <Interior title="Your first visit" description="Know what to expect and get ready to try a visit with Nivora.">
+    <Interior title="Your first visit" description="Here’s what to bring and what happens when you arrive.">
       <div className="grid items-start gap-6 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         <figure className="overflow-hidden">
           <div data-room="reception" className="photo-lamps relative overflow-hidden rounded-[var(--card-radius)]">
@@ -65,8 +65,8 @@ export default function FirstVisitPage() {
             ))}
           </ol>
           <div className={`${interiorNotice} mt-4`}>
-            <p className="text-sm text-(--muted)">The demo doesn’t reserve a real appointment.</p>
-            <Link href="/book" className="action-primary">Book a demo visit <ArrowRight size={17} aria-hidden="true" /></Link>
+            <p className="text-sm text-(--muted)">Sign in to save your visit request.</p>
+            <Link href="/book" className="action-primary">Request a visit <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
         </div>
       </div>

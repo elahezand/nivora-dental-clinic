@@ -35,14 +35,14 @@ export function EmmaPlanner({ service = "general" }: { service?: string }) {
           </select>
         </div>
         {day && <div className="rounded-xl bg-(--section-tint) p-4">
-          <p className="flex items-center gap-2 font-semibold"><CalendarDays size={18} aria-hidden="true" />Suggested demo time</p>
+          <p className="flex items-center gap-2 font-semibold"><CalendarDays size={18} aria-hidden="true" />Suggested time</p>
           <p className="mt-1">{day} · {time} ET</p>
         </div>}
         <p id={id + "-note"} className="text-(--muted)">You can change the time on the next screen.</p>
         {day && <Link href={{ pathname: "/book", query: { service: care, day, time } }} prefetch={false}
           onClick={() => dialog.current?.close()}
           className="action-primary min-h-12">
-          Review demo visit <ArrowRight size={17} aria-hidden="true" />
+          Review visit <ArrowRight size={17} aria-hidden="true" />
         </Link>}
       </div>
     </dialog>

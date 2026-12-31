@@ -17,7 +17,7 @@ export function DoctorProfiles() {
           <h2 className="font-heading text-[clamp(23px,2.2vw,32px)] font-semibold tracking-tight">{name}</h2>
           <p className="mt-1 font-medium text-(--blue)">{role}</p>
           <p className="mt-3 mb-5 leading-relaxed text-(--muted)">{bio}</p>
-          <Link href={`/book?doctor=${id}`} aria-label={`Choose ${name} for a demo visit`}
+          <Link href={`/book?doctor=${id}`} aria-label={`Choose ${name} for a visit`}
             className={`${interiorLink} mt-auto`}>
             Choose {name} <ArrowRight size={17} aria-hidden="true" />
           </Link>

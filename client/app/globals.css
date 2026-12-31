@@ -496,8 +496,12 @@ html[data-mobile-pages] .home-faq details p {
   }
 }
 
+@layer base {
+  button:disabled { cursor: not-allowed; opacity: .6; }
+}
+
 @utility action-primary {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-(--primary-action) px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_#10365e80] hover:bg-(--home-navy) hover:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-(--primary-action) px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_-8px_#10365e80] [&:hover:not(:disabled)]:bg-(--home-navy) motion-safe:[&:hover:not(:disabled)]:-translate-y-0.5 motion-safe:transition-all motion-safe:duration-200;
 }
 
 @utility action-secondary {
@@ -574,8 +578,8 @@ html[data-mobile-pages] .home-faq details p {
     --home-navy: #142e4a;
     --home-blue-gradient: linear-gradient(118deg, light-dark(#142e4a, #0d2032), light-dark(#125954, #15423f) 58%, light-dark(#104744, #103532));
     --section-base: var(--page);
-    --surface-soft: light-dark(#f4f9f7, #10232b);
-    --section-tint: light-dark(#f5faf8, #102429);
+    --surface-soft: light-dark(#f4f9f7, #101e32);
+    --section-tint: light-dark(#f5faf8, #101e32);
     --section-ink: var(--ink);
     --section-muted: var(--muted);
     --button-face: light-dark(#ffffff, #e5f1ed);
@@ -585,13 +589,13 @@ html[data-mobile-pages] .home-faq details p {
     --ink: light-dark(#142e4a, #eef5ff);
     --blue: light-dark(#116863, #85ded0);
     --page: light-dark(#ffffff, #0a1423);
-    --rule: light-dark(#cbded8, #345450);
+    --rule: light-dark(#cbded8, #395067);
     --site-content-width: 1260px;
     --card-radius: 24px;
     --primary-action: #116863;
     --muted: light-dark(#405966, #c3d5df);
     --surface: light-dark(#ffffff, #122034);
-    --surface-tint: light-dark(#e5f1ed, #183936);
+    --surface-tint: light-dark(#e5f1ed, #172a40);
     --warm-tint: light-dark(#f7f2ea, #302a26);
     --footer-base: light-dark(#f5faf8, #0a1423);
     --control-surface: light-dark(#d5e9e3, #204640);
@@ -610,7 +614,7 @@ html[data-mobile-pages] .home-faq details p {
       radial-gradient(ellipse 3.3% 8% at 34.38% 26.38%, #fff8df 7%, #ffcf87a0 20%, #ffb66626 53%, transparent 100%);
   }
 
-  main :where(img:not(.clinic-image, .emma-portrait img, .emma-approval img, .emma-intro-portrait img)) {
+  main :where(img:not(.clinic-image, .emma-portrait img, .emma-intro-portrait img)) {
     filter: brightness(var(--site-image-brightness));
   }
 
@@ -690,207 +694,6 @@ html[data-mobile-pages] .home-faq details p {
 @keyframes dentist-enter {
   from { opacity: 0; transform: translateX(-10px); }
   to { opacity: 1; transform: translateX(0); }
-}
-
-.emma-approval-scene {
-  display: grid;
-  gap: 1.25rem;
-  align-items: end;
-}
-
-.emma-approval {
-  position: relative;
-  justify-self: center;
-  width: min(100%, 220px);
-  height: 268px;
-  margin: 0;
-  overflow: hidden;
-}
-
-.emma-approval img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 6%;
-  filter: drop-shadow(0 18px 28px #0d2a4d33);
-}
-
-.emma-approval-tablet-wrap {
-  perspective: 900px;
-}
-
-.emma-approval-tablet {
-  position: relative;
-  overflow: hidden;
-  border: 10px solid #1a2740;
-  border-radius: 22px;
-  background: #142e4a;
-  box-shadow:
-    0 22px 40px -22px #0d2a4d88,
-    inset 0 0 0 1px #ffffff22;
-  transform-origin: 50% 80%;
-}
-
-.emma-approval-camera {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #314866;
-  translate: -50% 0;
-}
-
-.emma-approval-screen {
-  min-height: 220px;
-  padding: 1.15rem 1.15rem 1.05rem;
-  background:
-    radial-gradient(circle at 88% 12%, #6ee7e833, transparent 28%),
-    linear-gradient(180deg, #f7f2ea, #e5f1ed);
-  color: #142e4a;
-}
-
-.emma-approval-kicker {
-  margin: 0 0 0.7rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #116863;
-}
-
-.emma-approval-line {
-  margin: 0;
-  min-height: 1.2em;
-  font-family: var(--display-font), Georgia, serif;
-  font-size: clamp(1.7rem, 4vw, 2.35rem);
-  font-weight: 650;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-
-.emma-approval-wait {
-  margin: 0.45rem 0 0;
-  min-height: 1.5em;
-  font-size: 1.05rem;
-  font-weight: 650;
-  color: var(--primary-action);
-}
-
-.emma-approval-caret {
-  display: inline-block;
-  width: 0.08em;
-  height: 0.9em;
-  margin-left: 0.08em;
-  background: var(--primary-action);
-  vertical-align: -0.08em;
-}
-
-.emma-approval-details {
-  display: grid;
-  gap: 0.35rem;
-  margin: 1rem 0 0;
-  padding-top: 0.85rem;
-  border-top: 1px solid #cbded8;
-  font-size: 0.92rem;
-}
-
-.emma-approval-details div {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.emma-approval-details dt {
-  color: #405966;
-}
-
-.emma-approval-details dd {
-  margin: 0;
-  font-weight: 700;
-  text-align: right;
-}
-
-@media (min-width: 760px) {
-  .emma-approval-scene {
-    grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
-    gap: 1.5rem;
-    align-items: center;
-  }
-
-  .emma-approval {
-    width: 100%;
-    height: 292px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .emma-approval {
-    animation: emma-arrive 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-  }
-
-  .emma-approval-tablet {
-    animation: tablet-show 0.72s 0.28s cubic-bezier(0.2, 0.8, 0.25, 1) both;
-  }
-
-  .emma-approval-caret {
-    animation: emma-caret 0.9s steps(1) infinite;
-  }
-
-  .emma-approval-details {
-    animation: emma-details-in 0.4s ease-out both;
-  }
-}
-
-@keyframes emma-arrive {
-  from {
-    opacity: 0;
-    translate: 42px 18px;
-  }
-}
-
-@keyframes tablet-show {
-  from {
-    opacity: 0;
-    transform: rotateY(-68deg) rotateX(8deg) translateY(16px);
-  }
-}
-
-@keyframes emma-caret {
-  50% { opacity: 0; }
-}
-
-@keyframes emma-details-in {
-  from {
-    opacity: 0;
-    translate: 0 8px;
-  }
-}
-
-:root[data-theme="dark"] .emma-approval-screen {
-  background:
-    radial-gradient(circle at 88% 12%, #6ee7e822, transparent 28%),
-    linear-gradient(180deg, #183936, #102429);
-  color: #eef5ff;
-}
-
-:root[data-theme="dark"] .emma-approval-kicker,
-:root[data-theme="dark"] .emma-approval-wait {
-  color: #85ded0;
-}
-
-:root[data-theme="dark"] .emma-approval-details {
-  border-top-color: #345450;
-}
-
-:root[data-theme="dark"] .emma-approval-details dt {
-  color: #c3d5df;
-}
-
-:root[data-theme="dark"] .emma-approval-caret {
-  background: #85ded0;
 }
 
 .emma-intro {
@@ -977,3 +780,16 @@ html[data-mobile-pages] .home-faq details p {
   }
 }
 
+
+@keyframes molar-float {
+  0%, 100% { transform: translateY(2px); }
+  50% { transform: translateY(-4px) rotate(-3deg); }
+}
+
+:root[data-theme="dark"] .login-arch { fill: #223b55; }
+:root[data-theme="dark"] .login-arch-line { stroke: #426482; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .login-arch { fill: #223b55; }
+  :root:not([data-theme]) .login-arch-line { stroke: #426482; }
+}

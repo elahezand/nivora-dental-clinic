@@ -13,7 +13,7 @@ type InteriorProps = {
 export function Interior({ title, description, children, layout = "standard", visual }: InteriorProps) {
   const split = layout === "split";
   return <section className="relative isolate pb-[clamp(56px,7vw,96px)]">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-1 h-[min(42vh,380px)] [background:linear-gradient(180deg,var(--section-tint),transparent)]" />
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-1 h-[min(42vh,380px)] [background:linear-gradient(180deg,light-dark(var(--section-tint),transparent),transparent)]" />
     <div className="mx-auto w-[min(92%,var(--site-content-width))] pt-3 md:pt-5">
     <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm text-(--muted)">
       <Link href="/" className="inline-flex min-h-11 items-center font-semibold text-(--blue) hover:underline">Home</Link>

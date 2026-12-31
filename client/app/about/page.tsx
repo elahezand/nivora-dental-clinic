@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "About Nivora" };
 const topics = [
   {
     title: "Get to know your dentist",
-    copy: "Read about each dentist’s approach, then choose who you’d like to see for your demo visit.",
+    copy: "Read about each dentist’s approach, then choose who you’d like to see for your visit.",
     href: "/doctors",
     label: "Meet our dentists",
     icon: Stethoscope,
@@ -31,7 +31,7 @@ export default function AboutPage() {
       <section aria-labelledby="about-emma-title" className="grid items-end overflow-hidden rounded-[26px] border border-(--rule) bg-(--surface-tint) sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="self-center px-6 pt-7 sm:p-8 lg:p-12">
           <h2 id="about-emma-title" className="font-heading text-[clamp(28px,4.2vw,52px)] leading-[1.08] font-semibold tracking-tight text-balance">Meet Emma, your virtual guide</h2>
-          <p className="mt-4 max-w-[43ch] leading-relaxed text-(--muted)">Tell Emma what you’d like to discuss and she’ll help you explore services and pick a sample visit time.</p>
+          <p className="mt-4 max-w-[43ch] leading-relaxed text-(--muted)">Tell Emma what you’d like to discuss and she’ll help you explore services and pick a preferred time.</p>
           <Link className={interiorLink} href="/#emma">Talk to Emma <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
         <div className="relative min-w-0 justify-self-center">

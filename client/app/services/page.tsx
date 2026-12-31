@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Interior } from "../../components/layout/interior";
-import { services } from "../../components/clinic/services";
 import { EmmaIntro } from "../../components/nurse/emma-intro";
+import { services } from "../../components/clinic/services";
 
 export const metadata: Metadata = { title: "Dental Services" };
 
 export default function ServicesPage() {
   return <Interior layout="split" title="Dental services"
-    description="Choose a service to try the booking form with that option already selected."
+    description="Choose a service to start your visit request. You can change it before you submit."
     visual={<div className="mt-6">
       <EmmaIntro portrait="services" label="Emma introduces dental services" message="I’m Emma. If you’re unsure where to start, choose Checkups & general care. You can change it on the next page." />
     </div>}>
@@ -25,7 +25,7 @@ export default function ServicesPage() {
               <h2 className="text-xl font-semibold tracking-tight group-hover:text-(--blue) sm:text-2xl">{name}</h2>
               <p className="mt-1.5 max-w-[54ch] leading-relaxed text-(--muted)">{description}</p>
               <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-(--blue) group-hover:underline">
-                Plan a demo visit <ArrowUpRight size={16} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                Request a visit <ArrowUpRight size={16} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
               </span>
             </div>
           </Link>

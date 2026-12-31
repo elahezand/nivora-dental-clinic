@@ -50,7 +50,7 @@ export function DentistSlider() {
         </button>)}
       </div>
       <Link className={planLink} href={`/book?doctor=${doctor.id}`}>
-        <CalendarDays size={18} aria-hidden="true" /> Book a demo visit
+        <CalendarDays size={18} aria-hidden="true" /> Request a visit
       </Link>
       <div className="dentist-controls flex items-center gap-3.5 mt-6.5 [&_span]:[font-variant-numeric:tabular-nums]
         [&_span]:text-[13.5px] [&_span]:font-semibold [&_span]:tracking-[.08em] [&_span]:text-(--muted)

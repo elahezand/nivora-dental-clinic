@@ -1,3 +1,4 @@
+import { visitDays } from "../src/modules/visits/visit.dto.js";
 import { Body, Controller, Delete, Get, Header, HttpCode, Module, Param, Post, Req, UseGuards, UseInterceptors } from "@nestjs/common";
 import type { Request } from "express";
 import { AppModule } from "../src/app.module.js";
@@ -136,6 +137,28 @@ test("Nest HTTP integration", async t => {
   await app.listen(0, "127.0.0.1");
   const base = await app.getUrl() + "/api";
   const request = (path: string, options?: RequestInit) => fetch(base + path, options);
+
+  await t.test("visit requests belong to the signed-in patient", async () => {
+    const path = "/visits/current";
+    const a = await User.create({ phone: "+12125550181" });
+    const b = await User.create({ phone: "+12125550182" });
+    const first = access(a.id, (await createSession(a.id)).id);
+    const second = access(b.id, (await createSession(b.id)).id);
+    const put = (body: object) => request(path, {
+      method: "PUT", body: JSON.stringify(body), headers: { ...first.headers, "content-type": "application/json" },
+    });
+    const visit = { service: "Dental implants", doctor: "Dr. Sara Ellis", day: visitDays()[0], time: "9:00 am" };
+    assert.equal((await request(path)).status, 401);
+    assert.equal((await put({ ...visit, user: b.id })).status, 422);
+    assert.equal((await put({ ...visit, day: "yesterday" })).status, 422);
+    assert.deepEqual((await (await put(visit)).json()).data, visit);
+    assert.equal((await (await request(path, second)).json()).data, null);
+    await request(path, { ...second, method: "DELETE" });
+    assert.deepEqual((await (await request(path, first)).json()).data, visit);
+    assert.equal((await (await put({ ...visit, time: "10:30 am" })).json()).data.time, "10:30 am");
+    await request(path, { ...first, method: "DELETE" });
+    assert.equal((await (await request(path, first)).json()).data, null);
+  });
 
   await t.test("Nest phone signup, single-use OTP, session rotation and signout", async ctx => {
     let code = "";

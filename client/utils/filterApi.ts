@@ -21,4 +21,3 @@ export function filterApi(request: NextRequest) {
   if (auth.length) headers.set("cookie", auth.join("; "));
   return NextResponse.next({ request: { headers } });
 }
-

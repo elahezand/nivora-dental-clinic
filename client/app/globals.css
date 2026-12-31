@@ -416,6 +416,12 @@ html[data-mobile-pages] .home-faq details p {
   .footer-page .site-footer-inner { @apply gap-2 py-1.5; }
 }
 
+@media (width < 540px) and (height < 620px) {
+  html[data-mobile-pages] .footer-page { --mobile-slide-inset: 5px; }
+  .footer-page .site-footer-inner { @apply gap-1 py-1; }
+  .footer-page .site-footer-inner nav { @apply py-1; }
+}
+
 @media (540px <= width < 768px) and (height < 560px) {
   .footer-page .home-checkup { @apply my-1 grid-cols-[minmax(0,1fr)_60px_auto] py-1.5; }
   .footer-page .home-checkup h2 { @apply text-xl; }

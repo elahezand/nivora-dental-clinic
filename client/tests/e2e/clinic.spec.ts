@@ -3,6 +3,30 @@ import AxeBuilder from "@axe-core/playwright";
 
 test.use({ baseURL: async ({}, use) => use(process.env.CLINIC_TEST_URL) });
 
+test.beforeEach(async ({ page, context, baseURL }, info) => {
+  if (info.title.startsWith("guest navigation")) return;
+  const payload = { role: "user", kind: "access", exp: Math.floor(Date.now() / 1000) + 600 };
+  const value = "header." + Buffer.from(JSON.stringify(payload)).toString("base64url") + ".signature";
+  if (!info.title.startsWith("shared patient navigation")) {
+    await context.addCookies([{ url: baseURL!, name: "accessToken", value, httpOnly: true }]);
+  }
+  let visit: unknown = null;
+  await page.route("**/api/visits/current", route => {
+    const request = route.request();
+    if (request.method() === "PUT") visit = request.postDataJSON();
+    if (request.method() === "DELETE") visit = null;
+    return route.fulfill({ json: { success: true, data: visit } });
+  });
+});
+
+test("guest navigation preserves visit selections and protects the portal", async ({ page }) => {
+  for (const path of ["/book?doctor=ellis&service=implants", "/portal"]) {
+    await page.goto(path);
+    await expect(page.getByLabel("Mobile number")).toBeVisible();
+    expect(new URL(page.url()).searchParams.get("next")).toBe(path);
+  }
+});
+
 test("select care, book, reload, reschedule and cancel", async ({ page }) => {
   await page.goto("/services");
   await page.getByRole("link", { name: /^Dental implants / }).click();
@@ -10,7 +34,7 @@ test("select care, book, reload, reschedule and cancel", async ({ page }) => {
   await page.getByRole("combobox", { name: "Dentist", exact: true }).selectOption("Dr. Sara Ellis");
   await page.getByRole("combobox", { name: "Visit date" }).selectOption({ index: 1 });
   await page.getByText("9:00 am", { exact: true }).click();
-  await page.getByRole("button", { name: "Book demo visit" }).click();
+  await page.getByRole("button", { name: "Request a visit" }).click();
   await page.getByRole("link", { name: /Manage visit/ }).click();
   await expect(page).toHaveURL(/\/portal$/);
   await page.reload();
@@ -18,17 +42,17 @@ test("select care, book, reload, reschedule and cancel", async ({ page }) => {
   for (const value of ["Dental implants", "Dr. Sara Ellis", "9:00 am"]) await expect(summary).toContainText(value);
   await page.getByRole("link", { name: /Reschedule/ }).click();
   await page.getByText("10:30 am", { exact: true }).click();
-  await page.getByRole("button", { name: "Replace demo visit" }).click();
+  await page.getByRole("button", { name: "Update request" }).click();
   await page.getByRole("link", { name: /Manage visit/ }).click();
   await expect(summary).toContainText("10:30 am");
-  await page.getByText("Cancel demo visit").click();
+  await page.getByText("Cancel request").click();
   await page.getByText("Keep visit").click();
   await expect(summary).toContainText("10:30 am");
-  await page.getByText("Cancel demo visit").click();
+  await page.getByText("Cancel request").click();
   await page.getByText("Confirm cancellation").click();
-  await expect(page.getByText("Demo visit cancelled")).toBeVisible();
+  await expect(page.getByText("Request cancelled")).toBeVisible();
   await page.reload();
-  await expect(page.getByText("No demo visit booked")).toBeVisible();
+  await expect(page.getByText("No visit requested")).toBeVisible();
 });
 
 test("menu, gallery keyboard controls and focus restoration", async ({ page, isMobile }) => {
@@ -180,7 +204,7 @@ test("hero downloads one AVIF per picture and clinic photos decode", async ({ pa
     await images.evaluateAll(nodes => Promise.all(nodes.map(node => {
       const image = node as HTMLImageElement;
       image.loading = "eager";
-      return image.decode();
+      return image.decode().catch(() => { throw new Error("Failed to decode " + image.currentSrc + " on " + location.pathname); });
     })));
   }
 });
@@ -195,9 +219,9 @@ test("booking stays visible and Emma announces only the answer", async ({ page, 
     await expect(header).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     expect((await page.locator(".hero-backdrop").boundingBox())?.y).toBeLessThanOrEqual(1);
     await expect(header.locator("[data-header-shell]")).toBeVisible();
-    const cta = page.locator(".site-header").getByRole("link", { name: "Book a demo" });
+    const cta = page.locator(".site-header").getByRole("link", { name: "Request a visit" });
     await expect(cta).toBeInViewport({ ratio: 1 });
-    await expect(cta).toHaveText("Book a demo");
+    await expect(cta).toHaveText("Request a visit");
     await expect(page.locator("h1")).toBeInViewport({ ratio: 1 });
     expect(await page.locator("h1").evaluate(el => el.clientWidth)).toBeGreaterThan(80);
     const guide = page.locator(".hero-stage").getByRole("group", { name: "Ask Emma for help" });
@@ -226,7 +250,7 @@ test("booking stays visible and Emma announces only the answer", async ({ page, 
       nodes.map(el => el.getBoundingClientRect().toJSON()));
     expect(boxes[0].bottom).toBeLessThanOrEqual(boxes[1].top);
     await cta.click();
-    await expect(page.getByRole("heading", { name: "Demo booking" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Request a visit" })).toBeVisible();
     await page.getByRole("link", { name: /View sample contact details/ }).click();
     await expect(page).toHaveURL(/\/contact$/);
   }
@@ -259,7 +283,7 @@ test("Emma's banner links reach the requested sections", async ({ page, isMobile
   }
 });
 
-test("Emma suggests an editable demo time without saving it", async ({ page }) => {
+test("Emma suggests an editable time without saving it", async ({ page }) => {
   await page.goto("/");
   const start = page.locator(".hero").getByRole("button", { name: "Plan with Emma" });
   await start.click();
@@ -274,14 +298,14 @@ test("Emma suggests an editable demo time without saving it", async ({ page }) =
   const [date, time] = (await slot.innerText()).replace(" ET", "").split(" · ");
   const audit = await new AxeBuilder({ page }).include("dialog[open]").analyze();
   expect(audit.violations.map(v => v.id)).toEqual([]);
-  await dialog.getByRole("link", { name: "Review demo visit" }).click();
+  await dialog.getByRole("link", { name: "Review visit" }).click();
   await expect(page.getByLabel("Type of care")).toHaveValue("kids");
   await expect(page.getByRole("combobox", { name: "Visit date" })).toHaveValue(date);
   await expect(page.getByRole("radio", { name: time, exact: true })).toBeChecked();
   await page.getByText("10:30 am", { exact: true }).click();
   await expect(page.getByRole("radio", { name: "10:30 am" })).toBeChecked();
   await page.goto("/portal");
-  await expect(page.getByText("No demo visit booked")).toBeVisible();
+  await expect(page.getByText("No visit requested")).toBeVisible();
 });
 
 
@@ -495,22 +519,22 @@ test("the children's teeth animate automatically and booking stays reachable", a
   await expect(teeth.first()).toHaveCSS("animation-play-state", "running");
   await expect(section.getByText("Before the visit", { exact: true })).toBeInViewport();
   await expect(section.getByText("At the clinic", { exact: true })).toBeInViewport();
-  await expect(section.getByRole("link", { name: "Book a child’s checkup" })).toBeInViewport();
+  await expect(section.getByRole("link", { name: "Request a child’s checkup" })).toBeInViewport();
   if (isMobile) await expect.poll(() => section.evaluate(el => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(1);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(teeth.first()).toHaveCSS("animation-name", "none");
-  await section.getByRole("link", { name: "Book a child’s checkup" }).click();
+  await section.getByRole("link", { name: "Request a child’s checkup" }).click();
   await expect(page.getByLabel("Type of care")).toHaveValue("kids");
 });
 
-test("veneers and bonding are available in services and demo planning", async ({ page }) => {
+test("veneers and bonding are available in services and visit planning", async ({ page }) => {
   await page.goto("/#veneers");
   const section = page.getByRole("region", { name: "Veneers & composite bonding" });
   await expect(section.getByRole("heading", { name: "Porcelain veneers" })).toBeVisible();
   const comparison = section.getByRole("img", { name: /simulated before-and-after smiles/i });
   await comparison.scrollIntoViewIfNeeded();
   await comparison.evaluate((image: HTMLImageElement) => image.decode());
-  await section.getByRole("link", { name: "Plan a demo consultation" }).click();
+  await section.getByRole("link", { name: "Request a consultation" }).click();
   await expect(page.getByLabel("Type of care")).toHaveValue("veneers");
 
   await page.goto("/services#veneers");
@@ -521,29 +545,87 @@ test("veneers and bonding are available in services and demo planning", async ({
   await page.locator(".hero").getByRole("button", { name: "Plan with Emma" }).click();
   const planner = page.getByRole("dialog", { name: "Plan with Emma" });
   await planner.getByRole("combobox").selectOption("veneers");
-  await planner.getByRole("link", { name: "Review demo visit" }).click();
+  await planner.getByRole("link", { name: "Review visit" }).click();
   await expect(page.getByLabel("Type of care")).toHaveValue("veneers");
 });
 
-test("care cards use the new order and past demo visits still reopen", async ({ page }) => {
+test("care cards use the new order and past visits still reopen", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#care .service-options a")).toHaveText([
     "Checkups & general care", "Preventive care", "Children’s dentistry", "Orthodontics",
     "Dental implants", "Dentures", "Cosmetic consultation", "Veneers & composite bonding",
   ]);
-  await page.evaluate(() => sessionStorage.setItem("nivora.demo.visit", JSON.stringify({
+  await page.route("**/api/visits/current", route => route.fulfill({ json: { success: true, data: {
     service: "Cosmetic dentistry", doctor: "Dr. Sara Ellis", day: "Tue, Jan 8, 2030", time: "9:00 am",
-  })));
+  } } }));
   await page.goto("/portal");
   await page.getByRole("link", { name: /Reschedule/ }).click();
   await expect(page.getByLabel("Type of care")).toHaveValue("cosmetic");
 });
 
 
-test("the first visit guide connects Home to demo booking", async ({ page }) => {
+test("the first visit guide connects Home to booking", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Read the first visit guide" }).click();
   await expect(page.getByRole("heading", { name: "Your first visit" })).toBeVisible();
-  await page.getByRole("link", { name: "Book a demo visit", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Demo booking", exact: true })).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: "Request a visit", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Request a visit", exact: true })).toBeVisible();
+});
+
+test("shared patient navigation follows the current account", async ({ page, context, isMobile }) => {
+  const header = page.locator("header.site-header");
+  const openMobile = async () => {
+    if (isMobile) await header.getByRole("button", { name: "Open menu" }).click();
+  };
+  await page.goto("/services");
+  await page.locator('aside[aria-label="Emma introduces dental services"] img').evaluate((img: HTMLImageElement) => img.decode());
+  await openMobile();
+  await expect(header.locator('a[href="/portal"]')).toHaveCount(0);
+  await expect(header.getByLabel("Patient links")).toHaveCount(0);
+  await header.getByRole("link", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByLabel("Mobile number")).toBeVisible();
+  const url = new URL(page.url()).origin;
+  for (const role of ["user", "admin"]) {
+    const claims = { role, kind: "access", exp: Math.floor(Date.now() / 1000) + 600 };
+    const value = "header." + Buffer.from(JSON.stringify(claims)).toString("base64url") + ".signature";
+    await context.addCookies([{ url, name: "accessToken", value, httpOnly: true }]);
+    await page.goto("/account");
+    await expect(page).toHaveURL(/\/portal$/);
+    await openMobile();
+    await expect(header.getByRole("link", { name: "My account" })).toHaveAttribute("aria-current", "page");
+    if (!isMobile && role === "admin") await header.getByLabel("Patient links").click();
+    if (role === "user") await expect(header.getByLabel("Patient links")).toHaveCount(0);
+    await expect(header.getByRole("link", { name: "Administration" })).toHaveCount(role === "admin" ? 1 : 0);
+    await expect(header.getByRole("link", { name: "First visit guide" })).toHaveCount(0);
+    await page.goto("/contact");
+    await openMobile();
+    await header.getByRole("link", { name: "My account" }).click();
+    await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+    await expect(page).toHaveURL(/\/portal$/);
+  }
+  for (const width of isMobile ? [320, 390] : [1152, 1280, 1360, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    expect(await header.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  }
+});
+
+test("guest navigation shows API error and success notifications", async ({ page }) => {
+  let failed = true;
+  await page.route("**/api/auth/send-code", route => route.fulfill(failed
+    ? { status: 429, json: { message: "Please wait before retrying." } }
+    : { json: { success: true } }));
+  await page.goto("/login");
+  await page.getByLabel("Mobile number").fill("+12125550155");
+  const toast = page.locator("[data-api-toast]");
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(toast).toHaveText("Please wait before retrying.");
+  await toast.getByRole("button").click();
+  await expect(toast).toHaveCount(0);
+  failed = false;
+  await page.getByRole("button", { name: "Send code" }).click();
+  await expect(toast).toHaveText("Verification code sent.");
+  await expect(toast).toHaveClass(/bg-green-700/);
+  await expect(toast.locator("p")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(page.getByLabel("Six-digit code")).toBeVisible();
 });

@@ -4,6 +4,7 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 !server/.env.example
+!client/.env.example
 
 
 .local-unused-clinic-images/

@@ -10,6 +10,7 @@ import { Header } from "../components/layout/header";
 import progressStyles from "../components/layout/scroll-progress.module.css";
 import { Brand, Tooth } from "../components/ui/brand";
 import "./globals.css";
+import QueryProvider from "../providers/queryProvider";
 
 const fraunces = localFont({
   src: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       ` }} />
     </head>
     <body id="top" className="m-0 bg-(--page) text-(--ink) font-sans min-h-dvh flex flex-col">
+    <QueryProvider>
     <a className="fixed top-2 left-2 z-50 rounded-full [transform:translateY(-150%)] py-2.5 px-4.5 bg-(--surface) text-(--ink) shadow-(--shadow-soft) focus:[transform:none]" href="#main">Skip to content</a>
     <Header />
     <ChristmasSnow />
@@ -109,10 +111,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         [&_a]:inline-flex [&_a]:items-center [&_a]:gap-2 items-center w-[min(92%,var(--site-content-width))]
         mx-auto border-t border-(--rule) py-5 flex flex-wrap justify-between gap-3 text-(--muted)
         [&_a:hover]:text-(--blue) [&_a:hover]:border-(--blue)/40 motion-safe:[&_a]:transition-colors">
-        <span>© Nivora Dental Clinic · Demo site with fictional clinic details</span>
+        <span>© Nivora Dental Clinic · Clinic details and profiles are illustrative</span>
         <a href="#top">Back to top <ArrowUp size={15} aria-hidden="true" /></a>
       </div>
     </footer>
     </FooterPage>
+    </QueryProvider>
   </body></html>;
 }

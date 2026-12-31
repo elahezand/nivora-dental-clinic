@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, CircleUserRound, Menu, X } from "lucide-react";
+import { CalendarDays, Menu, X } from "lucide-react";
 import { Brand } from "../ui/brand";
+import { PatientMenu, usePatientLinks } from "./patient-menu";
 import { ThemeToggle } from "./theme-toggle";
 
 const headerFrame = `pointer-events-none absolute inset-x-[clamp(8px,2.4vw,36px)] inset-y-1.5 mx-auto
@@ -29,6 +30,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [atTop, setAtTop] = useState(true);
   const pathname = usePathname();
+  const patientLinks = usePatientLinks();
 
   const menu = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -93,23 +95,20 @@ export function Header() {
         max-[1152px]:data-[open=true]:gap-[3px] max-[1152px]:[&_a]:py-[11px] max-[1152px]:[&_a]:px-3.5
         max-[1152px]:[&_a]:rounded-[12px] max-[1152px]:[&_a]:text-[15px]" aria-label="Main navigation">
         {links.map(({ label, href }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
-        <Link href="/first-visit" aria-current={pathname === "/first-visit" ? "page" : undefined}
-          className="border-t border-white/20 min-[1152px]:hidden" onClick={() => setOpen(false)}>First visit guide</Link>
-        <Link href="/portal" aria-current={pathname === "/portal" ? "page" : undefined}
-          className="min-[1152px]:hidden" onClick={() => setOpen(false)}>Patient portal</Link>
+        {patientLinks.map(({ href, label }, index) => (
+          <Link key={href} href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined}
+            className={index === 0 ? "min-[1152px]:hidden border-t border-white/20" : "min-[1152px]:hidden"} onClick={() => setOpen(false)}>
+            {label}
+          </Link>
+        ))}
       </nav>
       <div className="flex items-center gap-[clamp(6px,1vw,14px)] max-[1152px]:ml-auto">
-        <Link href="/portal" aria-current={pathname === "/portal" ? "page" : undefined}
-          aria-label="Patient portal" title="Patient portal"
-          className="header-portal hidden min-[1152px]:inline-flex items-center justify-center rounded-full px-3 min-h-11 min-w-11 text-sm font-semibold hover:bg-white/10 hover:text-(--turquoise) aria-[current]:text-(--turquoise) motion-safe:transition-colors">
-          <CircleUserRound aria-hidden="true" size={20} className="min-[1360px]:hidden" />
-          <span className="max-[1360px]:hidden">Patient portal</span>
-        </Link>
+        <PatientMenu links={patientLinks} pathname={pathname} />
         <ThemeToggle />
         <Link href="/book" className={bookingButton} aria-current={pathname === "/book" ? "page" : undefined}
           onClick={() => setOpen(false)}>
           <CalendarDays size={18} aria-hidden="true" className="max-[581px]:hidden" />
-          Book a demo
+          Request a visit
         </Link>
         <button ref={toggle} type="button" className="hidden max-[1152px]:grid max-[1152px]:place-items-center max-[1152px]:w-10.5 max-[1152px]:h-10.5
           max-[1152px]:border max-[1152px]:border-(--rule) max-[1152px]:rounded-full max-[1152px]:bg-(--surface)

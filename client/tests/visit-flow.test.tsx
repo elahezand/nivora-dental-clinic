@@ -1,9 +1,15 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import http from "../services/http";
+import { ApiError } from "../utils/apiError";
+let client: QueryClient;
+let saved: unknown;
+let fail: boolean;
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
 import { JSDOM } from "jsdom";
 import { act, type ReactNode } from "react";
 import type { Root } from "react-dom/client";
-import { DemoPortal, VisitPlanner } from "../components/clinic/visit-planner";
+import { PatientPortal, VisitPlanner } from "../components/clinic/visit-planner";
 
 let dom: JSDOM;
 let root: Root;
@@ -11,6 +17,17 @@ const planner = <VisitPlanner initialDoctor="Dr. Sara Ellis" initialService="gen
   options={[{ id: "general", name: "General dentistry" }, { id: "implants", name: "Dental implants" }]} />;
 
 beforeEach(async () => {
+  client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  saved = null;
+  fail = false;
+  http.defaults.adapter = async config => {
+    if (config.method === "put") {
+      if (fail) throw new ApiError("Changes could not be saved.");
+      saved = JSON.parse(config.data);
+    }
+    if (config.method === "delete") saved = null;
+    return { data: { success: true, data: saved }, status: 200, statusText: "OK", headers: {}, config };
+  };
   dom = new JSDOM('<main></main>', { url: "https://nivora.example/book" });
   Object.assign(globalThis, {
     IS_REACT_ACT_ENVIRONMENT: true, window: dom.window, document: dom.window.document,
@@ -22,17 +39,19 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await act(async () => root.unmount());
+  client.clear();
   dom.window.close();
 });
 
 async function show(component: ReactNode) {
-  await act(async () => root.render(component));
+  await act(async () => root.render(<QueryClientProvider client={client}>{component}</QueryClientProvider>));
+  await act(async () => { await new Promise(resolve => setTimeout(resolve, 20)); });
 }
 
 async function click(label: string) {
-  const button = [...document.querySelectorAll("button")].find(item => item.textContent === label);
+  const button = [...document.querySelectorAll("button")].find(item => item.textContent?.trim() === label);
   assert.ok(button, label);
-  await act(async () => button.click());
+  await act(async () => { button.click(); await new Promise(resolve => setTimeout(resolve, 20)); });
 }
 
 async function chooseDateAndTime() {
@@ -47,16 +66,16 @@ async function chooseDateAndTime() {
 
 test("requires a complete visit and carries the selections into the portal", async () => {
   await show(planner);
-  await click("Book demo visit");
+  await click("Request a visit");
   assert.equal(sessionStorage.length, 0);
   const day = await chooseDateAndTime();
   assert.match(document.body.textContent!, /Ready to review/);
-  await click("Book demo visit");
-  assert.equal(document.activeElement?.textContent, "Demo visit saved");
-  assert.match(document.body.textContent!, /Sample visit saved/);
-  assert.match(document.body.textContent!, /Manage it in the portal/);
+  await click("Request a visit");
+  assert.equal(document.activeElement?.textContent, "Visit request saved");
+  assert.match(document.body.textContent!, /not confirmed yet/);
+  assert.match(document.body.textContent!, /Dr. Sara Ellis/);
   assert.ok(document.querySelector('a[href="/portal"]'));
-  await show(<DemoPortal />);
+  await show(<PatientPortal />);
   const summary = [...document.querySelectorAll("dd")].map(item => item.textContent);
   assert.deepEqual(summary, ["General dentistry", "Dr. Sara Ellis", day, "9:00 am"]);
   assert.ok(document.querySelector('a[href="/book"]'));
@@ -65,33 +84,49 @@ test("requires a complete visit and carries the selections into the portal", asy
 test("replaces a visit, keeps it after declining cancellation, then removes it on confirmation", async () => {
   await show(planner);
   await chooseDateAndTime();
-  await click("Book demo visit");
-  await show(<DemoPortal />);
+  await click("Request a visit");
+  await show(<PatientPortal />);
   await show(planner);
   await act(async () => document.querySelectorAll<HTMLInputElement>("input[type=radio]")[1].click());
-  await click("Replace demo visit");
-  await show(<DemoPortal />);
-  await click("Cancel demo visit");
+  await click("Update request");
+  await show(<PatientPortal />);
+  await click("Cancel request");
   await click("Keep visit");
   assert.match(document.body.textContent!, /10:30 am/);
-  await click("Cancel demo visit");
+  await click("Cancel request");
   await click("Confirm cancellation");
   assert.equal(sessionStorage.length, 0);
   await show(null);
-  await show(<DemoPortal />);
-  assert.match(document.body.textContent!, /No demo visit booked/);
+  await show(<PatientPortal />);
+  assert.match(document.body.textContent!, /No visit requested/);
 });
 
-test("shows a storage failure without reporting success and allows a retry", async () => {
+test("shows a save failure without reporting success and allows a retry", async () => {
   await show(planner);
   await chooseDateAndTime();
-  const storage = dom.window.Storage.prototype;
-  const save = storage.setItem;
-  storage.setItem = () => { throw new Error("Storage blocked"); };
-  await click("Book demo visit");
+  fail = true;
+  await click("Request a visit");
   assert.match(document.querySelector('[role="alert"]')!.textContent!, /could not be saved/);
   assert.equal(sessionStorage.length, 0);
-  storage.setItem = save;
-  await click("Book demo visit");
-  assert.equal(sessionStorage.length, 1);
+  fail = false;
+  await click("Request a visit");
+  assert.ok(saved);
+});
+
+test("development portal shows a dismissible sample only when the account is empty", async t => {
+  const previous = process.env.NODE_ENV;
+  Reflect.set(process.env, "NODE_ENV", "development");
+  t.after(() => {
+    if (previous === undefined) Reflect.deleteProperty(process.env, "NODE_ENV");
+    else Reflect.set(process.env, "NODE_ENV", previous);
+  });
+  await show(<PatientPortal />);
+  assert.match(document.body.textContent!, /Sample visit/);
+  assert.match(document.body.textContent!, /Dental implants/);
+  await click("Reschedule");
+  assert.match(document.body.textContent!, /2:00 pm/);
+  assert.equal(saved, null);
+  await click("Hide sample");
+  assert.match(document.body.textContent!, /No visit requested/);
+  assert.doesNotMatch(document.body.textContent!, /Sample visit/);
 });

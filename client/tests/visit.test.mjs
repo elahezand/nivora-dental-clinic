@@ -10,16 +10,16 @@ const visit = {
 };
 
 test("offers the next ten weekdays across a year boundary", () => {
-  const start = new Date(2026, 11, 31);
+  const start = new Date("2026-12-31T15:00:00Z");
   const days = upcomingDays(start);
   assert.equal(new Set(days).size, 10);
   assert.equal(days[0], "Fri, Jan 1, 2027");
   assert.equal(days[1], visit.day);
   assert.ok(days.every(day => !/^(Sat|Sun)/.test(day)));
-  assert.equal(start.getDate(), 31);
+  assert.equal(start.getUTCDate(), 31);
 });
 
-test("restores only the fields used by the demo", () => {
+test("restores only the fields used by the visit form", () => {
   assert.deepEqual(readVisit(JSON.stringify({ ...visit, extra: true })), visit);
 });
 

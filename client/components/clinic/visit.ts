@@ -2,12 +2,13 @@ export const times = ["9:00 am", "10:30 am", "12:00 pm", "2:00 pm", "3:30 pm"];
 export type Visit = { service: string; doctor: string; day: string; time: string };
 
 export function upcomingDays(from = new Date()) {
-  const date = new Date(from);
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" }).format(from);
+  const date = new Date(today + "T12:00:00Z");
   const days: string[] = [];
   while (days.length < 10) {
-    date.setDate(date.getDate() + 1);
-    if (date.getDay() !== 0 && date.getDay() !== 6) {
-      days.push(date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }));
+    date.setUTCDate(date.getUTCDate() + 1);
+    if (date.getUTCDay() !== 0 && date.getUTCDay() !== 6) {
+      days.push(date.toLocaleDateString("en-US", { timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric" }));
     }
   }
   return days;

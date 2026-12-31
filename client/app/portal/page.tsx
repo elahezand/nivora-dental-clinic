@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { DemoPortal } from "../../components/clinic/visit-planner";
-import { Interior } from "../../components/layout/interior";
+import { PatientPortal } from "../../components/clinic/visit-planner";
 
-export const metadata: Metadata = { title: "Patient Portal" };
+export const metadata: Metadata = { title: "Patient portal", robots: { index: false } };
 
 export default function PortalPage() {
-  return <Interior layout="compact" title="Patient portal" description="Demo only. Manage a sample visit in this tab. No patient account or real records are connected.">
-    <DemoPortal />
-  </Interior>;
+  return <PatientPortal />;
 }

@@ -11,6 +11,7 @@ import progressStyles from "../components/layout/scroll-progress.module.css";
 import { Brand, Tooth } from "../components/ui/brand";
 import "./globals.css";
 import QueryProvider from "../providers/queryProvider";
+import { SiteChrome } from "../components/layout/site-chrome";
 
 const fraunces = localFont({
   src: "../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
@@ -52,12 +53,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <body id="top" className="m-0 bg-(--page) text-(--ink) font-sans min-h-dvh flex flex-col">
     <QueryProvider>
     <a className="fixed top-2 left-2 z-50 rounded-full [transform:translateY(-150%)] py-2.5 px-4.5 bg-(--surface) text-(--ink) shadow-(--shadow-soft) focus:[transform:none]" href="#main">Skip to content</a>
+    <SiteChrome>
     <Header />
     <ChristmasSnow />
     <div aria-hidden="true" className={progressStyles.progress}>
       <span className={progressStyles.progressTooth}><Tooth size={15} /></span>
     </div>
+    </SiteChrome>
     <main className="flex-[1] min-w-0" id="main" tabIndex={-1}>{children}</main>
+    <SiteChrome>
     <FooterPage panel={<CheckupPanel />}>
     <footer className="site-footer border-t border-(--rule) text-sm
       [.footer-page_&]:grid [.footer-page_&]:grid-rows-[1fr_auto] [.footer-page_&]:border-t-0 [&_.site-footer-inner]:self-center
@@ -116,6 +120,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </div>
     </footer>
     </FooterPage>
+    </SiteChrome>
     </QueryProvider>
   </body></html>;
 }

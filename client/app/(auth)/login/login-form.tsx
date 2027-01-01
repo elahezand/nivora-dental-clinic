@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Smartphone, MessageSquareText } from "lucide-react";
-import { useSendCode, useVerifyCode } from "../../services/auth.service";
+import { useSendCode, useVerifyCode } from "../../../services/auth.service";
 
 export function LoginForm() {
   const [phone, setPhone] = useState("");

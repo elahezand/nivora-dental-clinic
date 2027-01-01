@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { refreshSession } from "../../services/http";
-import { toApiError } from "../../utils/apiError";
+import { refreshSession } from "../../../services/http";
+import { toApiError } from "../../../utils/apiError";
 
 export default function RestoreSession() {
   const [offline, setOffline] = useState(false);

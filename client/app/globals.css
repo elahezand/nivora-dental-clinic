@@ -620,7 +620,7 @@ html[data-mobile-pages] .home-faq details p {
       radial-gradient(ellipse 3.3% 8% at 34.38% 26.38%, #fff8df 7%, #ffcf87a0 20%, #ffb66626 53%, transparent 100%);
   }
 
-  main :where(img:not(.clinic-image, .emma-portrait img, .emma-intro-portrait img)) {
+  main :where(img:not(.clinic-image, .emma-portrait img, .emma-intro-portrait img, .emma-approval img)) {
     filter: brightness(var(--site-image-brightness));
   }
 
@@ -786,16 +786,256 @@ html[data-mobile-pages] .home-faq details p {
   }
 }
 
+.emma-approval-scene {
+  display: grid;
+  gap: 1.1rem;
+  align-items: end;
+  margin-top: 1.15rem;
+}
+
+.emma-approval {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 168px);
+  height: 214px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.emma-approval img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 6%;
+  filter: drop-shadow(0 18px 28px #0d2a4d33);
+}
+
+.emma-approval-tablet-wrap {
+  perspective: 900px;
+}
+
+.emma-approval-tablet {
+  position: relative;
+  overflow: hidden;
+  border: 10px solid #142e4a;
+  border-radius: 22px;
+  background: #142e4a;
+  box-shadow:
+    0 22px 40px -22px #0d2a4d88,
+    inset 0 0 0 1px #ffffff22;
+  transform-origin: 50% 80%;
+}
+
+.emma-approval-camera {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #314866;
+  translate: -50% 0;
+}
+
+.emma-approval-screen {
+  min-height: 210px;
+  padding: 1.15rem 1.15rem 1.05rem;
+  background:
+    radial-gradient(circle at 88% 12%, #6ee7e833, transparent 28%),
+    linear-gradient(180deg, var(--surface), var(--surface-tint));
+  color: var(--ink);
+}
+
+.emma-approval-kicker {
+  margin: 0 0 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.emma-approval-line {
+  margin: 0;
+  min-height: 1.2em;
+  font-family: var(--display-font), Georgia, serif;
+  font-size: clamp(1.55rem, 3.4vw, 2.15rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.emma-approval-wait {
+  margin: 0.45rem 0 0;
+  min-height: 1.5em;
+  font-size: 0.98rem;
+  font-weight: 650;
+  color: var(--blue);
+}
+
+.emma-approval-caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.08em;
+  background: var(--blue);
+  vertical-align: -0.08em;
+}
+
+.emma-approval-details {
+  display: grid;
+  gap: 0.35rem;
+  margin: 1rem 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.92rem;
+}
+
+.emma-approval-details div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.emma-approval-details dt {
+  color: var(--muted);
+}
+
+.emma-approval-details dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+@media (min-width: 760px) {
+  .emma-approval-scene {
+    grid-template-columns: minmax(140px, 188px) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .emma-approval {
+    width: 100%;
+    height: 248px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .emma-approval {
+    animation: emma-arrive 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+
+  .emma-approval-tablet {
+    animation: tablet-show 0.72s 0.28s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+  }
+
+  .emma-approval-caret {
+    animation: emma-caret 0.9s steps(1) infinite;
+  }
+}
+
+@keyframes emma-arrive {
+  from {
+    opacity: 0;
+    translate: 42px 18px;
+  }
+}
+
+@keyframes tablet-show {
+  from {
+    opacity: 0;
+    transform: rotateY(-68deg) rotateX(8deg) translateY(16px);
+  }
+}
+
+@keyframes emma-caret {
+  50% { opacity: 0; }
+}
+
+:root[data-theme="dark"] .emma-approval-screen {
+  background:
+    radial-gradient(circle at 88% 12%, #6ee7e822, transparent 28%),
+    linear-gradient(180deg, #163154, #10243d);
+}
+
 
 @keyframes molar-float {
   0%, 100% { transform: translateY(2px); }
   50% { transform: translateY(-4px) rotate(-3deg); }
 }
 
-:root[data-theme="dark"] .login-arch { fill: #223b55; }
-:root[data-theme="dark"] .login-arch-line { stroke: #426482; }
+.auth-lounge {
+  container-type: size;
+  overflow: hidden;
+  --header-fade: 60px;
+  mask-image: linear-gradient(to bottom,
+    #00000012 0,
+    #00000030 var(--header-fade),
+    #00000075 calc(var(--header-fade) + 5dvh),
+    #000000da calc(var(--header-fade) + 11dvh),
+    #000 calc(var(--header-fade) + 16dvh),
+    #000 76%, transparent 98%);
+}
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .login-arch { fill: #223b55; }
-  :root:not([data-theme]) .login-arch-line { stroke: #426482; }
+@media (min-width: 640px) {
+  .auth-lounge { --header-fade: 76px; }
+}
+
+.auth-lounge::before {
+  content: "";
+  position: absolute;
+  width: max(100cqw, 177.68cqh);
+  aspect-ratio: 1672 / 941;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background:
+    radial-gradient(ellipse 7% 11% at 20.3% 42%, light-dark(transparent, #fffbe6), light-dark(transparent, #f8cf8270) 22%, transparent 74%),
+    linear-gradient(light-dark(#ffffff0d, #081932ab) 0 100%),
+    url("/images/clinic/waiting-lounge-watercolor.webp") center / cover no-repeat;
+}
+
+.auth-sign {
+  border-radius: 50% 50% 28px 28px / 52px 52px 28px 28px;
+  border: 1px solid var(--bubble-border);
+  outline: 1px solid light-dark(#c4a576a6, #e6c59370);
+  outline-offset: -7px;
+  box-shadow: 0 18px 46px -14px #09203752, 0 4px 0 var(--surface);
+}
+
+.auth-sign::before,
+.auth-sign::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  bottom: calc(100% - 29px);
+  width: 14px;
+  height: min(22dvh, 220px);
+  background:
+    radial-gradient(circle at center, #87673d 2px, #f2d49c 3px, #a68152 5px, transparent 6px) bottom / 14px 14px no-repeat,
+    linear-gradient(transparent, #9b825f 46%, #bf9a62) center top / 2px calc(100% - 7px) no-repeat;
+}
+
+.auth-sign::before { left: 13%; }
+.auth-sign::after { right: 13%; }
+
+.auth-lamp {
+  border: 2px solid #d8bc8b;
+  box-shadow: 0 0 0 6px var(--surface), inset 0 0 18px #e9bd7140;
+}
+
+.auth-sign:focus-within .auth-lamp {
+  box-shadow: 0 0 0 6px var(--surface), inset 0 0 32px #ffd18296, 0 0 44px 10px #ffd9928c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .auth-lamp { transition: box-shadow .45s ease; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .auth-lounge::before {
+    left: 86%;
+    translate: -86% -50%;
+  }
 }

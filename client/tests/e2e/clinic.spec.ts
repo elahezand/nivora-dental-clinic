@@ -38,16 +38,17 @@ test("select care, book, reload, reschedule and cancel", async ({ page }) => {
   await page.getByRole("link", { name: /Manage visit/ }).click();
   await expect(page).toHaveURL(/\/portal$/);
   await page.reload();
-  const summary = page.locator("main dl");
-  for (const value of ["Dental implants", "Dr. Sara Ellis", "9:00 am"]) await expect(summary).toContainText(value);
+  const visit = page.locator("main");
+  for (const value of ["Dental implants", "Dr. Sara Ellis", "9:00 am"]) await expect(visit).toContainText(value);
+  await expect(visit.getByText("Emma")).toHaveCount(0);
   await page.getByRole("link", { name: /Reschedule/ }).click();
   await page.getByText("10:30 am", { exact: true }).click();
   await page.getByRole("button", { name: "Update request" }).click();
   await page.getByRole("link", { name: /Manage visit/ }).click();
-  await expect(summary).toContainText("10:30 am");
+  await expect(visit).toContainText("10:30 am");
   await page.getByText("Cancel request").click();
   await page.getByText("Keep visit").click();
-  await expect(summary).toContainText("10:30 am");
+  await expect(visit).toContainText("10:30 am");
   await page.getByText("Cancel request").click();
   await page.getByText("Confirm cancellation").click();
   await expect(page.getByText("Request cancelled")).toBeVisible();
@@ -64,7 +65,9 @@ test("menu, gallery keyboard controls and focus restoration", async ({ page, isM
     await expect(toggle).toBeFocused();
     await toggle.click();
   }
-  await page.getByRole("navigation", { name: "Main navigation" }).getByText("Gallery").click();
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  await nav.getByText("Explore", { exact: true }).click();
+  await nav.getByText("Gallery").click();
   const opener = page.getByRole("button", { name: "Enlarge Reception" });
   await opener.click();
   const dialog = page.getByRole("dialog");
@@ -592,8 +595,12 @@ test("shared patient navigation follows the current account", async ({ page, con
     await context.addCookies([{ url, name: "accessToken", value, httpOnly: true }]);
     await page.goto("/account");
     await expect(page).toHaveURL(/\/portal$/);
+    await expect(header).toHaveCount(0);
+    await expect(page.locator(".site-footer")).toHaveCount(0);
+    await page.getByRole("link", { name: "Back to home" }).click();
+    await expect(page).toHaveURL(/\/$/);
     await openMobile();
-    await expect(header.getByRole("link", { name: "My account" })).toHaveAttribute("aria-current", "page");
+    await expect(header.getByRole("link", { name: "My account" })).toHaveAttribute("href", "/portal");
     if (!isMobile && role === "admin") await header.getByLabel("Patient links").click();
     if (role === "user") await expect(header.getByLabel("Patient links")).toHaveCount(0);
     await expect(header.getByRole("link", { name: "Administration" })).toHaveCount(role === "admin" ? 1 : 0);
@@ -604,6 +611,7 @@ test("shared patient navigation follows the current account", async ({ page, con
     await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
     await expect(page).toHaveURL(/\/portal$/);
   }
+  await page.goto("/contact");
   for (const width of isMobile ? [320, 390] : [1152, 1280, 1360, 1440]) {
     await page.setViewportSize({ width, height: 850 });
     expect(await header.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);

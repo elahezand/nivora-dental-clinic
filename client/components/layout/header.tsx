@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarDays, Menu, X } from "lucide-react";
+import { CalendarDays, ChevronDown, Menu, X } from "lucide-react";
 import { Brand } from "../ui/brand";
 import { PatientMenu, usePatientLinks } from "./patient-menu";
 import { ThemeToggle } from "./theme-toggle";
@@ -20,10 +20,14 @@ const bookingButton = `header-book inline-flex min-h-11 shrink-0 items-center ju
 const links = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
-  { label: "Our Doctors", href: "/doctors" },
-  { label: "Gallery", href: "/gallery" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
+];
+
+const exploreLinks = [
+  { label: "Our Doctors", href: "/doctors" },
+  { label: "Articles", href: "/articles" },
+  { label: "Gallery", href: "/gallery" },
 ];
 
 export function Header() {
@@ -34,6 +38,22 @@ export function Header() {
 
   const menu = useRef<HTMLElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+  const explore = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const group = explore.current;
+    if (!group) return;
+    group.open = false;
+    function dismiss(event: Event) {
+      if (group && event.target instanceof Node && !group.contains(event.target)) group.open = false;
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [pathname, open]);
 
   useEffect(() => {
     if (pathname !== "/") return;
@@ -52,7 +72,7 @@ export function Header() {
           !toggle.current?.contains(event.target)) close();
     }
     function escape(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       close();
       toggle.current?.focus();
     }
@@ -95,6 +115,24 @@ export function Header() {
         max-[1152px]:data-[open=true]:gap-[3px] max-[1152px]:[&_a]:py-[11px] max-[1152px]:[&_a]:px-3.5
         max-[1152px]:[&_a]:rounded-[12px] max-[1152px]:[&_a]:text-[15px]" aria-label="Main navigation">
         {links.map(({ label, href }) => <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
+        <details ref={explore} className="group relative" onKeyDown={event => {
+          if (event.key !== "Escape" || !event.currentTarget.open) return;
+          event.preventDefault();
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }}>
+          <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-full px-[clamp(9px,.95vw,16px)] py-[9px] hover:bg-(--control-surface) group-open:text-(--blue) data-[active=true]:text-(--blue) max-[1152px]:justify-between max-[1152px]:px-3.5 max-[1152px]:py-[11px] max-[1152px]:text-[15px] [&::-webkit-details-marker]:hidden"
+            data-active={exploreLinks.some(({ href }) => pathname === href || pathname.startsWith(href + "/"))}>
+            Explore <ChevronDown size={16} aria-hidden className="motion-safe:transition-transform group-open:rotate-180" />
+          </summary>
+          <div className="grid gap-1 rounded-2xl p-2 max-[1152px]:ml-3 max-[1152px]:bg-black/10 min-[1152px]:absolute min-[1152px]:right-0 min-[1152px]:top-full min-[1152px]:mt-3 min-[1152px]:w-48 min-[1152px]:border min-[1152px]:border-white/20 min-[1152px]:bg-[#142e4a] min-[1152px]:shadow-xl">
+            {exploreLinks.map(({ label, href }) => <Link key={href} href={href}
+              aria-current={pathname === href ? "page" : undefined} onClick={() => {
+                if (explore.current) explore.current.open = false;
+                setOpen(false);
+              }}>{label}</Link>)}
+          </div>
+        </details>
         {patientLinks.map(({ href, label }, index) => (
           <Link key={href} href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined}
             className={index === 0 ? "min-[1152px]:hidden border-t border-white/20" : "min-[1152px]:hidden"} onClick={() => setOpen(false)}>

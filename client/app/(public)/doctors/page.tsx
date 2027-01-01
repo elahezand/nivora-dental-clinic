@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { DoctorProfiles } from "../../components/clinic/doctor-profiles";
-import { Interior } from "../../components/layout/interior";
-import { interiorLink, interiorNotice } from "../../components/ui/classes";
+import { DoctorProfiles } from "../../../components/clinic/doctor-profiles";
+import { Interior } from "../../../components/layout/interior";
+import { interiorLink, interiorNotice } from "../../../components/ui/classes";
 
 export const metadata: Metadata = { title: "Our Doctors" };
 

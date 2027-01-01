@@ -1,17 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { Interior } from "../../components/layout/interior";
-import Image from "next/image";
+import { Interior } from "../../../components/layout/interior";
+import { EmmaCard } from "../../../components/nurse/emma-card";
 
 export const metadata: Metadata = { title: "Contact & Location" };
 
 export default function ContactPage() {
   return <Interior title="Contact & location" description="The address, hours and reception details shown here are illustrative.">
     <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-stretch lg:gap-12">
-      <div className="relative min-h-52 overflow-hidden rounded-(--card-radius)">
-        <Image fill src="/images/clinic/reception-photoreal.webp" alt="Nivora reception desk" sizes="(min-width: 1024px) 550px, 92vw" className="object-cover object-left" />
-      </div>
+      <EmmaCard portrait="contact" label="Emma introduces contact details" title="Contact reception">I’m Emma. These hours and reception details are illustrative. You can still send a visit request and we’ll keep it with your account.</EmmaCard>
       <div className="surface-card grid min-w-0 divide-y divide-(--rule) px-6 sm:px-7">
         <article className="grid grid-cols-[auto_1fr] gap-x-4 py-6">
           <span className="row-span-2 grid size-11 place-items-center rounded-2xl bg-(--surface-tint) text-(--blue)"><MapPin size={20} aria-hidden="true" /></span>

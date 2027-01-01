@@ -1,6 +1,6 @@
-import { RoomGallery } from "../../components/clinic/room-gallery";
+import { RoomGallery } from "../../../components/clinic/room-gallery";
 import type { Metadata } from "next";
-import { Interior } from "../../components/layout/interior";
+import { Interior } from "../../../components/layout/interior";
 
 export const metadata: Metadata = { title: "Gallery" };
 

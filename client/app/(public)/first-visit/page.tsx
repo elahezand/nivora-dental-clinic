@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ClipboardList, MapPin } from "lucide-react";
-import { Interior } from "../../components/layout/interior";
-import { interiorLink, interiorNotice } from "../../components/ui/classes";
+import { Interior } from "../../../components/layout/interior";
+import { interiorLink, interiorNotice } from "../../../components/ui/classes";
 
 export const metadata: Metadata = {
   title: "Your first visit",

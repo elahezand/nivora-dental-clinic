@@ -3,8 +3,8 @@ import type { User } from "./types/auth";
 import { AUTH_COOKIES, ROLES, ROUTES } from "./utils/constant";
 import { filterApi } from "./utils/filterApi";
 
-const PROTECTED_ROUTES = [ROUTES.ACCOUNT, ROUTES.ADMIN, "/book"];
-const GUEST_ROUTES = [ROUTES.LOGIN];
+const PROTECTED_ROUTES = [ROUTES.ACCOUNT, ROUTES.ADMIN, "/book", "/dashboard", "/appointment/success"];
+const GUEST_ROUTES = [ROUTES.LOGIN, "/register"];
 
 const matches = (path: string, routes: readonly string[]) =>
   routes.some(route => path === route || path.startsWith(route + "/"));
@@ -16,7 +16,6 @@ type Session = {
   canRefresh: boolean;
 };
 
-// Unverified claims guide navigation only. Nest authorizes every protected request.
 function readRole(token: string | undefined, kind: "access" | "refresh"): User["role"] | null {
   const parts = token?.split(".");
   if (!parts || parts.length !== 3 || parts.some(part => !part)) return null;
@@ -53,7 +52,8 @@ function destination(request: NextRequest, role: Session["role"]) {
   if (!next) return fallback;
   const url = URL.parse(next, request.url);
   if (!url || url.origin !== request.nextUrl.origin) return fallback;
-  if (!PROTECTED_ROUTES.includes(url.pathname) || (url.pathname === ROUTES.ADMIN && role !== ROLES.ADMIN)) return fallback;
+  if (!matches(url.pathname, PROTECTED_ROUTES) || url.pathname.startsWith("//")) return fallback;
+  if (matches(url.pathname, [ROUTES.ADMIN]) && role !== ROLES.ADMIN) return fallback;
   return url.pathname + url.search;
 }
 
@@ -94,4 +94,6 @@ export function proxy(request: NextRequest) {
   return syncLoggedInFlag(request, response, session);
 }
 
-export const config = { matcher: ["/api/:path*", "/admin/:path*", "/login", "/book", "/portal"] };
+export const config = {
+  matcher: ["/api/:path*", "/admin/:path*", "/dashboard/:path*", "/login", "/register", "/book", "/portal", "/appointment/success"],
+};

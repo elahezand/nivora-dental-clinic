@@ -21,6 +21,7 @@ test("offers the next ten weekdays across a year boundary", () => {
 
 test("restores only the fields used by the visit form", () => {
   assert.deepEqual(readVisit(JSON.stringify({ ...visit, extra: true })), visit);
+  assert.deepEqual(readVisit(JSON.stringify({ ...visit, status: "confirmed" })), { ...visit, status: "confirmed" });
 });
 
 test("ignores missing, damaged and invalid session data", () => {

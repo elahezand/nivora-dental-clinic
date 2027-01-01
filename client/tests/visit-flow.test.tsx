@@ -9,7 +9,7 @@ import { afterEach, beforeEach, test } from "node:test";
 import { JSDOM } from "jsdom";
 import { act, type ReactNode } from "react";
 import type { Root } from "react-dom/client";
-import { PatientPortal, VisitPlanner } from "../components/clinic/visit-planner";
+import { PatientPortal, VisitPlanner, VisitPreview } from "../components/clinic/visit-planner";
 
 let dom: JSDOM;
 let root: Root;
@@ -73,12 +73,21 @@ test("requires a complete visit and carries the selections into the portal", asy
   await click("Request a visit");
   assert.equal(document.activeElement?.textContent, "Visit request saved");
   assert.match(document.body.textContent!, /not confirmed yet/);
+  assert.match(document.body.textContent!, /Request received/);
   assert.match(document.body.textContent!, /Dr. Sara Ellis/);
   assert.ok(document.querySelector('a[href="/portal"]'));
   await show(<PatientPortal />);
-  const summary = [...document.querySelectorAll("dd")].map(item => item.textContent);
-  assert.deepEqual(summary, ["General dentistry", "Dr. Sara Ellis", day, "9:00 am"]);
+  assert.match(document.body.textContent!, /Your visit request/);
+  assert.match(document.body.textContent!, /awaiting confirmation/);
+  assert.match(document.body.textContent!, /General dentistry/);
+  assert.match(document.body.textContent!, /Dr. Sara Ellis/);
+  const [, month, , year] = day.split(" ");
+  assert.ok(document.body.textContent!.includes(month + " " + year));
+  assert.match(document.body.textContent!, /9:00 am/);
+  assert.doesNotMatch(document.body.textContent!, /Clinic time/);
+  assert.doesNotMatch(document.body.textContent!, /Emma/);
   assert.ok(document.querySelector('a[href="/book"]'));
+  assert.ok(day);
 });
 
 test("replaces a visit, keeps it after declining cancellation, then removes it on confirmation", async () => {
@@ -111,6 +120,34 @@ test("shows a save failure without reporting success and allows a retry", async 
   fail = false;
   await click("Request a visit");
   assert.ok(saved);
+});
+
+test("the portal preview keeps patient interactions local", async () => {
+  await show(<VisitPreview />);
+  const calendar = document.querySelector('[aria-label="Visit calendar"]')!;
+  assert.match(calendar.textContent!, /requested visit/);
+  await act(async () => calendar.querySelector<HTMLButtonElement>('[aria-label="Next month"]')!.click());
+  assert.doesNotMatch(calendar.textContent!, /requested visit/);
+  await click("Back to visit date");
+  assert.match(calendar.textContent!, /requested visit/);
+  await act(async () => document.querySelector<HTMLButtonElement>('[aria-label="Open notifications, 1 unread"]')!.click());
+  await click("Mark as read");
+  assert.ok(document.querySelector('[aria-label="Open notifications"]'));
+  await click("View request");
+  assert.match(document.body.textContent!, /Past appointments/);
+  assert.equal(document.querySelector('[aria-label="Visit calendar"]'), null);
+  const row = document.querySelector("details summary")!;
+  assert.match(row.textContent!, /Dental implants/);
+  await act(async () => (row as HTMLElement).click());
+  assert.ok(document.querySelector("details[open]"));
+  await click("Cancel request");
+  await click("Keep visit");
+  await click("My profile");
+  await click("Edit profile");
+  await click("Cancel");
+  await click("Notifications");
+  assert.ok(document.querySelector('[role="status"]')?.textContent?.includes("Read"));
+  assert.equal(saved, null);
 });
 
 test("development portal shows a dismissible sample only when the account is empty", async t => {

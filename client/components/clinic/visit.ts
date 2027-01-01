@@ -1,5 +1,5 @@
 export const times = ["9:00 am", "10:30 am", "12:00 pm", "2:00 pm", "3:30 pm"];
-export type Visit = { service: string; doctor: string; day: string; time: string };
+export type Visit = { service: string; doctor: string; day: string; time: string; status?: "pending" | "confirmed" };
 
 export function upcomingDays(from = new Date()) {
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" }).format(from);
@@ -24,9 +24,10 @@ export function readVisit(raw: string | null): Visit | null {
   }
   if (!data || typeof data !== "object") return null;
   const { service, doctor, day, time } = data as Partial<Visit>;
+  const status = (data as { status?: unknown }).status;
   if (typeof service !== "string" || !service.trim() ||
       typeof doctor !== "string" || !doctor.trim() ||
       typeof day !== "string" || !day.trim() ||
       typeof time !== "string" || !times.includes(time)) return null;
-  return { service, doctor, day, time };
+  return status === "confirmed" ? { service, doctor, day, time, status } : { service, doctor, day, time };
 }
